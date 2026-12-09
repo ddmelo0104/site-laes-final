@@ -1,7 +1,79 @@
 {
-  "_leiaMe": "Diretoria e membros da LAES. PRIVACIDADE: o site só mostra quem tiver \"autorizado\": true (autorização da própria pessoa, de preferência por escrito) e só mostra a foto quando \"fotoAutorizada\" também for true; sem foto autorizada aparece um círculo com as iniciais. Campos de cada membro: nome, cargo, area (área de atuação na Liga), autorizado, foto (caminho de uma imagem quadrada em assets/img/membros/, até 200 KB), fotoAutorizada, linkedin e github (endereços completos começando com https://, opcionais). Não publique telefone, matrícula, e-mail pessoal ou outros dados pessoais. Para cadastrar alguém, copie o modelo de _exemploDeMembro para dentro da lista membros e preencha. A orientação docente fica em data/site.json (campo orientacao).",
+  "_leiaMe": "Diretoria e membros da LAES. PRIVACIDADE: o site só mostra quem tiver \"autorizado\": true (autorização da própria pessoa, de preferência por escrito) e só mostra a foto quando \"fotoAutorizada\" também for true; sem foto autorizada aparece um círculo com as iniciais. Campos de cada membro: nome, cargo, area (área de atuação na Liga), autorizado, foto (caminho de uma imagem quadrada em assets/img/membros/, até 200 KB), fotoAutorizada, linkedin e github (endereços completos começando com https://, opcionais). Não publique telefone, matrícula, e-mail pessoal ou outros dados pessoais. Para cadastrar alguém, copie o modelo de _exemploDeMembro para dentro da lista membros e preencha. A orientação docente fica em data/site.json (campo orientacao). Os nomes e cargos da lista membros foram indicados pela própria LAES no questionário respondido pela diretoria em 09/12/2026, com a autorização para publicação marcada; nenhuma foto foi enviada (o site mostra as iniciais). A ordem da lista é a ordem em que as pessoas aparecem na página.",
   "atualizadoEm": "2026-12-09",
-  "membros": [],
+  "fonte": "Questionário respondido pela diretoria da LAES (09/12/2026)",
+  "membros": [
+    {
+      "nome": "Amanda Victória Borges Silva",
+      "cargo": "Presidente",
+      "area": "",
+      "autorizado": true,
+      "foto": "",
+      "fotoAutorizada": false,
+      "linkedin": "",
+      "github": ""
+    },
+    {
+      "nome": "Marcos Vinicius Muniz Arruda",
+      "cargo": "Vice-Presidente",
+      "area": "",
+      "autorizado": true,
+      "foto": "",
+      "fotoAutorizada": false,
+      "linkedin": "",
+      "github": ""
+    },
+    {
+      "nome": "Davi Abreu de Almeida",
+      "cargo": "Secretário Geral",
+      "area": "",
+      "autorizado": true,
+      "foto": "",
+      "fotoAutorizada": false,
+      "linkedin": "",
+      "github": ""
+    },
+    {
+      "nome": "Emilly Vitória dos Santos Reis",
+      "cargo": "Tech Lead de Eventos",
+      "area": "",
+      "autorizado": true,
+      "foto": "",
+      "fotoAutorizada": false,
+      "linkedin": "",
+      "github": ""
+    },
+    {
+      "nome": "Elias Laignier Santos de Oliveira",
+      "cargo": "Diretoria de Extensão, Pesquisa e Ensino",
+      "area": "",
+      "autorizado": true,
+      "foto": "",
+      "fotoAutorizada": false,
+      "linkedin": "",
+      "github": ""
+    },
+    {
+      "nome": "Willian Douglas Lima Ribeiro Pugas",
+      "cargo": "Diretoria de Marketing",
+      "area": "",
+      "autorizado": true,
+      "foto": "",
+      "fotoAutorizada": false,
+      "linkedin": "",
+      "github": ""
+    },
+    {
+      "nome": "Prof. Me. Silvano Malfatti",
+      "cargo": "Tutor",
+      "area": "",
+      "autorizado": true,
+      "foto": "",
+      "fotoAutorizada": false,
+      "linkedin": "",
+      "github": ""
+    }
+  ],
   "_exemploDeMembro": {
     "nome": "Nome da pessoa",
     "cargo": "Cargo na Liga",
