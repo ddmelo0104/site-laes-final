@@ -19,8 +19,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <!-- Estilos só desta página (crie o arquivo e tire o comentário):
-  <link rel="stylesheet" href="assets/css/pages/processo-seletivo.css"> -->
+  <link rel="stylesheet" href="assets/css/pages/processo-seletivo.css">
   <script>
     /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
     (function () {
@@ -38,11 +37,16 @@
     })();
   </script>
   <script type="module" src="assets/js/main.js"></script>
-  <!-- Script só desta página (crie o arquivo e tire o comentário):
-  <script type="module" src="assets/js/pages/processo-seletivo.js"></script> -->
+  <script type="module" src="assets/js/pages/processo-seletivo.js"></script>
 </head>
 <body data-page="processo-seletivo">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      As etapas do processo seletivo precisam de JavaScript. Acompanhe as novidades no Instagram da LAES:
+      <a href="https://www.instagram.com/laes.eng/">@laes.eng</a>.
+    </p>
+  </noscript>
 
   <div data-component="header"></div>
 
@@ -54,21 +58,60 @@
           <a href="index.html">~/laes</a> / <span aria-current="page">processo-seletivo</span>
         </nav>
         <h1 id="titulo-pagina">Processo seletivo</h1>
-        <p class="lead">Como entrar para a Liga: quem pode participar, etapas e como se inscrever.</p>
+        <p class="lead">
+          Como entrar para a LAES: quem pode participar, requisitos, etapas e datas. Quando a Liga abrir
+          as inscrições, esta página mostra o andamento de cada etapa.
+        </p>
+        <div class="ps-hero" data-situacao aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- Página provisória: o conteúdo completo entra no lugar desta seção. -->
-    <section class="section" aria-label="Página em construção">
-      <div class="container container--narrow">
-        <div class="state" data-reveal>
-          <span class="state__code">// TODO: processo-seletivo.html em construção</span>
-          <p>Esta página ainda está sendo construída. Enquanto isso, acompanhe a LAES no Instagram.</p>
-          <div class="cluster">
-            <a class="btn btn--primary btn--sm" href="index.html">Página inicial</a>
-            <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">@laes.eng</a>
+    <section class="section section--tight" id="etapas" aria-labelledby="etapas-titulo">
+      <div class="container">
+        <div class="ps-layout">
+          <div class="ps-main">
+            <div class="section-head ps-head" data-reveal>
+              <p class="eyebrow">gh run view processo-seletivo</p>
+              <h2 id="etapas-titulo">Etapas</h2>
+              <div class="segmented" role="group" aria-label="Forma de exibição das etapas">
+                <button type="button" data-vista="pipeline" aria-pressed="true">pipeline</button>
+                <button type="button" data-vista="yml" aria-pressed="false">.yml</button>
+              </div>
+            </div>
+
+            <div class="workflow" data-vista-painel="pipeline" data-reveal>
+              <div class="workflow__bar">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                <span class="workflow__file">.github/workflows/processo-seletivo.yml</span>
+                <span data-workflow-status></span>
+              </div>
+              <ol class="workflow__jobs" role="list" data-etapas>
+                <li class="loading" role="status">carregando etapas</li>
+              </ol>
+            </div>
+
+            <figure class="code-window" data-vista-painel="yml" hidden>
+              <div class="code-window__bar">
+                <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-window__title">.github/workflows/processo-seletivo.yml</span>
+              </div>
+              <pre class="code"><code data-yml></code></pre>
+              <figcaption class="visually-hidden">As etapas do processo seletivo escritas como um arquivo de workflow.</figcaption>
+            </figure>
           </div>
+
+          <aside class="ps-aside" aria-labelledby="ficha-titulo">
+            <div class="stack" data-reveal>
+              <h2 class="ps-aside__title" id="ficha-titulo">Resumo</h2>
+              <dl class="facts" data-ficha></dl>
+            </div>
+            <div class="stack" id="requisitos" data-reveal>
+              <h2 class="ps-aside__title" id="requisitos-titulo">Requisitos</h2>
+              <ul class="ps-checklist" role="list" aria-labelledby="requisitos-titulo" data-requisitos></ul>
+            </div>
+          </aside>
         </div>
+        <p class="ps-updated" data-atualizado></p>
       </div>
     </section>
   </main>

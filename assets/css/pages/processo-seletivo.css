@@ -1,0 +1,261 @@
+/* ==========================================================================
+   processo-seletivo.css · Processo seletivo (processo-seletivo.html)
+   As etapas aparecem como um workflow de CI: cada etapa é um "job".
+   ========================================================================== */
+
+/* ---- Cabeçalho ------------------------------------------------------------------- */
+
+.ps-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.ps-hero__cmd {
+  flex-basis: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.ps-hero__info {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* ---- Layout -------------------------------------------------------------------------- */
+
+.ps-layout {
+  display: grid;
+  gap: var(--space-7);
+}
+
+@media (min-width: 960px) {
+  .ps-layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.ps-main,
+.ps-aside {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.ps-head {
+  margin-bottom: 0;
+}
+
+.ps-head .segmented {
+  justify-self: start;
+}
+
+.ps-aside__title {
+  font-size: var(--fs-lg);
+}
+
+/* Na coluna lateral a ficha fica em uma coluna só, e os selos podem quebrar linha. */
+.ps-aside .facts > div {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ps-aside .badge {
+  height: auto;
+  min-height: 26px;
+  white-space: normal;
+}
+
+.ps-updated {
+  margin-top: var(--space-7);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-subtle);
+}
+
+/* ---- Workflow (pipeline) ---------------------------------------------------------------- */
+
+.workflow {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.workflow__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+.workflow__bar .icon {
+  color: var(--accent);
+}
+
+.workflow__file {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workflow__bar [data-workflow-status] {
+  margin-left: auto;
+}
+
+/* "ol.workflow__jobs[role=list]": o base.css zera o padding de listas com role="list". */
+.workflow .workflow__jobs {
+  display: grid;
+  padding: var(--space-5);
+  list-style: none;
+}
+
+.workflow__jobs > .state {
+  margin: 0;
+}
+
+/* Cada job: ícone de situação + texto, ligados por uma linha vertical. */
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  bottom: 0.25rem;
+  left: calc(1rem - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.job:last-child::before {
+  display: none;
+}
+
+.job--concluida::before {
+  background: var(--success-border);
+}
+
+.job__status {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-subtle);
+}
+
+.job__status .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.job--concluida .job__status {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.job--atual .job__status {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.job--a-definir .job__status {
+  border-style: dashed;
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.job__body {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-top: 0.2rem;
+}
+
+.job__name {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.job__meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-subtle);
+}
+
+.job__desc {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .job--atual .job__status {
+    animation: job-pulso 1.8s var(--ease-in-out) infinite;
+  }
+}
+
+@keyframes job-pulso {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+/* ---- Requisitos (checklist estilo pull request) ----------------------------------------- */
+
+.ps-checklist {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.ps-checklist li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.ps-checklist__box {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  white-space: nowrap;
+}
