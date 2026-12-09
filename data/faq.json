@@ -1,0 +1,148 @@
+{
+  "_leiaMe": "Perguntas frequentes (página faq.html), no formato de uma página de manual: LAES(1). Para incluir uma pergunta, copie _exemploDePergunta para dentro de perguntas. id: só letras minúsculas, números e hífen (vira o link faq.html#id). secao: uma das chaves de secoes. resposta: lista de parágrafos, sem HTML. links: opcionais, com rotulo e href (página do site ou endereço https). Quando a resposta ainda não for conhecida, use exatamente [conteúdo a confirmar pela LAES]. Chaves que começam com _ são ignoradas pelo site.",
+  "atualizadoEm": "2026-12-09",
+  "secoes": {
+    "sobre": { "rotulo": "Sobre a Liga" },
+    "eventos": { "rotulo": "Eventos" },
+    "participar": { "rotulo": "Participar" },
+    "contato": { "rotulo": "Contato" },
+    "site": { "rotulo": "Este site" }
+  },
+  "perguntas": [
+    {
+      "id": "o-que-e-a-laes",
+      "secao": "sobre",
+      "pergunta": "O que é a LAES?",
+      "resposta": [
+        "A LAES é a Liga Acadêmica de Engenharia de Software do UniCatólica, em Palmas-TO. Ela organiza atividades como workshops e o HackaRun, e busca aproximar os estudantes das práticas e ferramentas usadas pelas empresas de tecnologia.",
+        "O site do HackaRun 2026 usa o nome \"Liga Acadêmica de Engenharia de Software e Inteligência Artificial\". Qual é o nome oficial atual: [conteúdo a confirmar pela LAES]"
+      ],
+      "links": [{ "rotulo": "Sobre a LAES", "href": "sobre.html" }]
+    },
+    {
+      "id": "a-laes-e-do-unicatolica",
+      "secao": "sobre",
+      "pergunta": "A LAES faz parte do UniCatólica?",
+      "resposta": [
+        "Sim. A LAES é a liga acadêmica do curso de Engenharia de Software do UniCatólica (Centro Universitário Católica do Tocantins). O UniCatólica também realizou o HackaRun 2026, organizado pela Liga."
+      ],
+      "links": [{ "rotulo": "UniCatólica e o curso", "href": "sobre.html#unicatolica" }]
+    },
+    {
+      "id": "onde-a-laes-fica",
+      "secao": "sobre",
+      "pergunta": "Onde a LAES fica?",
+      "resposta": [
+        "Os eventos divulgados pela Liga aconteceram no UniCatólica, Unidade I, em Palmas-TO. O endereço completo e o link para o mapa estão no rodapé de todas as páginas e na página de contato.",
+        "Sala ou ponto de encontro fixo da Liga: [conteúdo a confirmar pela LAES]"
+      ],
+      "links": [{ "rotulo": "Contato e endereço", "href": "contato.html" }]
+    },
+    {
+      "id": "como-acompanhar-os-eventos",
+      "secao": "eventos",
+      "pergunta": "Como fico sabendo dos próximos eventos?",
+      "resposta": [
+        "Pela agenda do site, que mostra os eventos futuros e os que já aconteceram, e pelo Instagram da Liga, @laes.eng."
+      ],
+      "links": [
+        { "rotulo": "Agenda de eventos", "href": "eventos.html" },
+        { "rotulo": "Instagram @laes.eng", "href": "https://www.instagram.com/laes.eng/" }
+      ]
+    },
+    {
+      "id": "eventos-sao-abertos",
+      "secao": "eventos",
+      "pergunta": "Quem não é da Liga pode ir aos eventos?",
+      "resposta": [
+        "Em pelo menos parte deles, sim: as oficinas da programação do HackaRun 2026 foram abertas ao público. A página de cada evento na agenda informa como participar.",
+        "Regra geral para os eventos da Liga: [conteúdo a confirmar pela LAES]"
+      ],
+      "links": [{ "rotulo": "HackaRun 2026 na agenda", "href": "eventos.html#hackarun-2026" }]
+    },
+    {
+      "id": "quanto-custa",
+      "secao": "eventos",
+      "pergunta": "Os eventos são pagos?",
+      "resposta": ["[conteúdo a confirmar pela LAES]"],
+      "links": []
+    },
+    {
+      "id": "como-entrar-na-liga",
+      "secao": "participar",
+      "pergunta": "Como faço para entrar na Liga?",
+      "resposta": [
+        "Pelo processo seletivo da LAES. Período, requisitos e etapas ainda serão divulgados pela Liga. Enquanto isso, a página do processo seletivo permite registrar interesse para ser avisado quando abrir."
+      ],
+      "links": [
+        { "rotulo": "Processo seletivo", "href": "processo-seletivo.html" },
+        { "rotulo": "Quero ser avisado", "href": "processo-seletivo.html#avise-me" }
+      ]
+    },
+    {
+      "id": "preciso-ser-de-engenharia-de-software",
+      "secao": "participar",
+      "pergunta": "Preciso ser aluno de Engenharia de Software para participar?",
+      "resposta": [
+        "Para entrar na Liga: [conteúdo a confirmar pela LAES]",
+        "Os requisitos aparecem na página do processo seletivo assim que a LAES divulgar."
+      ],
+      "links": [{ "rotulo": "Requisitos do processo seletivo", "href": "processo-seletivo.html#requisitos" }]
+    },
+    {
+      "id": "quem-e-a-diretoria",
+      "secao": "participar",
+      "pergunta": "Quem faz parte da diretoria?",
+      "resposta": [
+        "Os nomes da diretoria e dos membros só aparecem no site com a autorização de cada pessoa. A página da diretoria explica como a LAES publica essas informações."
+      ],
+      "links": [{ "rotulo": "Diretoria e membros", "href": "diretoria.html" }]
+    },
+    {
+      "id": "como-falar-com-a-laes",
+      "secao": "contato",
+      "pergunta": "Como falo com a LAES?",
+      "resposta": [
+        "Pelo formulário da página de contato ou pelo Instagram @laes.eng.",
+        "E-mail oficial da Liga: [conteúdo a confirmar pela LAES]"
+      ],
+      "links": [
+        { "rotulo": "Formulário de contato", "href": "contato.html?assunto=duvida" },
+        { "rotulo": "Instagram @laes.eng", "href": "https://www.instagram.com/laes.eng/" }
+      ]
+    },
+    {
+      "id": "propor-evento-ou-parceria",
+      "secao": "contato",
+      "pergunta": "Posso propor um evento, um workshop ou uma parceria?",
+      "resposta": [
+        "Sim. No formulário de contato, escolha o assunto \"Proposta de evento ou workshop\" ou \"Parceria\" e conte a ideia. A página de parceiros mostra quem já fez eventos com a Liga."
+      ],
+      "links": [
+        { "rotulo": "Propor evento", "href": "contato.html?assunto=evento" },
+        { "rotulo": "Propor parceria", "href": "contato.html?assunto=parceria" },
+        { "rotulo": "Parceiros", "href": "parceiros.html" }
+      ]
+    },
+    {
+      "id": "quem-fez-este-site",
+      "secao": "site",
+      "pergunta": "Quem fez este site?",
+      "resposta": [
+        "Estudantes, como projeto do Exame Final da disciplina Soluções para Internet. O site usa só HTML, CSS e JavaScript, é publicado no GitHub Pages e tem o código aberto.",
+        "Informações que ainda não foram confirmadas pela Liga aparecem com o aviso \"a confirmar pela LAES\"."
+      ],
+      "links": [
+        { "rotulo": "Projeto do site", "href": "projetos.html#site-oficial" },
+        { "rotulo": "Código no GitHub", "href": "https://github.com/ddmelo0104/site-laes-final" }
+      ]
+    }
+  ],
+  "_exemploDePergunta": {
+    "id": "pergunta-curta",
+    "secao": "sobre",
+    "pergunta": "Texto da pergunta?",
+    "resposta": ["Primeiro parágrafo da resposta."],
+    "links": [{ "rotulo": "Página relacionada", "href": "sobre.html" }]
+  }
+}
