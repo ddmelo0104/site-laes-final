@@ -29,12 +29,17 @@ function membrosPublicos(membros = []) {
 
 /**
  * Iniciais para o monograma: primeira letra do primeiro e do último nome.
- * "Ana Maria Souza" vira "AS"; "Ana" vira "A".
+ * "Ana Maria Souza" vira "AS"; "Ana" vira "A". Títulos abreviados ("Prof.", "Me.")
+ * não contam: "Prof. Me. Silvano Malfatti" vira "SM".
  * @param {string} nome
  * @returns {string}
  */
 function iniciais(nome) {
-  const partes = String(nome).trim().split(/\s+/).filter((p) => p.length > 2 || /^[A-ZÀ-Ý]/.test(p));
+  const partes = String(nome)
+    .trim()
+    .split(/\s+/)
+    .filter((p) => !p.endsWith('.'))
+    .filter((p) => p.length > 2 || /^[A-ZÀ-Ý]/.test(p));
   if (!partes.length) return '?';
   const primeira = partes[0][0];
   const ultima = partes.length > 1 ? partes[partes.length - 1][0] : '';
@@ -67,10 +72,13 @@ function fotoSegura(caminho) {
 /** id do cartão de um membro (vira o link diretoria.html#membro-ana-souza). */
 const idDoMembro = (membro) => `membro-${slugify(membro.nome)}`;
 
-/** Usuário do GitHub a partir do endereço do perfil (ou o nome em formato de slug). */
-function usuarioGitHub(membro) {
+/**
+ * Dono da linha no CODEOWNERS: o @usuário do GitHub quando a pessoa informou o perfil;
+ * sem perfil, o próprio nome (para não sugerir uma conta do GitHub que pode ser de outra pessoa).
+ */
+function donoNoCodeowners(membro) {
   const usuario = urlSegura(membro.github).match(/github\.com\/([\w-]+)/i)?.[1];
-  return usuario || slugify(membro.nome);
+  return usuario ? `@${usuario}` : membro.nome;
 }
 
 /* ---- Cartões ------------------------------------------------------------------------------ */
@@ -134,19 +142,22 @@ function renderMembros(publicos) {
 function codeowners(publicos) {
   const comentario = (texto) => `<span class="tok-c"># ${escapeHTML(texto)}</span>`;
   const pendente = '<span class="tok-warn">a confirmar pela LAES</span>';
+  const caminho = (membro) => (isPending(membro.area) ? '*' : `/${slugify(membro.area)}/`);
+  // Colunas alinhadas pelo maior valor de cada uma (cargos e nomes podem ser longos).
+  const largCaminho = Math.max(1, ...publicos.map((m) => caminho(m).length));
+  const largDono = Math.max('@laes'.length, ...publicos.map((m) => donoNoCodeowners(m).length));
   const linhas = publicos.map((membro) => {
-    const area = isPending(membro.area) ? '*' : `/${slugify(membro.area)}/`;
-    const dono = `@${usuarioGitHub(membro)}`;
     const cargo = isPending(membro.cargo) ? pendente : `<span class="tok-c"># ${escapeHTML(membro.cargo)}</span>`;
-    return `<span class="tok-p">${escapeHTML(area.padEnd(15))}</span> <span class="tok-f">${escapeHTML(dono.padEnd(21))}</span> ${cargo}`;
+    return `<span class="tok-p">${escapeHTML(caminho(membro).padEnd(largCaminho))}</span>  <span class="tok-f">${escapeHTML(donoNoCodeowners(membro).padEnd(largDono))}</span>  ${cargo}`;
   });
+  const geral = linhas.length ? comentario('diretoria da Liga') : `${comentario('diretoria:')} ${pendente}`;
 
   return [
     comentario('.github/CODEOWNERS'),
     comentario('Quem cuida de cada parte da LAES.'),
     comentario('Só entra quem autorizou a publicação.'),
     '',
-    `<span class="tok-p">${'*'.padEnd(15)}</span> <span class="tok-f">${'@laes'.padEnd(21)}</span> ${comentario('diretoria:')} ${pendente}`,
+    `<span class="tok-p">${'*'.padEnd(largCaminho)}</span>  <span class="tok-f">${'@laes'.padEnd(largDono)}</span>  ${geral}`,
     ...(linhas.length ? linhas : ['', comentario('nenhum membro publicado ainda')]),
   ].join('\n');
 }
@@ -158,6 +169,7 @@ function renderFicha(site, dados, publicos) {
     <div><dt>membros publicados</dt><dd>${publicos.length}</dd></div>
     <div><dt>orientação docente</dt><dd>${text(site.orientacao)}</dd></div>
     <div><dt>como entrar</dt><dd><a href="processo-seletivo.html">processo seletivo</a></dd></div>
+    ${isPending(dados.fonte) ? '' : `<div><dt>fonte</dt><dd>${escapeHTML(dados.fonte)}</dd></div>`}
     ${dados.atualizadoEm ? `<div><dt>atualizado em</dt><dd>${escapeHTML(formatShortDate(dados.atualizadoEm))}</dd></div>` : ''}`;
 }
 

@@ -65,7 +65,7 @@ registerSearchSource({
 registerPaletteItems([
   {
     id: 'diretoria-como-publicar',
-    titulo: 'Como publicar a diretoria',
+    titulo: 'Como atualizar a diretoria',
     subtitulo: 'diretoria.html#como-publicar',
     grupo: 'Diretoria',
     icone: 'hash',
