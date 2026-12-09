@@ -25,6 +25,45 @@
   color: var(--text-subtle);
 }
 
+/* ---- Busca, categorias e ordem -------------------------------------------------------- */
+
+.news-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.news-toolbar .search-input {
+  flex: 1 1 280px;
+  max-width: none;
+}
+
+.news-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.news-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin: var(--space-5) 0 var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.news-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
 /* ---- CHANGELOG ------------------------------------------------------------------------ */
 
 .changelog {

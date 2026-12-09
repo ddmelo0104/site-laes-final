@@ -68,6 +68,27 @@
 
     <section class="section section--tight" aria-label="Lista de notícias">
       <div class="container container--narrow">
+        <div class="news-toolbar" data-reveal>
+          <div class="search-input" role="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="visually-hidden" for="busca-noticias">Buscar notícias</label>
+            <input class="input" id="busca-noticias" type="search" placeholder="Buscar por título, evento ou assunto" autocomplete="off" data-search-shortcut>
+            <span class="kbd" aria-hidden="true">/</span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Ordem das notícias">
+            <button type="button" data-ordem="desc" aria-pressed="true">mais recentes</button>
+            <button type="button" data-ordem="asc" aria-pressed="false">mais antigas</button>
+          </div>
+        </div>
+
+        <div class="news-categories" role="group" aria-label="Filtrar por categoria" data-categorias></div>
+
+        <div class="news-status-line">
+          <p class="news-count" aria-live="polite" data-contagem></p>
+          <button type="button" class="btn btn--ghost btn--sm" data-limpar hidden>Limpar filtros</button>
+        </div>
+
         <div class="changelog" data-noticias>
           <p class="loading" role="status">carregando notícias</p>
         </div>
