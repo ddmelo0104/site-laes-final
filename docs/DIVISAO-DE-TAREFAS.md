@@ -25,7 +25,7 @@ repositório.
 | | GitHub | Nome |
 |---|---|---|
 | Integrante 1 | [@ddmelo0104](https://github.com/ddmelo0104) | *[preencher no PDF de entrega]* |
-| Integrante 2 | *[@usuario-do-github]* | *[preencher no PDF de entrega]* |
+| Integrante 2 | [@gabrielviniciusmoraes-ctrl](https://github.com/gabrielviniciusmoraes-ctrl) | *[preencher no PDF de entrega]* |
 
 ## Integrante 1 · fundação, núcleo e páginas Início, Sobre, Eventos e Contato
 
@@ -53,7 +53,7 @@ repositório.
 
 | Tarefa | Situação |
 |---|---|
-| Página **Projetos**: `data/projetos.json`, cartões, busca e filtro por situação | A fazer |
+| Página **Projetos**: `data/projetos.json`, cartões, busca e filtro por situação | Em andamento |
 | Página **Diretoria e membros**: `data/diretoria.json`, cargos, aviso de autorização | A fazer |
 | Página **Processo seletivo**: `data/processo-seletivo.json`, etapas e formulário de interesse | A fazer |
 | Página **Parceiros e apoiadores**: `data/parceiros.json` com os parceiros verificados | A fazer |
@@ -83,4 +83,4 @@ longo dos dias em que o trabalho acontece:
 | Integrante | Commits | Onde ver |
 |---|---|---|
 | Integrante 1 | cerca de 28 | [commits de @ddmelo0104](https://github.com/ddmelo0104/site-laes-final/commits/main?author=ddmelo0104) |
-| Integrante 2 | cerca de 28 | Commits na branch `main` com a conta do Integrante 2 |
+| Integrante 2 | cerca de 28 | [commits de @gabrielviniciusmoraes-ctrl](https://github.com/ddmelo0104/site-laes-final/commits/main?author=gabrielviniciusmoraes-ctrl) |
