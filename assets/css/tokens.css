@@ -1,0 +1,228 @@
+/* ==========================================================================
+   tokens.css · Design tokens do site da LAES
+   --------------------------------------------------------------------------
+   Toda cor, fonte, espaçamento e raio do site sai daqui. Para mudar a
+   identidade visual, altere este arquivo, nunca valores soltos nas páginas.
+   A cor base (#211753) foi extraída do logotipo oficial da LAES.
+   ========================================================================== */
+
+/* Fontes hospedadas no próprio site (licença SIL OFL 1.1, ver assets/fonts) */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/geist-latin-wght.woff2") format("woff2-variations"),
+       url("../fonts/geist-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/geist-mono-latin-wght.woff2") format("woff2-variations"),
+       url("../fonts/geist-mono-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Paleta da LAES -------------------------------------------------- */
+  --laes-950: #0b0720;
+  --laes-900: #120c33;
+  --laes-800: #1a1145;
+  --laes-700: #211753; /* cor oficial do logotipo */
+  --laes-600: #2f2378;
+  --laes-500: #4536a6;
+  --laes-400: #6a5cd6;
+  --laes-300: #9a8ff0;
+  --laes-200: #c9c3f8;
+  --laes-100: #e6e3fc;
+  --laes-50: #f4f3fe;
+  --white: #ffffff;
+
+  /* ---- Cores de sintaxe (só dentro de blocos de código e do terminal) -- */
+  --syn-text: #e6e3fc;
+  --syn-muted: #a39fca;
+  --syn-comment: #8f8abb;
+  --syn-keyword: #c4b5ff;
+  --syn-string: #9ee6b8;
+  --syn-number: #ffcb8b;
+  --syn-fn: #8ec5ff;
+  --syn-prop: #f0edff;
+  --syn-prompt: #b4a8ff;
+  --syn-ok: #7fe0a8;
+  --syn-warn: #ffd27a;
+  --syn-err: #ff9a8f;
+
+  /* ---- Tipografia ------------------------------------------------------ */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3rem);
+  --fs-xl: clamp(1.25rem, 1.12rem + 0.6vw, 1.6rem);
+  --fs-2xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem);
+  --fs-3xl: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
+  --fs-4xl: clamp(2.4rem, 1.6rem + 3.6vw, 4.25rem);
+  --fs-display: clamp(2.7rem, 1.55rem + 5vw, 5.4rem);
+
+  --lh-tight: 1.04;
+  --lh-snug: 1.25;
+  --lh-base: 1.65;
+
+  --tracking-tight: -0.035em;
+  --tracking-snug: -0.02em;
+  --tracking-mono: 0.01em;
+
+  /* ---- Espaçamento (escala de 4 px) ----------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4rem, 2.5rem + 6vw, 8.5rem);
+
+  /* ---- Formas ----------------------------------------------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container: 1200px;
+  --container-narrow: 760px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --header-h: 68px;
+
+  /* ---- Movimento -------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 600ms;
+
+  --z-header: 50;
+  --z-overlay: 80;
+  --z-toast: 100;
+}
+
+/* ==========================================================================
+   Tema claro (padrão)
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fbfaff;
+  --bg-alt: #f4f2fc;
+  --surface: #ffffff;
+  --surface-2: #f4f2fc;
+  --surface-3: #ebe8f8;
+  --border: #e3e0f2;
+  --border-strong: #cbc6e7;
+
+  --text: #16122f;
+  --text-muted: #524d72;
+  --text-subtle: #67628a;
+
+  --primary: var(--laes-700);
+  --primary-hover: var(--laes-600);
+  --on-primary: #ffffff;
+  --accent: #4536a6;
+  --accent-hover: #211753;
+  --accent-soft: #eceafd;
+  --accent-soft-border: #d6d1f7;
+  --focus: #6a5cd6;
+
+  --success: #13774a;
+  --success-bg: #e6f5ed;
+  --success-border: #a8dcc0;
+  --warning: #7d4c00;
+  --warning-bg: #fff4dc;
+  --warning-border: #e6b45a;
+  --danger: #b42318;
+  --danger-bg: #fdecea;
+  --danger-border: #f3b3ac;
+
+  --code-bg: #160f3d;
+  --code-bar: #1e1650;
+  --code-border: rgba(33, 23, 83, 0.18);
+
+  --grid-line: rgba(33, 23, 83, 0.06);
+  --circuit-line: rgba(33, 23, 83, 0.13);
+  --circuit-node: rgba(33, 23, 83, 0.28);
+  --circuit-pulse: #4536a6;
+  --circuit-glow: rgba(69, 54, 166, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(22, 18, 47, 0.06), 0 1px 1px rgba(22, 18, 47, 0.04);
+  --shadow: 0 10px 30px -12px rgba(33, 23, 83, 0.18), 0 2px 6px rgba(22, 18, 47, 0.05);
+  --shadow-lg: 0 30px 60px -20px rgba(33, 23, 83, 0.3), 0 8px 20px -8px rgba(33, 23, 83, 0.12);
+
+  --header-bg: rgba(251, 250, 255, 0.78);
+  --selection: #d6d1f7;
+}
+
+/* ==========================================================================
+   Tema escuro
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0c0822;
+  --bg-alt: #100b2b;
+  --surface: #130e2e;
+  --surface-2: #1a143d;
+  --surface-3: #231b50;
+  --border: #2a2260;
+  --border-strong: #3d3380;
+
+  --text: #efedff;
+  --text-muted: #b6b1d9;
+  --text-subtle: #9a94c6;
+
+  --primary: #d3cdfb;
+  --primary-hover: #e9e6fd;
+  --on-primary: #160f3d;
+  --accent: #b2a8ff;
+  --accent-hover: #d3cdfb;
+  --accent-soft: #211a4d;
+  --accent-soft-border: #3a3080;
+  --focus: #9a8ff0;
+
+  --success: #74dba5;
+  --success-bg: #0f2a20;
+  --success-border: #1f5a41;
+  --warning: #f5c86e;
+  --warning-bg: #2a1f0b;
+  --warning-border: #6f531c;
+  --danger: #ff958a;
+  --danger-bg: #2e1215;
+  --danger-border: #6e2a2a;
+
+  --code-bg: #08051a;
+  --code-bar: #0f0a27;
+  --code-border: rgba(178, 168, 255, 0.16);
+
+  --grid-line: rgba(178, 168, 255, 0.05);
+  --circuit-line: rgba(178, 168, 255, 0.1);
+  --circuit-node: rgba(178, 168, 255, 0.24);
+  --circuit-pulse: #b2a8ff;
+  --circuit-glow: rgba(154, 143, 240, 0.45);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.7), 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+
+  --header-bg: rgba(12, 8, 34, 0.74);
+  --selection: #3d3380;
+}
