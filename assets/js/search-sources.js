@@ -7,7 +7,8 @@
  */
 import { registerSearchSource, registerPaletteItems } from './components/command-palette.js';
 import { fetchJSON } from './core/data.js';
-import { formatRange } from './core/format.js';
+import { isPending } from './core/dom.js';
+import { formatRange, slugify } from './core/format.js';
 
 registerSearchSource({
   grupo: 'Eventos',
@@ -40,6 +41,37 @@ registerSearchSource({
     }));
   },
 });
+
+// Só quem autorizou a publicação ("autorizado": true) aparece na busca.
+registerSearchSource({
+  grupo: 'Diretoria',
+  carregar: async () => {
+    const { membros = [] } = await fetchJSON('data/diretoria.json');
+    return membros
+      .filter((m) => m.autorizado === true && !isPending(m.nome))
+      .map((m) => ({
+        id: `membro-${slugify(m.nome)}`,
+        titulo: m.nome,
+        subtitulo: isPending(m.cargo) ? 'Diretoria e membros' : m.cargo,
+        grupo: 'Diretoria',
+        icone: 'user',
+        href: `diretoria.html#membro-${slugify(m.nome)}`,
+        palavras: ['diretoria membro equipe', m.area].join(' '),
+      }));
+  },
+});
+
+registerPaletteItems([
+  {
+    id: 'diretoria-como-publicar',
+    titulo: 'Como publicar a diretoria',
+    subtitulo: 'diretoria.html#como-publicar',
+    grupo: 'Diretoria',
+    icone: 'hash',
+    href: 'diretoria.html#como-publicar',
+    palavras: 'diretoria membros autorizacao foto privacidade json',
+  },
+]);
 
 // Atalhos para as seções da página Sobre.
 registerPaletteItems(
