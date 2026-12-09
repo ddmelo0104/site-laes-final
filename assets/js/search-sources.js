@@ -5,7 +5,7 @@
  * pela primeira vez. Para incluir um novo JSON na busca, registre uma fonte
  * aqui, depois que o arquivo existir na pasta data/.
  */
-import { registerSearchSource } from './components/command-palette.js';
+import { registerSearchSource, registerPaletteItems } from './components/command-palette.js';
 import { fetchJSON } from './core/data.js';
 import { formatRange } from './core/format.js';
 
@@ -24,3 +24,23 @@ registerSearchSource({
     }));
   },
 });
+
+// Atalhos para as seções da página Sobre.
+registerPaletteItems(
+  [
+    ['missao', 'Missão', 'missao proposito objetivo'],
+    ['visao', 'Visão', 'visao futuro'],
+    ['valores', 'Valores', 'valores principios cultura'],
+    ['historia', 'História da LAES', 'historia linha do tempo git log fundacao'],
+    ['unicatolica', 'UniCatólica e o curso', 'faculdade universidade catolica curso engenharia de software endereco'],
+    ['fontes', 'Fontes das informações', 'referencias links fontes'],
+  ].map(([ancora, titulo, palavras]) => ({
+    id: `sobre-${ancora}`,
+    titulo,
+    subtitulo: `sobre.html#${ancora}`,
+    grupo: 'Sobre',
+    icone: 'hash',
+    href: `sobre.html#${ancora}`,
+    palavras,
+  })),
+);

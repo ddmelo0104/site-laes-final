@@ -15,11 +15,11 @@
   "valores": {
     "itens": [],
     "proposta": [
-      { "nome": "aprenderFazendo", "descricao": "Prática acima da teoria isolada: oficinas, projetos e desafios reais." },
-      { "nome": "compartilhar", "descricao": "Quem aprende ensina; conhecimento circula entre os períodos." },
-      { "nome": "colaborar", "descricao": "Projetos em equipe, como no mercado." },
-      { "nome": "etica", "descricao": "Responsabilidade com pessoas, dados e com a comunidade." },
-      { "nome": "inclusao", "descricao": "Espaço aberto para quem está começando." }
+      { "nome": "aprenderFazendo", "titulo": "Aprender fazendo", "descricao": "Prática acima da teoria isolada: oficinas, projetos e desafios reais." },
+      { "nome": "compartilhar", "titulo": "Compartilhar", "descricao": "Quem aprende ensina; conhecimento circula entre os períodos." },
+      { "nome": "colaborar", "titulo": "Colaborar", "descricao": "Projetos em equipe, como no mercado." },
+      { "nome": "etica", "titulo": "Ética", "descricao": "Responsabilidade com pessoas, dados e com a comunidade." },
+      { "nome": "inclusao", "titulo": "Inclusão", "descricao": "Espaço aberto para quem está começando." }
     ]
   },
   "atividades": [

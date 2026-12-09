@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre · LAES</title>
+  <meta name="description" content="O que é a LAES, a Liga Acadêmica de Engenharia de Software do UniCatólica: propósito, missão, visão, valores, história e a instituição onde a Liga acontece.">
+  <meta name="theme-color" content="#fbfaff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="LAES">
+  <meta property="og:title" content="Sobre a LAES · Liga Acadêmica de Engenharia de Software">
+  <meta property="og:description" content="Propósito, missão, visão, valores, história e o UniCatólica, em Palmas-TO.">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/sobre.css">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add('js');
+      try {
+        var tema = localStorage.getItem('laes-tema');
+        if (tema !== 'light' && tema !== 'dark') {
+          tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        raiz.dataset.theme = tema;
+      } catch (erro) {
+        raiz.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/pages/sobre.js"></script>
+</head>
+<body data-page="sobre">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      Este site usa JavaScript para carregar o conteúdo desta página. A LAES é a Liga Acadêmica de Engenharia de Software
+      do UniCatólica, em Palmas-TO. Instagram: <a href="https://www.instagram.com/laes.eng/">@laes.eng</a>.
+    </p>
+  </noscript>
+
+  <div data-component="header"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <section class="page-hero" aria-labelledby="titulo-pagina">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Você está aqui">
+          <a href="index.html">~/laes</a> / <span aria-current="page">sobre</span>
+        </nav>
+        <h1 id="titulo-pagina">Sobre a LAES</h1>
+        <p class="lead" data-proposito>
+          A Liga Acadêmica de Engenharia de Software do UniCatólica, em Palmas, Tocantins.
+        </p>
+        <nav class="toc" aria-label="Nesta página">
+          <a href="#o-que-e">#o-que-e</a>
+          <a href="#missao">#missao-visao-valores</a>
+          <a href="#historia">#historia</a>
+          <a href="#unicatolica">#unicatolica</a>
+          <a href="#fontes">#fontes</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- O que é ------------------------------------------------------------------ -->
+    <section class="section" id="o-que-e" aria-labelledby="oque-titulo">
+      <div class="container split split--top">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">o que é</p>
+          <h2 id="oque-titulo">Uma liga acadêmica de Engenharia de Software.</h2>
+          <div class="prose" data-oque>
+            <p class="loading" role="status">carregando</p>
+          </div>
+          <div data-nome-obs></div>
+          <h3 class="about-subtitle">Frentes de atuação</h3>
+          <ul class="fronts" role="list" data-frentes></ul>
+        </div>
+        <div class="stack" data-reveal>
+          <p class="file-label" aria-hidden="true">ficha.txt</p>
+          <dl class="facts" data-ficha></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Missão, visão e valores ------------------------------------------------------- -->
+    <section class="section section--alt" id="missao" aria-labelledby="mvv-titulo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">missão, visão e valores</p>
+          <h2 id="mvv-titulo">Por que a liga existe.</h2>
+          <p class="lead">
+            Os textos oficiais ainda serão enviados pela LAES. Enquanto isso, mostramos uma proposta
+            escrita pelo grupo a partir das fontes públicas, marcada como a confirmar.
+          </p>
+        </div>
+
+        <div class="tabs" data-tabs data-reveal>
+          <div class="tabs__list" role="tablist" aria-label="Missão, visão e valores">
+            <button class="tabs__tab" type="button" role="tab" id="aba-missao" aria-controls="painel-missao" aria-selected="true">missao.md</button>
+            <button class="tabs__tab" type="button" role="tab" id="aba-visao" aria-controls="painel-visao" aria-selected="false" tabindex="-1">visao.md</button>
+            <button class="tabs__tab" type="button" role="tab" id="aba-valores" aria-controls="painel-valores" aria-selected="false" tabindex="-1">valores.json</button>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="painel-missao" aria-labelledby="aba-missao" tabindex="0" data-painel="missao">
+            <p class="loading" role="status">carregando</p>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="painel-visao" aria-labelledby="aba-visao" tabindex="0" data-painel="visao" hidden></div>
+          <div class="tabs__panel" role="tabpanel" id="painel-valores" aria-labelledby="aba-valores" tabindex="0" data-painel="valores" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- História ------------------------------------------------------------------------ -->
+    <section class="section" id="historia" aria-labelledby="historia-titulo">
+      <div class="container container--narrow">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">git log --historia</p>
+          <h2 id="historia-titulo">A história da liga, commit a commit.</h2>
+          <p class="lead">Do mais recente ao mais antigo, com a fonte de cada informação.</p>
+          <div class="segmented" role="group" aria-label="Formato da linha do tempo">
+            <button type="button" aria-pressed="true" data-formato="completo">completo</button>
+            <button type="button" aria-pressed="false" data-formato="oneline">--oneline</button>
+          </div>
+        </div>
+        <ol class="gitlog" role="list" data-historia>
+          <li class="loading" role="status">carregando</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- UniCatólica --------------------------------------------------------------------- -->
+    <section class="section section--alt" id="unicatolica" aria-labelledby="uni-titulo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">onde a liga acontece</p>
+          <h2 id="uni-titulo">UniCatólica, em Palmas</h2>
+          <p class="lead" data-uni-resumo></p>
+        </div>
+        <div class="split split--top">
+          <div class="stack" data-reveal>
+            <p class="file-label" aria-hidden="true">unicatolica.txt</p>
+            <dl class="facts" data-uni-fatos></dl>
+          </div>
+          <div class="stack" data-reveal>
+            <article class="course-card" data-curso aria-labelledby="curso-titulo"></article>
+            <div class="units" data-unidades></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fontes ----------------------------------------------------------------------------- -->
+    <section class="section" id="fontes" aria-labelledby="fontes-titulo">
+      <div class="container container--narrow">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">referências</p>
+          <h2 id="fontes-titulo">Fontes</h2>
+          <p class="lead">
+            As informações desta página foram levantadas em fontes públicas. O que não foi encontrado
+            aparece marcado como <span class="pending">a confirmar pela LAES</span>.
+          </p>
+        </div>
+        <ol class="sources" role="list" data-fontes></ol>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+</body>
+</html>
