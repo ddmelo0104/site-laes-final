@@ -1,0 +1,6 @@
+# robots.txt do site da LAES
+# Se o endereço do site mudar, troque também a linha Sitemap (ver README).
+User-agent: *
+Allow: /
+
+Sitemap: https://ddmelo0104.github.io/site-laes-final/sitemap.xml
