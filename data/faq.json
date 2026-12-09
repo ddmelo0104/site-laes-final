@@ -1,5 +1,5 @@
 {
-  "_leiaMe": "Perguntas frequentes (página faq.html), no formato de uma página de manual: LAES(1). Para incluir uma pergunta, copie _exemploDePergunta para dentro de perguntas. id: só letras minúsculas, números e hífen (vira o link faq.html#id). secao: uma das chaves de secoes. resposta: lista de parágrafos, sem HTML. links: opcionais, com rotulo e href (página do site ou endereço https). Quando a resposta ainda não for conhecida, use exatamente [conteúdo a confirmar pela LAES]. Chaves que começam com _ são ignoradas pelo site.",
+  "_leiaMe": "Perguntas frequentes (página faq.html), no formato de uma página de manual: LAES(1). Para incluir uma pergunta, copie _exemploDePergunta para dentro de perguntas. id: só letras minúsculas, números e hífen (vira o link faq.html#id). secao: uma das chaves de secoes. resposta: lista de parágrafos, sem HTML. links: opcionais, com rotulo e href (página do site, endereço https ou mailto: com o e-mail oficial). Quando a resposta ainda não for conhecida, use exatamente [conteúdo a confirmar pela LAES]. Chaves que começam com _ são ignoradas pelo site. As respostas sobre a Liga, a diretoria, o contato e a entrada na LAES seguem o questionário respondido pela diretoria da LAES (09/12/2026).",
   "atualizadoEm": "2026-12-09",
   "secoes": {
     "sobre": { "rotulo": "Sobre a Liga" },
@@ -14,17 +14,26 @@
       "secao": "sobre",
       "pergunta": "O que é a LAES?",
       "resposta": [
-        "A LAES é a Liga Acadêmica de Engenharia de Software do UniCatólica, em Palmas-TO. Ela organiza atividades como workshops e o HackaRun, e busca aproximar os estudantes das práticas e ferramentas usadas pelas empresas de tecnologia.",
-        "O site do HackaRun 2026 usa o nome \"Liga Acadêmica de Engenharia de Software e Inteligência Artificial\". Qual é o nome oficial atual: [conteúdo a confirmar pela LAES]"
+        "A LAES é uma organização acadêmica sem fins lucrativos vinculada ao curso de Engenharia de Software da UniCatólica (Palmas/TO). Seu objetivo é promover o ensino, a pesquisa e a extensão, complementando a formação dos estudantes por meio da integração entre teoria, prática, mercado de trabalho e comunidade.",
+        "O nome oficial é Liga Acadêmica de Engenharia de Software (LAES). A Liga organiza workshops, oficinas, palestras e eventos como o HackaRun."
       ],
       "links": [{ "rotulo": "Sobre a LAES", "href": "sobre.html" }]
+    },
+    {
+      "id": "quando-a-laes-foi-fundada",
+      "secao": "sobre",
+      "pergunta": "Quando a LAES foi fundada?",
+      "resposta": [
+        "Em 13 de novembro de 2024, por um grupo de estudantes e professores da UniCatólica, para aproximar a sala de aula da prática profissional e fomentar a produção científica e tecnológica em Engenharia de Software."
+      ],
+      "links": [{ "rotulo": "A história da Liga", "href": "sobre.html#historia" }]
     },
     {
       "id": "a-laes-e-do-unicatolica",
       "secao": "sobre",
       "pergunta": "A LAES faz parte do UniCatólica?",
       "resposta": [
-        "Sim. A LAES é a liga acadêmica do curso de Engenharia de Software do UniCatólica (Centro Universitário Católica do Tocantins). O UniCatólica também realizou o HackaRun 2026, organizado pela Liga."
+        "Sim. A LAES é uma organização acadêmica sem fins lucrativos vinculada ao curso de Engenharia de Software do UniCatólica (Centro Universitário Católica do Tocantins), em Palmas-TO. O UniCatólica também realizou o HackaRun 2026, organizado pela Liga."
       ],
       "links": [{ "rotulo": "UniCatólica e o curso", "href": "sobre.html#unicatolica" }]
     },
@@ -72,7 +81,8 @@
       "secao": "participar",
       "pergunta": "Como faço para entrar na Liga?",
       "resposta": [
-        "Pelo processo seletivo da LAES. Período, requisitos e etapas ainda serão divulgados pela Liga. Enquanto isso, a página do processo seletivo permite registrar interesse para ser avisado quando abrir."
+        "Pelo processo seletivo da LAES, regido por edital próprio, elaborado e divulgado pela diretoria da Liga. Período, vagas e etapas saem em cada edital.",
+        "Enquanto o próximo edital não sai, a página do processo seletivo mostra os pré-requisitos e permite registrar interesse para ser avisado quando abrir."
       ],
       "links": [
         { "rotulo": "Processo seletivo", "href": "processo-seletivo.html" },
@@ -84,8 +94,9 @@
       "secao": "participar",
       "pergunta": "Preciso ser aluno de Engenharia de Software para participar?",
       "resposta": [
-        "Para entrar na Liga: [conteúdo a confirmar pela LAES]",
-        "Os requisitos aparecem na página do processo seletivo assim que a LAES divulgar."
+        "Para entrar na Liga, sim: é preciso estar regularmente matriculado no curso de Engenharia de Software, a partir do 3º período, e passar pelo processo seletivo do edital.",
+        "Os outros pré-requisitos são possuir bom currículo acadêmico, demonstrar interesse pela área e ter disponibilidade para participar das atividades.",
+        "Para ir aos eventos, veja a pergunta \"Quem não é da Liga pode ir aos eventos?\"."
       ],
       "links": [{ "rotulo": "Requisitos do processo seletivo", "href": "processo-seletivo.html#requisitos" }]
     },
@@ -94,21 +105,31 @@
       "secao": "participar",
       "pergunta": "Quem faz parte da diretoria?",
       "resposta": [
-        "Os nomes da diretoria e dos membros só aparecem no site com a autorização de cada pessoa. A página da diretoria explica como a LAES publica essas informações."
+        "A diretoria da LAES tem presidente, vice-presidente, secretário geral, tech lead de eventos, diretoria de extensão, pesquisa e ensino e diretoria de marketing. Os nomes, informados pela própria Liga, estão na página da diretoria.",
+        "O tutor da Liga é o Prof. Me. Silvano Malfatti. As fotos só aparecem quando forem enviadas e autorizadas; até lá, a página mostra as iniciais."
       ],
-      "links": [{ "rotulo": "Diretoria e membros", "href": "diretoria.html" }]
+      "links": [{ "rotulo": "Diretoria e tutor", "href": "diretoria.html" }]
+    },
+    {
+      "id": "quem-e-o-tutor-da-liga",
+      "secao": "participar",
+      "pergunta": "Quem é o tutor da Liga?",
+      "resposta": [
+        "O Prof. Me. Silvano Malfatti, como informado pela diretoria da LAES. Ele aparece na página da diretoria, depois dos cargos da Liga."
+      ],
+      "links": [{ "rotulo": "Diretoria e tutor", "href": "diretoria.html" }]
     },
     {
       "id": "como-falar-com-a-laes",
       "secao": "contato",
       "pergunta": "Como falo com a LAES?",
       "resposta": [
-        "Pelo formulário da página de contato ou pelo Instagram @laes.eng.",
-        "E-mail oficial da Liga: [conteúdo a confirmar pela LAES]"
+        "Pelo e-mail oficial da Liga, liga.engsoft@gmail.com, pelo Instagram @laes.eng ou pelo formulário da página de contato."
       ],
       "links": [
-        { "rotulo": "Formulário de contato", "href": "contato.html?assunto=duvida" },
-        { "rotulo": "Instagram @laes.eng", "href": "https://www.instagram.com/laes.eng/" }
+        { "rotulo": "E-mail liga.engsoft@gmail.com", "href": "mailto:liga.engsoft@gmail.com" },
+        { "rotulo": "Instagram @laes.eng", "href": "https://www.instagram.com/laes.eng/" },
+        { "rotulo": "Formulário de contato", "href": "contato.html?assunto=duvida" }
       ]
     },
     {
@@ -129,7 +150,7 @@
       "secao": "site",
       "pergunta": "Quem fez este site?",
       "resposta": [
-        "Estudantes, como projeto do Exame Final da disciplina Soluções para Internet. O site usa só HTML, CSS e JavaScript, é publicado no GitHub Pages e tem o código aberto.",
+        "Estudantes, como projeto do Exame Final da disciplina Soluções para Internet. O site usa só HTML, CSS e JavaScript, é publicado no Netlify, com uma cópia no GitHub Pages, e tem o código aberto.",
         "Informações que ainda não foram confirmadas pela Liga aparecem com o aviso \"a confirmar pela LAES\"."
       ],
       "links": [
