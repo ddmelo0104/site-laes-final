@@ -109,6 +109,24 @@ registerSearchSource({
   },
 });
 
+registerSearchSource({
+  grupo: 'Perguntas frequentes',
+  carregar: async () => {
+    const { perguntas = [], secoes = {} } = await fetchJSON('data/faq.json');
+    return perguntas
+      .filter((p) => p && /^[a-z0-9-]+$/.test(p.id ?? '') && p.pergunta && !isPending(p.pergunta))
+      .map((p) => ({
+        id: `faq-${p.id}`,
+        titulo: p.pergunta,
+        subtitulo: `faq · ${secoes[p.secao]?.rotulo ?? 'pergunta'}`,
+        grupo: 'Perguntas frequentes',
+        icone: 'help',
+        href: `faq.html#${p.id}`,
+        palavras: (p.resposta ?? []).filter((r) => !isPending(r)).join(' '),
+      }));
+  },
+});
+
 // Atalhos para as seções do processo seletivo.
 registerPaletteItems(
   [

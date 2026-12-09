@@ -21,3 +21,4 @@ import './diretoria.js';
 import './processo-seletivo.js';
 import './parceiros.js';
 import './noticias.js';
+import './faq.js';
