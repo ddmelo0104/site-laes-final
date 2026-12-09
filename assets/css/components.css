@@ -1938,6 +1938,17 @@ html.nav-open {
   color: var(--text-subtle);
 }
 
+/* Link no meio de um texto ("instagram: @laes.eng"): sublinhado para não depender só da cor. */
+.site-footer__key ~ a {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+
+.site-footer__key ~ a:hover {
+  text-decoration-color: currentColor;
+}
+
 .site-footer address {
   font-style: normal;
   color: var(--text-muted);
