@@ -12,10 +12,10 @@
     {
       "id": "site-oficial-em-construcao",
       "data": "2026-12-09",
-      "titulo": "Site oficial da LAES entra no ar em versão de construção",
+      "titulo": "Site oficial da LAES entra no ar",
       "resumo": "A Liga passa a ter um endereço próprio para reunir agenda, projetos, processo seletivo, parceiros e canais de contato.",
       "corpo": [
-        "O site foi feito com HTML, CSS e JavaScript puros e publicado no GitHub Pages. O código é aberto: qualquer pessoa pode ver como cada página foi construída no repositório do projeto.",
+        "O site foi feito com HTML, CSS e JavaScript puros e publicado no Netlify, com uma cópia no GitHub Pages. O código é aberto: qualquer pessoa pode ver como cada página foi construída no repositório do projeto.",
         "Algumas informações ainda dependem da confirmação da LAES. Nesses pontos, o site mostra o aviso \"a confirmar pela LAES\" em vez de publicar algo que não foi verificado.",
         "Para quem gosta de explorar, a página inicial tem um terminal: digite help para ver os comandos."
       ],
