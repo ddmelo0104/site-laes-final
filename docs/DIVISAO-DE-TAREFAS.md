@@ -69,7 +69,7 @@ repositório.
 | Revisão de acessibilidade e testes das páginas acima | Concluída |
 | README: tabela dos novos arquivos JSON e como editá-los | Concluída |
 | Levantamento: situação dos requisitos e roteiro da Etapa 4 | Concluída |
-| Levantamento: registro da validação com a LAES (Etapa 4) | Concluída (validação não realizada até 09/12/2026) |
+| Levantamento: registro da validação com a LAES (Etapa 4) | Concluída (retorno da diretoria registrado em 09/12/2026) |
 | Respostas do questionário nas páginas Diretoria, Projetos, Processo seletivo, Parceiros, Notícias e Perguntas frequentes | Concluída |
 
 ## Em conjunto
@@ -77,8 +77,8 @@ repositório.
 | Tarefa | Situação |
 |---|---|
 | Aplicação do questionário com a LAES (Etapa 1) | Concluída: respondido pela presidência da Liga em 09/12/2026 |
-| Mostrar o site publicado à diretoria e registrar o retorno (Etapa 4) | Não realizada até 09/12/2026 |
-| Ajustes pedidos pela LAES | Nenhum pedido até 09/12/2026 |
+| Mostrar o site publicado à diretoria e registrar o retorno (Etapa 4) | Concluída: o Integrante 1 apresentou o site ao Secretário Geral da LAES em 09/12/2026; retorno na seção 7 do levantamento |
+| Ajustes pedidos pela LAES | Nenhum ajuste pedido na apresentação de 09/12/2026 |
 | Relatório individual (cada integrante escreve o seu) | Cada integrante entrega o seu no AVA, fora do repositório |
 
 ## Commits previstos
