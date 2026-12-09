@@ -37,7 +37,17 @@ programa: o site parece, em vários pontos, um editor de código.
 | **Sobre** (`sobre.html`) | O que é a Liga, missão, visão e valores em abas, história em formato `git log` e as informações do UniCatólica e do curso, com fontes. |
 | **Eventos** (`eventos.html`) | Agenda com busca, filtros por tipo e situação, visão em lista ou calendário, detalhes de cada evento, inscrição e arquivo `.ics` para adicionar à agenda do celular. |
 | **Contato** (`contato.html`) | Formulário com validação e uma prévia "ao vivo" da requisição HTTP que será enviada, além dos canais oficiais e dos endereços das unidades. |
-| Projetos, Diretoria, Processo seletivo, Parceiros, Notícias e FAQ | Páginas da segunda parte da divisão de tarefas (ver [docs/DIVISAO-DE-TAREFAS.md](docs/DIVISAO-DE-TAREFAS.md)). |
+| **Projetos** (`projetos.html`) | Os projetos da Liga como repositórios do GitHub: busca, filtro por situação, barra de linguagens e um "README" de cada projeto. Termina com o convite para mandar uma ideia e os comandos para rodar o site no computador. |
+| **Diretoria** (`diretoria.html`) | Diretoria e membros no formato de um arquivo `CODEOWNERS`. Só aparece quem autorizou; sem autorização, a página explica como a Liga publica a equipe. |
+| **Processo seletivo** (`processo-seletivo.html`) | Como entrar na Liga: situação (aberto, em breve, encerrado), etapas como um pipeline de CI, requisitos e o formulário "Quero ser avisado quando abrir". |
+| **Parceiros** (`parceiros.html`) | Quem já apoiou a Liga, em cartões ou como as `dependencies` de um `package.json`, com os eventos feitos juntos e as fontes de cada informação. |
+| **Notícias** (`noticias.html`) | As notícias em formato de `CHANGELOG`, agrupadas por ano, com busca, filtro por categoria, ordem e link direto para cada notícia. |
+| **Perguntas frequentes** (`faq.html`) | Uma página de manual, `LAES(1)`: perguntas por seção, que abrem e fecham, com busca e link direto para cada pergunta. |
+| **Página 404** (`404.html`) | Aparece quando o endereço não existe: sugere a página mais parecida com o que foi digitado, lista todas as páginas e traz o terminal. |
+
+O terminal do Início também conhece as páginas novas: `projetos`, `diretoria`, `seletivo`,
+`parceiros` (ou `deps`), `noticias` (ou `changelog`) e `man` (ou `faq`, por exemplo `man evento`).
+Digite `help` para ver a lista completa.
 
 Em todas as páginas:
 
@@ -96,9 +106,15 @@ abrem; não é preciso mexer em HTML, CSS ou JavaScript.
 | [`data/site.json`](data/site.json) | Nome e sigla da Liga, propósito, instituição, unidades, redes sociais, e-mail e configuração dos formulários | Cabeçalho, rodapé, Início, Contato e terminal |
 | [`data/eventos.json`](data/eventos.json) | Eventos realizados e previstos, tipos de evento, inscrições | Eventos, agenda do Início, busca `Ctrl + K` e comando `eventos` do terminal |
 | [`data/sobre.json`](data/sobre.json) | O que é a Liga, missão, visão, valores, frentes de atuação, história, UniCatólica e fontes | Sobre, Início e terminal |
+| [`data/projetos.json`](data/projetos.json) | Projetos, situações e tecnologias (com a cor de cada uma) | Projetos, busca `Ctrl + K` e comando `projetos` |
+| [`data/diretoria.json`](data/diretoria.json) | Diretoria e membros, com a autorização de cada pessoa | Diretoria, busca e comando `diretoria` |
+| [`data/processo-seletivo.json`](data/processo-seletivo.json) | Situação, período, público, vagas, requisitos, etapas e link de inscrição | Processo seletivo e comando `seletivo` |
+| [`data/parceiros.json`](data/parceiros.json) | Parceiros, tipo de parceria, eventos feitos juntos e fontes | Parceiros, busca e comando `parceiros` |
+| [`data/noticias.json`](data/noticias.json) | Notícias e categorias | Notícias, busca e comando `noticias` |
+| [`data/faq.json`](data/faq.json) | Perguntas frequentes e seções | Perguntas frequentes, busca e comando `man` |
 
-Os arquivos das páginas Projetos, Diretoria, Processo seletivo, Parceiros, Notícias e FAQ entram
-nesta tabela quando essas páginas forem concluídas.
+Cada um desses arquivos tem, no começo, uma chave `_leiaMe` explicando os campos e, no final, um
+modelo (`_exemploDeNoticia`, `_exemploDeMembro`...) para copiar.
 
 ### Editando pelo próprio site do GitHub (sem instalar nada)
 
@@ -192,10 +208,109 @@ Em `data/sobre.json`:
   fundação ainda está como "a confirmar".
 - `fontes` lista as referências (F1 a F6) usadas nas informações do UniCatólica e da história.
 
+### Publicar uma notícia
+
+Em `data/noticias.json`, copie `_exemploDeNoticia` para dentro da lista `noticias` (a ordem não
+importa: o site organiza pela data) e preencha:
+
+```json
+{
+  "id": "workshop-git-2027",
+  "data": "2027-03-20",
+  "titulo": "Workshop de Git e GitHub reúne calouros",
+  "resumo": "Uma ou duas frases que aparecem na lista.",
+  "corpo": ["Primeiro parágrafo.", "Segundo parágrafo."],
+  "citacao": "",
+  "categorias": ["workshop"],
+  "evento": "workshop-git-2027",
+  "projeto": "",
+  "fonte": { "rotulo": "Instagram da LAES", "url": "https://www.instagram.com/laes.eng/" }
+}
+```
+
+- `id` vira o link `noticias.html#workshop-git-2027`: só letras minúsculas, números e hífen.
+- `categorias`: chaves de `categorias` (`evento`, `workshop`, `hackathon`, `parceria`, `site`).
+- `evento` (id de `eventos.json`) mostra o botão **Ver na agenda**; `projeto` (id de
+  `projetos.json`) mostra **Ver o projeto**. Os dois são opcionais.
+- Escreva com palavras próprias. `citacao` é opcional e serve para no máximo uma frase curta da
+  fonte.
+
+### Incluir uma pergunta frequente
+
+Em `data/faq.json`, copie `_exemploDePergunta` para dentro de `perguntas`. A ordem da lista é a
+ordem em que as perguntas aparecem dentro da seção.
+
+```json
+{
+  "id": "tem-certificado",
+  "secao": "eventos",
+  "pergunta": "Os eventos dão certificado?",
+  "resposta": ["[conteúdo a confirmar pela LAES]"],
+  "links": [{ "rotulo": "Ver a agenda", "href": "eventos.html" }]
+}
+```
+
+`secao` é uma das chaves de `secoes` (`sobre`, `eventos`, `participar`, `contato`, `site`). A
+resposta é uma lista de parágrafos, sem HTML. Em `links`, `href` aceita uma página do site
+(`eventos.html`, `contato.html?assunto=parceria`) ou um endereço completo começando com `https://`.
+
+### Abrir o processo seletivo
+
+Em `data/processo-seletivo.json`, preencha o período e as etapas. Com `periodo.inicio` e
+`periodo.fim` preenchidos, o site calcula sozinho se está **em breve**, **aberto** ou
+**encerrado**, e marca cada etapa como concluída, atual ou próxima pela data:
+
+```json
+"periodo": { "inicio": "2027-02-10", "fim": "2027-02-24" },
+"etapas": [
+  { "titulo": "Inscrições", "descricao": "Formulário on-line.", "data": "2027-02-10", "dataFim": "2027-02-24" },
+  { "titulo": "Resultado", "descricao": "Divulgado no Instagram da Liga.", "data": "2027-03-03", "dataFim": "" }
+],
+"inscricao": { "url": "https://forms.gle/...", "rotulo": "Inscrever-se" }
+```
+
+Enquanto não houver datas, deixe `situacao` como `a-confirmar`. Nesse meio-tempo, quem visita a
+página pode deixar o e-mail no formulário "Quero ser avisado quando abrir", que envia pelo mesmo
+serviço do Contato.
+
+### Publicar a diretoria
+
+Em `data/diretoria.json`, copie `_exemploDeMembro` para dentro de `membros`. **Só aparece quem
+tiver `"autorizado": true`**, com a autorização da própria pessoa (de preferência por escrito). A
+foto só aparece com `"fotoAutorizada": true`; sem ela, o site mostra as iniciais.
+
+```json
+{
+  "nome": "Nome da pessoa",
+  "cargo": "Presidente",
+  "area": "Coordenação geral",
+  "autorizado": true,
+  "foto": "assets/img/membros/nome-da-pessoa.jpg",
+  "fotoAutorizada": true,
+  "linkedin": "https://www.linkedin.com/in/...",
+  "github": ""
+}
+```
+
+Crie a pasta `assets/img/membros/` e coloque a foto lá, quadrada e com até 200 KB. A orientação docente fica em
+`data/site.json`, no campo `orientacao`.
+
+### Incluir um parceiro ou um projeto
+
+- **Parceiro:** em `data/parceiros.json`, copie `_exemploDeParceiro` para dentro de `parceiros`.
+  `tipo` é `instituicao`, `comunidade` ou `empresa`; `sigla` (até quatro letras; vazia, o site usa
+  as iniciais do nome) aparece no lugar do logotipo, que não é usado sem autorização; `eventos` lista ids de `eventos.json`;
+  `site` e `fontes` aceitam só endereços `https://`.
+- **Projeto:** em `data/projetos.json`, copie um dos objetos de `projetos`. `situacao` é
+  `em-andamento`, `concluido` ou `planejado`; `tecnologias` usa as chaves da lista `tecnologias`
+  (para uma nova, acrescente lá um rótulo e uma cor `#RRGGBB`); `descricao` é uma lista de
+  parágrafos.
+
 ## Formulários que enviam de verdade
 
-Os formulários (Contato e inscrição em eventos) enviam os dados para um serviço gratuito de
-formulários, que repassa tudo para o e-mail da Liga. A configuração fica em `data/site.json`:
+Os formulários (Contato, inscrição em eventos e o "Quero ser avisado" do Processo seletivo) enviam
+os dados para um serviço gratuito de formulários, que repassa tudo para o e-mail da Liga. A
+configuração fica em `data/site.json`:
 
 ```json
 "formulario": {
@@ -250,6 +365,11 @@ O site é publicado pelo GitHub Pages direto da branch `main`:
 O arquivo vazio `.nojekyll` avisa o GitHub para publicar os arquivos como estão. Como todos os
 caminhos do site são relativos (nada de `localhost` ou `/` no início), o mesmo código funciona no
 endereço do GitHub, no computador e no domínio da LAES.
+
+O GitHub Pages mostra o `404.html` sempre que alguém abre um endereço que não existe, mesmo
+dentro de pastas (`/eventos/2027`). Por isso essa página descobre sozinha onde fica a raiz do site
+antes de carregar estilos e scripts. No computador, com `python3 -m http.server`, abra
+`http://localhost:8000/404.html` para vê-la.
 
 ## Como ligar o domínio da LAES
 
@@ -306,13 +426,28 @@ nome.
 3. Abra `https://laes.com.br` e `https://www.laes.com.br`. O endereço antigo
    (`ddmelo0104.github.io/site-laes-final`) passa a redirecionar para o domínio.
 
-Nada no código precisa mudar: os caminhos são relativos.
+**5. Atualize o sitemap e o robots.txt**
+
+As páginas não precisam mudar, porque os caminhos são relativos. Só dois arquivos guardam o
+endereço completo, porque os buscadores exigem:
+
+- [`sitemap.xml`](sitemap.xml): troque `https://ddmelo0104.github.io/site-laes-final/` por
+  `https://laes.com.br/` em todas as linhas `<loc>`. Ao mexer no site, atualize também o
+  `<lastmod>` da página alterada (`AAAA-MM-DD`).
+- [`robots.txt`](robots.txt): troque o endereço da linha `Sitemap:`.
+
+O `robots.txt` só é lido pelos buscadores quando está na raiz do domínio (`laes.com.br/robots.txt`).
+No endereço atual do GitHub (`/site-laes-final/robots.txt`) ele é ignorado; ele passa a valer
+quando o domínio da LAES for ligado. Até lá, o sitemap pode ser enviado à mão no
+[Google Search Console](https://search.google.com/search-console).
 
 ## Estrutura do projeto
 
 ```text
 .
 ├── index.html, sobre.html, eventos.html, contato.html, ...   uma página HTML por seção
+├── 404.html                    página de endereço não encontrado (GitHub Pages)
+├── sitemap.xml, robots.txt     informações para os buscadores
 ├── data/                       conteúdo editável pela Liga (JSON)
 ├── assets/
 │   ├── css/
