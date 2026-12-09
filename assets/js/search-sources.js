@@ -73,6 +73,23 @@ registerPaletteItems([
   },
 ]);
 
+// Atalhos para as seções do processo seletivo.
+registerPaletteItems(
+  [
+    ['etapas', 'Etapas do processo seletivo', 'processo seletivo etapas datas pipeline inscricao entrar'],
+    ['requisitos', 'Requisitos para entrar na LAES', 'processo seletivo requisitos quem pode participar entrar'],
+    ['avise-me', 'Quero ser avisado do processo seletivo', 'processo seletivo avise me interesse inscricao formulario'],
+  ].map(([ancora, titulo, palavras]) => ({
+    id: `processo-seletivo-${ancora}`,
+    titulo,
+    subtitulo: `processo-seletivo.html#${ancora}`,
+    grupo: 'Processo seletivo',
+    icone: ancora === 'avise-me' ? 'mail' : 'route',
+    href: `processo-seletivo.html#${ancora}`,
+    palavras,
+  })),
+);
+
 // Atalhos para as seções da página Sobre.
 registerPaletteItems(
   [

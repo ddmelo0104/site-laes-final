@@ -18,3 +18,4 @@ import './git.js';
 // Notícias e FAQ: importe os arquivos novos aqui embaixo.
 import './projetos.js';
 import './diretoria.js';
+import './processo-seletivo.js';
