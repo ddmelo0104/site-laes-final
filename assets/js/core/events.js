@@ -51,7 +51,8 @@ export function sortEvents(eventos, hoje = toISODate(today())) {
     const sa = getEventStatus(a, hoje);
     const sb = getEventStatus(b, hoje);
     if (sa !== sb) return PESO[sa] - PESO[sb];
-    if (sa === 'realizado') return b.dataInicio.localeCompare(a.dataInicio);
+    // Realizados sem data (campo vazio ou ausente no JSON) ficam no fim da lista.
+    if (sa === 'realizado') return (b.dataInicio || '').localeCompare(a.dataInicio || '');
     return (a.dataInicio || '').localeCompare(b.dataInicio || '');
   });
 }
