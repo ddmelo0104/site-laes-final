@@ -1,15 +1,33 @@
 {
-  "_leiaMe": "Projetos da LAES. Cada projeto tem: id (sem espaços nem acentos, vira o link projetos.html#id), repo (nome curto exibido como laes/<repo>), nome, situacao (em-andamento, concluido ou planejado), resumo (uma frase), descricao (lista de parágrafos), tecnologias (chaves da lista 'tecnologias'), links (rótulo e endereço completo), equipe e inicio (AAAA-MM-DD, opcional). Use 'provisorio': true e o marcador [conteúdo a confirmar pela LAES] para o que ainda não foi confirmado. Para uma tecnologia nova, acrescente em 'tecnologias' com um rótulo e uma cor no formato #RRGGBB. Nomes de pessoas só com autorização.",
+  "_leiaMe": "Projetos da LAES. Cada projeto tem: id (sem espaços nem acentos, vira o link projetos.html#id), repo (nome curto exibido como laes/<repo>), nome, situacao (em-andamento, concluido ou planejado), resumo (uma frase), descricao (lista de parágrafos), tecnologias (chaves da lista 'tecnologias'), links (rótulo e endereço completo), equipe e inicio (AAAA-MM-DD, opcional). Use 'provisorio': true e o marcador [conteúdo a confirmar pela LAES] para o que ainda não foi confirmado. Para uma tecnologia nova, acrescente em 'tecnologias' com um rótulo e uma cor no formato #RRGGBB. Nomes de pessoas só com autorização. evento: id de data/eventos.json (mostra o botão Ver na agenda, opcional). fonte: de onde veio a informação (opcional). Os projetos da Liga (todos menos o site oficial) foram informados pela diretoria no questionário respondido em 09/12/2026; o que a Liga não detalhou continua com o marcador.",
   "atualizadoEm": "2026-12-09",
   "situacoes": {
-    "em-andamento": { "rotulo": "em andamento" },
-    "concluido": { "rotulo": "concluído" },
-    "planejado": { "rotulo": "planejado" }
+    "em-andamento": {
+      "rotulo": "em andamento",
+      "rotuloPlural": "em andamento"
+    },
+    "concluido": {
+      "rotulo": "concluído",
+      "rotuloPlural": "concluídos"
+    },
+    "planejado": {
+      "rotulo": "planejado",
+      "rotuloPlural": "planejados"
+    }
   },
   "tecnologias": {
-    "html": { "rotulo": "HTML", "cor": "#e34c26" },
-    "css": { "rotulo": "CSS", "cor": "#663399" },
-    "javascript": { "rotulo": "JavaScript", "cor": "#f1e05a" }
+    "html": {
+      "rotulo": "HTML",
+      "cor": "#e34c26"
+    },
+    "css": {
+      "rotulo": "CSS",
+      "cor": "#663399"
+    },
+    "javascript": {
+      "rotulo": "JavaScript",
+      "cor": "#f1e05a"
+    }
   },
   "projetos": [
     {
@@ -21,30 +39,128 @@
       "descricao": [
         "Site oficial da LAES, feito por estudantes do UniCatólica como projeto do Exame Final da disciplina Soluções para Internet. É o lugar onde calouros, alunos, professores, empresas e a comunidade conhecem a Liga, acompanham a agenda e descobrem como participar.",
         "Não usa framework nem etapa de build: o conteúdo que muda (eventos, projetos, notícias, perguntas frequentes) fica em arquivos JSON que a própria Liga pode editar pelo GitHub.",
-        "Publicado pelo GitHub Pages e pronto para receber o domínio da LAES."
+        "Publicado no Netlify, com cópia no GitHub Pages, e pronto para receber o domínio da LAES."
       ],
-      "tecnologias": ["html", "css", "javascript"],
+      "tecnologias": [
+        "html",
+        "css",
+        "javascript"
+      ],
       "links": [
-        { "rotulo": "Repositório", "url": "https://github.com/ddmelo0104/site-laes-final" },
-        { "rotulo": "Site publicado", "url": "https://ddmelo0104.github.io/site-laes-final/" }
+        {
+          "rotulo": "Repositório",
+          "url": "https://github.com/ddmelo0104/site-laes-final"
+        },
+        {
+          "rotulo": "Site publicado",
+          "url": "https://ddmelo0104.github.io/site-laes-final/"
+        }
       ],
       "equipe": "[conteúdo a confirmar pela LAES]",
       "inicio": "2026-12-09"
     },
     {
-      "id": "proximos-projetos",
-      "repo": "proximos-projetos",
-      "nome": "Próximos projetos da Liga",
-      "situacao": "planejado",
-      "resumo": "Os projetos desenvolvidos pelos membros da LAES entram aqui assim que a Liga enviar as informações. [conteúdo a confirmar pela LAES]",
+      "id": "workshops-oficinas-palestras",
+      "repo": "workshops-oficinas-palestras",
+      "nome": "Workshops, oficinas e palestras",
+      "situacao": "em-andamento",
+      "resumo": "Ações periódicas de capacitação prática e teórica em Engenharia de Software.",
       "descricao": [
-        "Este espaço é reservado para os projetos feitos pelos membros da Liga: sistemas, aplicativos, pesquisas e produtos criados em equipe.",
-        "Nenhum projeto da Liga foi encontrado em fontes públicas até agora. Nome, descrição, tecnologias, equipe e links de cada projeto: [conteúdo a confirmar pela LAES]"
+        "Ações periódicas de capacitação prática e teórica em Engenharia de Software, segundo a diretoria da LAES. Acontecem de forma contínua, ao longo do semestre.",
+        "Temas, datas e equipe de cada edição: [conteúdo a confirmar pela LAES]"
       ],
       "tecnologias": [],
       "links": [],
       "equipe": "[conteúdo a confirmar pela LAES]",
-      "provisorio": true
+      "evento": "workshops-oficinas-palestras",
+      "fonte": "Questionário respondido pela diretoria da LAES (09/12/2026)"
+    },
+    {
+      "id": "demoday",
+      "repo": "demoday",
+      "nome": "DEMODAY",
+      "situacao": "concluido",
+      "resumo": "Projeto concluído da LAES, informado pela diretoria da Liga.",
+      "descricao": [
+        "Projeto concluído, informado pela diretoria da LAES no questionário de 09/12/2026.",
+        "Descrição, data, tecnologias e equipe: [conteúdo a confirmar pela LAES]"
+      ],
+      "tecnologias": [],
+      "links": [],
+      "equipe": "[conteúdo a confirmar pela LAES]",
+      "evento": "demoday",
+      "fonte": "Questionário respondido pela diretoria da LAES (09/12/2026)"
+    },
+    {
+      "id": "the-wave-tour",
+      "repo": "the-wave-tour",
+      "nome": "The Wave Tour",
+      "situacao": "concluido",
+      "resumo": "Projeto concluído da LAES, informado pela diretoria da Liga.",
+      "descricao": [
+        "Projeto concluído, informado pela diretoria da LAES no questionário de 09/12/2026.",
+        "O grupo entende que se trata do Figma Wave Tour de 06/08/2025, realizado no UniCatólica em parceria com o Friends of Figma Palmas (fonte: portal do UniCatólica, 01/08/2025). [conteúdo a confirmar pela LAES]",
+        "Descrição, data, tecnologias e equipe: [conteúdo a confirmar pela LAES]"
+      ],
+      "tecnologias": [],
+      "links": [],
+      "equipe": "[conteúdo a confirmar pela LAES]",
+      "evento": "figma-wave-tour-2025",
+      "fonte": "Questionário respondido pela diretoria da LAES (09/12/2026)"
+    },
+    {
+      "id": "fof",
+      "repo": "fof",
+      "nome": "FOF",
+      "situacao": "concluido",
+      "resumo": "Projeto concluído da LAES, informado pela diretoria da Liga.",
+      "descricao": [
+        "Projeto concluído, informado pela diretoria da LAES no questionário de 09/12/2026.",
+        "Descrição, data, tecnologias e equipe: [conteúdo a confirmar pela LAES]"
+      ],
+      "tecnologias": [],
+      "links": [],
+      "equipe": "[conteúdo a confirmar pela LAES]",
+      "evento": "fof",
+      "fonte": "Questionário respondido pela diretoria da LAES (09/12/2026)"
+    },
+    {
+      "id": "figma-party",
+      "repo": "figma-party",
+      "nome": "Figma Party",
+      "situacao": "concluido",
+      "resumo": "Projeto concluído da LAES, informado pela diretoria da Liga.",
+      "descricao": [
+        "Projeto concluído, informado pela diretoria da LAES no questionário de 09/12/2026.",
+        "Descrição, data, tecnologias e equipe: [conteúdo a confirmar pela LAES]"
+      ],
+      "tecnologias": [],
+      "links": [],
+      "equipe": "[conteúdo a confirmar pela LAES]",
+      "evento": "figma-party",
+      "fonte": "Questionário respondido pela diretoria da LAES (09/12/2026)"
+    },
+    {
+      "id": "hackarun",
+      "repo": "hackarun",
+      "nome": "HackaRun",
+      "situacao": "concluido",
+      "resumo": "Projeto concluído da LAES, informado pela diretoria da Liga.",
+      "descricao": [
+        "Projeto concluído, informado pela diretoria da LAES no questionário de 09/12/2026.",
+        "Os dados públicos da edição de 2026, de 11 a 14/11/2026, estão na agenda, com a fonte: o site oficial do HackaRun 2026.",
+        "Descrição, data, tecnologias e equipe: [conteúdo a confirmar pela LAES]"
+      ],
+      "tecnologias": [],
+      "links": [
+        {
+          "rotulo": "Site do HackaRun 2026",
+          "url": "https://hackarun.com.br"
+        }
+      ],
+      "equipe": "[conteúdo a confirmar pela LAES]",
+      "evento": "hackarun-2026",
+      "fonte": "Questionário respondido pela diretoria da LAES (09/12/2026)"
     }
   ]
 }
