@@ -1,0 +1,64 @@
+{
+  "_leiaMe": "Informações gerais da LAES usadas em todo o site (cabeçalho, rodapé, contato). Quando não souber um valor, use exatamente [conteúdo a confirmar pela LAES]. Guia completo no README.",
+  "nome": "Liga Acadêmica de Engenharia de Software",
+  "sigla": "LAES",
+  "nomeObservacao": "O site do HackaRun 2026 usa o nome \"Liga Acadêmica de Engenharia de Software e Inteligência Artificial\". [conteúdo a confirmar pela LAES]",
+  "descricaoCurta": "Liga acadêmica do curso de Engenharia de Software do UniCatólica, em Palmas, Tocantins.",
+  "proposito": "Promover educação tecnológica e aproximar os estudantes das práticas e ferramentas usadas no dia a dia das empresas de tecnologia.",
+  "fundacao": "[conteúdo a confirmar pela LAES]",
+  "orientacao": "[conteúdo a confirmar pela LAES]",
+  "instituicao": {
+    "nome": "Centro Universitário Católica do Tocantins",
+    "sigla": "UniCatólica",
+    "site": "https://to.catolica.edu.br/portal/",
+    "curso": "Engenharia de Software",
+    "paginaDoCurso": "https://to.catolica.edu.br/portal/curso/engenharia-de-software/",
+    "unidades": [
+      {
+        "nome": "Unidade I",
+        "endereco": "Quadra 1402 Sul, Lote 1, Plano Diretor Sul (Av. Teotônio Segurado)",
+        "cidade": "Palmas-TO, CEP 77061-002",
+        "mapa": "https://www.google.com/maps/search/?api=1&query=UniCat%C3%B3lica+Quadra+1402+Sul+Palmas+TO"
+      },
+      {
+        "nome": "Unidade II",
+        "endereco": "Rodovia TO-050, Loteamento Coqueirinho, Lote 7",
+        "cidade": "Palmas-TO",
+        "mapa": "https://www.google.com/maps/search/?api=1&query=UniCat%C3%B3lica+TO-050+Loteamento+Coqueirinho+Palmas+TO"
+      }
+    ]
+  },
+  "redes": [
+    {
+      "rede": "Instagram",
+      "usuario": "@laes.eng",
+      "url": "https://www.instagram.com/laes.eng/",
+      "icone": "instagram"
+    },
+    {
+      "rede": "E-mail",
+      "usuario": "[conteúdo a confirmar pela LAES]",
+      "url": "",
+      "icone": "mail"
+    },
+    {
+      "rede": "LinkedIn",
+      "usuario": "[conteúdo a confirmar pela LAES]",
+      "url": "",
+      "icone": "linkedin"
+    },
+    {
+      "rede": "GitHub",
+      "usuario": "[conteúdo a confirmar pela LAES]",
+      "url": "",
+      "icone": "github"
+    }
+  ],
+  "formulario": {
+    "_leiaMe": "Para os formulários enviarem de verdade, cole em endpoint o endereço de um serviço gratuito (Formspree, FormSubmit ou Web3Forms). Enquanto estiver vazio, o site oferece o e-mail de emailDestino (se houver) e o Instagram. Passo a passo no README.",
+    "endpoint": "",
+    "campoAssunto": "_subject",
+    "camposExtras": {},
+    "emailDestino": ""
+  }
+}

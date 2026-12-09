@@ -10,6 +10,7 @@ import { initTheme } from './components/theme.js';
 import { initCommandPalette } from './components/command-palette.js';
 import { initReveal, initSpotlight, initScrollProgress } from './components/effects.js';
 import { initTabs } from './components/tabs.js';
+import './search-sources.js';
 
 mountHeader();
 mountFooter();

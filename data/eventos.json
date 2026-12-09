@@ -1,0 +1,92 @@
+{
+  "_leiaMe": "Eventos da LAES. Datas no formato AAAA-MM-DD e horas no formato HH:MM. 'tipo' precisa ser uma das chaves de 'tipos'. inscricao.status: aberta, em-breve, encerrada ou nao-se-aplica. Para inscrição em formulário externo (Google Forms, Sympla...), coloque o link em inscricao.url. Use 'provisorio': true e o marcador [conteúdo a confirmar pela LAES] para eventos ainda não confirmados.",
+  "atualizadoEm": "2026-12-09",
+  "tipos": {
+    "workshop": { "rotulo": "Workshop", "icone": "tool" },
+    "palestra": { "rotulo": "Palestra", "icone": "mic" },
+    "hackathon": { "rotulo": "Hackathon", "icone": "trophy" },
+    "minicurso": { "rotulo": "Minicurso", "icone": "graduation" },
+    "encontro": { "rotulo": "Encontro", "icone": "users" },
+    "visita-tecnica": { "rotulo": "Visita técnica", "icone": "building" },
+    "a-definir": { "rotulo": "A definir", "icone": "calendar" }
+  },
+  "eventos": [
+    {
+      "id": "proximo-evento",
+      "titulo": "Próximo evento da LAES",
+      "tipo": "a-definir",
+      "dataInicio": "",
+      "dataFim": "",
+      "horario": "[conteúdo a confirmar pela LAES]",
+      "local": "[conteúdo a confirmar pela LAES]",
+      "resumo": "A próxima atividade da Liga ainda será anunciada. Registre seu interesse para receber o aviso e acompanhe o Instagram @laes.eng.",
+      "descricao": "[conteúdo a confirmar pela LAES]",
+      "tags": ["em breve"],
+      "inscricao": { "status": "aberta", "url": "", "rotulo": "Registrar interesse" },
+      "provisorio": true
+    },
+    {
+      "id": "hackarun-2026",
+      "titulo": "HackaRun 2026",
+      "tipo": "hackathon",
+      "dataInicio": "2026-11-11",
+      "dataFim": "2026-11-14",
+      "horario": "Noites de 11 a 13/11 (19h às 22h) e final no sábado, 14/11",
+      "local": "UniCatólica (Bloco II) e Capim Dourado Shopping, Palmas-TO",
+      "resumo": "O 1º HackaRun: competição de tecnologia, inovação e empreendedorismo no formato de corrida por objetivos.",
+      "descricao": "Organizado pela LAES e realizado pelo UniCatólica, o HackaRun reuniu estudantes em equipes sorteadas na abertura para resolver um desafio em três missões: Problemas e Requisitos; Desenvolvimento e Validação do Protótipo; e Produto Final e Pitch em Vídeo. A final, com pitch das equipes e premiação, aconteceu no Capim Dourado Shopping, parceiro da premiação.",
+      "papel": "Organização",
+      "programacao": [
+        { "data": "2026-11-11", "horario": "19h às 22h", "titulo": "Oficinas abertas ao público", "detalhe": "Ideação para Hackathons; Do Commit ao Código: Git e GitHub na prática; Hackeando ideias com IA. Auditório do Bloco II." },
+        { "data": "2026-11-12", "horario": "19h às 22h", "titulo": "Abertura", "detalhe": "Abertura oficial, sorteio das equipes, apresentação do regulamento e lançamento do desafio às 20h." },
+        { "data": "2026-11-13", "horario": "19h às 22h", "titulo": "Desenvolvimento e missões", "detalhe": "Hora do código: as equipes avançam nas missões." },
+        { "data": "2026-11-14", "horario": "10h às 13h e a partir das 17h", "titulo": "Final e premiação", "detalhe": "Desenvolvimento final no UniCatólica. À tarde, HackaRun Experience no Capim Dourado Shopping, com pitch das equipes finalistas e premiação." }
+      ],
+      "tags": ["hackathon", "inovação", "IA", "empreendedorismo"],
+      "links": [{ "rotulo": "Site oficial do HackaRun", "url": "https://hackarun.com.br" }],
+      "inscricao": { "status": "encerrada", "url": "" },
+      "fonte": { "rotulo": "Site oficial do HackaRun 2026", "url": "https://hackarun.com.br" },
+      "destaque": true
+    },
+    {
+      "id": "figma-wave-tour-2025",
+      "titulo": "Figma Wave Tour em Palmas",
+      "tipo": "palestra",
+      "dataInicio": "2025-08-06",
+      "dataFim": "",
+      "horaInicio": "19:00",
+      "horaFim": "22:00",
+      "horario": "19h às 22h",
+      "local": "UniCatólica, Unidade I (Av. Teotônio Segurado), Palmas-TO",
+      "resumo": "Encontro com o tema \"Figma no Brasil: Casos reais, impactos reais\", em parceria com o Friends of Figma Palmas.",
+      "descricao": "Evento organizado pelo Friends of Figma Palmas em parceria com a LAES, com a participação de uma liderança do Friends of Figma Atlanta (EUA). Foi o 2º evento da comunidade em parceria com a Liga.",
+      "papel": "Parceria",
+      "parceiros": ["Friends of Figma Palmas"],
+      "tags": ["design", "figma", "UX", "comunidade"],
+      "inscricao": { "status": "encerrada", "url": "" },
+      "fonte": { "rotulo": "Portal UniCatólica, 01/08/2025", "url": "https://to.catolica.edu.br/portal/unicatolica-recebe-o-figma-wave-tour-em-palmas/" }
+    },
+    {
+      "id": "ciclo-workshops-2025",
+      "titulo": "Ciclo de workshops para o mercado de tecnologia",
+      "tipo": "workshop",
+      "dataInicio": "2025-04-26",
+      "dataFim": "",
+      "horaInicio": "08:30",
+      "horaFim": "12:00",
+      "horario": "8h30 às 12h",
+      "local": "UniCatólica, Palmas-TO (oficinas simultâneas no campus)",
+      "resumo": "Manhã de oficinas práticas sobre Flutter com IA, VS Code com Git e GitHub, e DevOps com Docker e Terraform.",
+      "descricao": "A LAES reuniu estudantes e profissionais em atividades práticas para aprimorar competências técnicas essenciais para o mercado de trabalho em tecnologia.",
+      "papel": "Organização",
+      "programacao": [
+        { "titulo": "Workshop Flutter: construindo um ChatBot integrado com IA" },
+        { "titulo": "Workshop VS Code, Git e GitHub: edição de código e controle de versão" },
+        { "titulo": "Workshop DevOps: introdução ao Docker e ao Terraform" }
+      ],
+      "tags": ["flutter", "IA", "git", "github", "devops", "docker"],
+      "inscricao": { "status": "encerrada", "url": "" },
+      "fonte": { "rotulo": "Portal UniCatólica, 29/04/2025", "url": "https://to.catolica.edu.br/portal/laes-realiza-ciclo-de-workshops-para-o-mercado-de-tecnologia/" }
+    }
+  ]
+}

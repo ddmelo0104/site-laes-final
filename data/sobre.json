@@ -1,0 +1,134 @@
+{
+  "_leiaMe": "Conteúdo da página Sobre e de partes da página inicial. Missão, visão e valores oficiais vão em 'texto'/'itens'; enquanto a LAES não enviar, o site mostra a 'proposta' do grupo marcada como a confirmar. Na história, datas no formato AAAA-MM-DD.",
+  "oQueE": [
+    "A LAES é a liga acadêmica do curso de Engenharia de Software do UniCatólica, em Palmas, Tocantins.",
+    "A Liga organiza workshops, eventos e competições para aproximar os estudantes das práticas e ferramentas usadas no dia a dia das empresas de tecnologia."
+  ],
+  "missao": {
+    "texto": "[conteúdo a confirmar pela LAES]",
+    "proposta": "Promover educação tecnológica de qualidade e aproximar os estudantes de Engenharia de Software das práticas e ferramentas usadas no mercado de tecnologia."
+  },
+  "visao": {
+    "texto": "[conteúdo a confirmar pela LAES]",
+    "proposta": "Ser uma referência em formação prática em Engenharia de Software no Tocantins, conectando estudantes, professores, comunidades e empresas."
+  },
+  "valores": {
+    "itens": [],
+    "proposta": [
+      { "nome": "aprenderFazendo", "descricao": "Prática acima da teoria isolada: oficinas, projetos e desafios reais." },
+      { "nome": "compartilhar", "descricao": "Quem aprende ensina; conhecimento circula entre os períodos." },
+      { "nome": "colaborar", "descricao": "Projetos em equipe, como no mercado." },
+      { "nome": "etica", "descricao": "Responsabilidade com pessoas, dados e com a comunidade." },
+      { "nome": "inclusao", "descricao": "Espaço aberto para quem está começando." }
+    ]
+  },
+  "atividades": [
+    {
+      "fn": "workshops()",
+      "titulo": "Workshops e oficinas",
+      "descricao": "Oficinas práticas com ferramentas do mercado, como Flutter, Git, GitHub, Docker e Terraform.",
+      "icone": "tool",
+      "link": "eventos.html?tipo=workshop"
+    },
+    {
+      "fn": "comunidade()",
+      "titulo": "Eventos e comunidade",
+      "descricao": "Encontros com comunidades de tecnologia, como o Figma Wave Tour com o Friends of Figma Palmas.",
+      "icone": "mic",
+      "link": "eventos.html?tipo=palestra"
+    },
+    {
+      "fn": "hackathon()",
+      "titulo": "Hackathons",
+      "descricao": "Competições que unem programação, engenharia de software e inteligência artificial, como o HackaRun 2026.",
+      "icone": "trophy",
+      "link": "eventos.html#hackarun-2026"
+    },
+    {
+      "fn": "projetos()",
+      "titulo": "Projetos",
+      "descricao": "Projetos desenvolvidos pelos membros da Liga. [conteúdo a confirmar pela LAES]",
+      "icone": "folder",
+      "link": "projetos.html"
+    }
+  ],
+  "historia": [
+    {
+      "data": "2026-12-09",
+      "titulo": "Site oficial em construção",
+      "descricao": "Estudantes da disciplina Soluções para Internet constroem o site oficial da Liga.",
+      "ref": "HEAD -> main"
+    },
+    {
+      "data": "2026-11-11",
+      "dataFim": "2026-11-14",
+      "titulo": "1º HackaRun",
+      "descricao": "Competição de tecnologia, inovação e empreendedorismo no formato de corrida por objetivos, organizada pela LAES e realizada pelo UniCatólica.",
+      "fonte": "F3",
+      "link": "eventos.html#hackarun-2026"
+    },
+    {
+      "data": "2025-08-06",
+      "titulo": "Figma Wave Tour em Palmas",
+      "descricao": "Encontro com o Friends of Figma Palmas no UniCatólica, o 2º evento da comunidade em parceria com a LAES.",
+      "fonte": "F2",
+      "link": "eventos.html#figma-wave-tour-2025"
+    },
+    {
+      "data": "2025-04-26",
+      "titulo": "Ciclo de workshops para o mercado de tecnologia",
+      "descricao": "Oficinas simultâneas de Flutter com IA, VS Code com Git e GitHub, e DevOps com Docker e Terraform.",
+      "fonte": "F1",
+      "link": "eventos.html#ciclo-workshops-2025"
+    },
+    {
+      "data": "",
+      "titulo": "Fundação da LAES",
+      "descricao": "[conteúdo a confirmar pela LAES]",
+      "ref": "init"
+    }
+  ],
+  "unicatolica": {
+    "nome": "Centro Universitário Católica do Tocantins",
+    "sigla": "UniCatólica",
+    "resumo": "Instituição de ensino superior com sede em Palmas, Tocantins, mantida pela Rede UBEC (União Brasileira de Educação Católica). É onde a LAES nasceu e onde acontece a maior parte das atividades da Liga.",
+    "fatos": [
+      { "rotulo": "Mantenedora", "valor": "Rede UBEC, União Brasileira de Educação Católica", "fonte": "F4" },
+      { "rotulo": "Em Palmas desde", "valor": "1999 (20 anos de instalação celebrados em novembro de 2019)", "fonte": "F4" },
+      { "rotulo": "Centro universitário", "valor": "Credenciado como centro universitário em 2019", "fonte": "F4" },
+      { "rotulo": "Unidades", "valor": "Unidade I, na Quadra 1402 Sul (Av. Teotônio Segurado), e Unidade II, na Rodovia TO-050 (Loteamento Coqueirinho)", "fonte": "F5" },
+      { "rotulo": "Missão", "valor": "\"Promover o conhecimento, a inovação e a formação cidadã\" (portal do UniCatólica, 2025)", "fonte": "F5" },
+      { "rotulo": "Visão", "valor": "\"Ser referência em serviço educacional no norte do país, caracterizado pela pastoralidade, empreendedorismo e sustentabilidade\" (2019)", "fonte": "F4" }
+    ],
+    "curso": {
+      "nome": "Engenharia de Software",
+      "grau": "Bacharelado",
+      "turno": "Noturno",
+      "coordenacao": "Coordenação da Politécnica",
+      "url": "https://to.catolica.edu.br/portal/curso/engenharia-de-software/",
+      "praticas": [
+        {
+          "titulo": "Simulação da Prática",
+          "descricao": "Atividades práticas desde o primeiro ano: cada unidade curricular é construída em torno de um problema de contexto real."
+        },
+        {
+          "titulo": "Unidades Extensionistas",
+          "descricao": "Diagnóstico de problemas reais e proposta de soluções, levando o curso para fora da sala de aula."
+        },
+        {
+          "titulo": "Atividade Profissional",
+          "descricao": "Estágio no último ano, em Palmas, em outras cidades ou no exterior, pelo Programa Institucional de Internacionalização."
+        }
+      ],
+      "fonte": "F6"
+    }
+  },
+  "fontes": {
+    "F1": { "rotulo": "UniCatólica: LAES realiza ciclo de workshops (29/04/2025)", "url": "https://to.catolica.edu.br/portal/laes-realiza-ciclo-de-workshops-para-o-mercado-de-tecnologia/" },
+    "F2": { "rotulo": "UniCatólica: Figma Wave Tour em Palmas (01/08/2025)", "url": "https://to.catolica.edu.br/portal/unicatolica-recebe-o-figma-wave-tour-em-palmas/" },
+    "F3": { "rotulo": "Site oficial do HackaRun 2026", "url": "https://hackarun.com.br" },
+    "F4": { "rotulo": "Cleber Toledo: UniCatólica celebra 20 anos (22/11/2019)", "url": "https://clebertoledo.com.br/tocantins/unicatolica-celebra-20-anos-de-instalacao" },
+    "F5": { "rotulo": "UniCatólica: início do semestre com a UBEC (23/01/2025)", "url": "https://to.catolica.edu.br/portal/unicatolica-inicia-semestre-com-visita-do-diretor-geral-da-ubec" },
+    "F6": { "rotulo": "UniCatólica: página do curso de Engenharia de Software", "url": "https://to.catolica.edu.br/portal/curso/engenharia-de-software/" }
+  }
+}
