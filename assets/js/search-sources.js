@@ -8,7 +8,7 @@
 import { registerSearchSource, registerPaletteItems } from './components/command-palette.js';
 import { fetchJSON } from './core/data.js';
 import { isPending } from './core/dom.js';
-import { formatRange, slugify } from './core/format.js';
+import { formatRange, formatShortDate, slugify } from './core/format.js';
 
 registerSearchSource({
   grupo: 'Eventos',
@@ -87,6 +87,24 @@ registerSearchSource({
         icone: tipos[p.tipo]?.icone ?? 'link',
         href: `parceiros.html#parceiro-${p.id}`,
         palavras: [p.nomeCompleto, p.sigla, p.relacao, 'parceiro parceria apoio'].filter(Boolean).join(' '),
+      }));
+  },
+});
+
+registerSearchSource({
+  grupo: 'Notícias',
+  carregar: async () => {
+    const { noticias = [], categorias = {} } = await fetchJSON('data/noticias.json');
+    return noticias
+      .filter((n) => n && /^[a-z0-9-]+$/.test(n.id ?? '') && n.titulo && !isPending(n.titulo))
+      .map((n) => ({
+        id: `noticia-${n.id}`,
+        titulo: n.titulo,
+        subtitulo: `${formatShortDate(n.data) || 'sem data'} · notícia`,
+        grupo: 'Notícias',
+        icone: 'news',
+        href: `noticias.html#${n.id}`,
+        palavras: [n.resumo, ...(n.categorias ?? []).map((c) => categorias[c]?.rotulo ?? c), 'noticia novidade'].join(' '),
       }));
   },
 });
