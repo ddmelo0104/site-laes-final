@@ -727,6 +727,10 @@
   line-height: 1.6;
 }
 
+.textarea--short {
+  min-height: 96px;
+}
+
 .select {
   appearance: none;
   padding-right: 2.6rem;
@@ -805,6 +809,80 @@
 .form-status {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.form-status[data-tipo="sucesso"] {
+  color: var(--success);
+}
+
+.form-status[data-tipo="erro"] {
+  color: var(--danger);
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.form-note {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.form-success {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form-success__cmd {
+  color: var(--success);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+/* Quando o envio automático não está configurado (ver form.js) */
+.form-fallback {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px dashed var(--warning-border);
+  border-radius: var(--radius);
+  background: var(--warning-bg);
+}
+
+.form-fallback__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.form-fallback__text {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.form-fallback__preview {
+  max-height: 220px;
+  margin: 0;
+  padding: var(--space-4);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  white-space: pre-wrap;
 }
 
 /* Armadilha para robôs de spam: invisível para pessoas */
