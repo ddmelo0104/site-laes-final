@@ -1,32 +1,29 @@
 {
-  "_leiaMe": "Conteúdo da página Sobre e de partes da página inicial. Missão, visão e valores oficiais vão em 'texto'/'itens'; enquanto a LAES não enviar, o site mostra a 'proposta' do grupo marcada como a confirmar. Na história, datas no formato AAAA-MM-DD.",
+  "_leiaMe": "Conteúdo da página Sobre e de partes da página inicial. Textos oficiais enviados pela diretoria da LAES no questionário de 09/12/2026 (fonte F7). Missão, visão e valores ficam em 'texto' e 'itens'; em cada valor, 'descricao' é opcional. Na história, datas no formato AAAA-MM-DD.",
   "oQueE": [
-    "A LAES é a liga acadêmica do curso de Engenharia de Software do UniCatólica, em Palmas, Tocantins.",
-    "A Liga organiza workshops, eventos e competições para aproximar os estudantes das práticas e ferramentas usadas no dia a dia das empresas de tecnologia."
+    "A LAES é uma organização acadêmica sem fins lucrativos vinculada ao curso de Engenharia de Software da UniCatólica (Palmas/TO).",
+    "Fundada em 13 de novembro de 2024 por um grupo de estudantes e professores da UniCatólica para aproximar a sala de aula da prática profissional e fomentar a produção científica e tecnológica em Engenharia de Software."
   ],
   "missao": {
-    "texto": "[conteúdo a confirmar pela LAES]",
-    "proposta": "Promover educação tecnológica de qualidade e aproximar os estudantes de Engenharia de Software das práticas e ferramentas usadas no mercado de tecnologia."
+    "texto": "Complementar a formação acadêmica em Engenharia de Software integrando ensino, pesquisa, extensão e prática de mercado."
   },
   "visao": {
-    "texto": "[conteúdo a confirmar pela LAES]",
-    "proposta": "Ser uma referência em formação prática em Engenharia de Software no Tocantins, conectando estudantes, professores, comunidades e empresas."
+    "texto": "Ser referência acadêmica em inovação e aplicação de soluções tecnológicas para problemas reais."
   },
   "valores": {
-    "itens": [],
-    "proposta": [
-      { "nome": "aprenderFazendo", "titulo": "Aprender fazendo", "descricao": "Prática acima da teoria isolada: oficinas, projetos e desafios reais." },
-      { "nome": "compartilhar", "titulo": "Compartilhar", "descricao": "Quem aprende ensina; conhecimento circula entre os períodos." },
-      { "nome": "colaborar", "titulo": "Colaborar", "descricao": "Projetos em equipe, como no mercado." },
-      { "nome": "etica", "titulo": "Ética", "descricao": "Responsabilidade com pessoas, dados e com a comunidade." },
-      { "nome": "inclusao", "titulo": "Inclusão", "descricao": "Espaço aberto para quem está começando." }
+    "itens": [
+      { "nome": "trabalhoEmEquipe", "titulo": "Trabalho em equipe" },
+      { "nome": "lideranca", "titulo": "Liderança" },
+      { "nome": "inovacao", "titulo": "Inovação" },
+      { "nome": "impactoSocial", "titulo": "Impacto social" },
+      { "nome": "compartilharConhecimento", "titulo": "Compartilhamento de conhecimento" }
     ]
   },
   "atividades": [
     {
       "fn": "workshops()",
-      "titulo": "Workshops e oficinas",
-      "descricao": "Oficinas práticas com ferramentas do mercado, como Flutter, Git, GitHub, Docker e Terraform.",
+      "titulo": "Workshops, oficinas e palestras",
+      "descricao": "Ações periódicas de capacitação prática e teórica em Engenharia de Software, com ferramentas do mercado como Flutter, Git, GitHub, Docker e Terraform.",
       "icone": "tool",
       "link": "eventos.html?tipo=workshop"
     },
@@ -47,7 +44,7 @@
     {
       "fn": "projetos()",
       "titulo": "Projetos",
-      "descricao": "Projetos desenvolvidos pelos membros da Liga. [conteúdo a confirmar pela LAES]",
+      "descricao": "Projetos e ações da Liga, como DEMODAY, The Wave Tour, FOF, Figma Party e HackaRun.",
       "icone": "folder",
       "link": "projetos.html"
     }
@@ -82,9 +79,10 @@
       "link": "eventos.html#ciclo-workshops-2025"
     },
     {
-      "data": "",
+      "data": "2024-11-13",
       "titulo": "Fundação da LAES",
-      "descricao": "[conteúdo a confirmar pela LAES]",
+      "descricao": "Um grupo de estudantes e professores da UniCatólica funda a Liga.",
+      "fonte": "F7",
       "ref": "init"
     }
   ],
@@ -129,6 +127,7 @@
     "F3": { "rotulo": "Site oficial do HackaRun 2026", "url": "https://hackarun.com.br" },
     "F4": { "rotulo": "Cleber Toledo: UniCatólica celebra 20 anos (22/11/2019)", "url": "https://clebertoledo.com.br/tocantins/unicatolica-celebra-20-anos-de-instalacao" },
     "F5": { "rotulo": "UniCatólica: início do semestre com a UBEC (23/01/2025)", "url": "https://to.catolica.edu.br/portal/unicatolica-inicia-semestre-com-visita-do-diretor-geral-da-ubec" },
-    "F6": { "rotulo": "UniCatólica: página do curso de Engenharia de Software", "url": "https://to.catolica.edu.br/portal/curso/engenharia-de-software/" }
+    "F6": { "rotulo": "UniCatólica: página do curso de Engenharia de Software", "url": "https://to.catolica.edu.br/portal/curso/engenharia-de-software/" },
+    "F7": { "rotulo": "Questionário respondido pela diretoria da LAES (09/12/2026)", "url": "" }
   }
 }

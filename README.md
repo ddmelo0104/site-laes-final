@@ -59,8 +59,9 @@ Em todas as páginas:
   JSON na pasta `data/`, carregados com `fetch`.
 
 Informação que a Liga ainda não confirmou aparece com o selo **`a confirmar pela LAES`**. Nada
-foi inventado: os fatos publicados estão em [docs/pesquisa-fontes.md](docs/pesquisa-fontes.md),
-cada um com a sua fonte.
+foi inventado: os textos oficiais vieram do questionário respondido pela diretoria da LAES
+([docs/levantamento/](docs/levantamento)) e os fatos públicos estão em
+[docs/pesquisa-fontes.md](docs/pesquisa-fontes.md), cada um com a sua fonte.
 
 ## Como rodar no computador
 
@@ -100,6 +101,9 @@ Não há dependências para instalar nem comando de build.
 
 Todo o conteúdo que muda fica na pasta [`data/`](data). As páginas leem esses arquivos quando
 abrem; não é preciso mexer em HTML, CSS ou JavaScript.
+
+Segundo a LAES, quem atualiza o site é a **Diretoria de Marketing**, uma vez por mês ou sempre
+que houver novos eventos e editais.
 
 | Arquivo | O que controla | Onde aparece |
 |---|---|---|
@@ -184,29 +188,34 @@ com a data da edição.
 
 ### Publicar um contato oficial
 
-Em `data/site.json`, dentro de `redes`, troque o marcador pelo valor e preencha `url`:
+O e-mail (`liga.engsoft@gmail.com`) e o Instagram (`@laes.eng`) oficiais já estão em
+`data/site.json`, dentro de `redes`. Para incluir outra rede, acrescente um item com o endereço
+completo do perfil em `url` (ícones disponíveis: `instagram`, `mail`, `linkedin` e `github`):
 
 ```json
-{ "rede": "E-mail", "usuario": "contato@laes.com.br", "url": "mailto:contato@laes.com.br", "icone": "mail" }
+{ "rede": "LinkedIn", "usuario": "LAES", "url": "https://www.linkedin.com/company/NOME-DA-PAGINA/", "icone": "linkedin" }
 ```
 
-Para LinkedIn e GitHub, use o endereço completo do perfil em `url`.
+Links `mailto:` abrem o aplicativo de e-mail da pessoa; os demais abrem em uma nova aba.
 
 ### Textos da Liga (missão, visão, valores, história)
 
-Em `data/sobre.json`:
+Em `data/sobre.json` estão os textos oficiais que a diretoria da LAES enviou no questionário
+de 09/12/2026:
 
-- `missao.texto` e `visao.texto` estão com o marcador e `valores.itens` está vazio. Enquanto
-  isso, o site mostra a **proposta** escrita pelo grupo (`missao.proposta`, `visao.proposta`,
-  `valores.proposta`), sempre identificada como "proposta do grupo". Quando a LAES enviar os
-  textos oficiais, coloque em `texto` e em `itens` (cada valor no formato
-  `{ "nome": "colaboracao", "titulo": "Colaboração", "descricao": "..." }`) e o site passa a
-  mostrar o oficial, sem o aviso.
+- `oQueE`: os parágrafos de apresentação (Sobre e Início).
+- `missao.texto` e `visao.texto`: uma frase cada.
+- `valores.itens`: cada valor no formato `{ "nome": "trabalhoEmEquipe", "titulo": "Trabalho em equipe" }`.
+  O `nome` aparece como código (`trabalhoEmEquipe: true`); `"descricao"` é opcional e, quando
+  existe, aparece embaixo do título.
 - `historia` é a linha do tempo exibida como `git log`. Cada item tem `data` (`AAAA-MM-DD`),
   `titulo` e `descricao`; opcionalmente `dataFim`, `ref` (rótulo curto, como `init`), `fonte`
-  (código de uma fonte, como `F3`) e `link` (ex.: `eventos.html#hackarun-2026`). A data de
-  fundação ainda está como "a confirmar".
-- `fontes` lista as referências (F1 a F6) usadas nas informações do UniCatólica e da história.
+  (código de uma fonte, como `F3`) e `link` (ex.: `eventos.html#hackarun-2026`).
+- `fontes` lista as referências (F1 a F7). Uma fonte sem `url` (como a F7, o questionário
+  respondido pela diretoria) aparece só com o nome.
+
+Em `data/site.json` ficam a data de fundação (`fundacao`), o tutor da Liga (`orientacao`) e a
+coordenação do curso (`coordenacaoCurso`), mostrados na ficha da página Sobre.
 
 ### Publicar uma notícia
 

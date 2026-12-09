@@ -2,11 +2,11 @@
   "_leiaMe": "Informações gerais da LAES usadas em todo o site (cabeçalho, rodapé, contato). Quando não souber um valor, use exatamente [conteúdo a confirmar pela LAES]. Guia completo no README.",
   "nome": "Liga Acadêmica de Engenharia de Software",
   "sigla": "LAES",
-  "nomeObservacao": "O site do HackaRun 2026 usa o nome \"Liga Acadêmica de Engenharia de Software e Inteligência Artificial\". [conteúdo a confirmar pela LAES]",
-  "descricaoCurta": "Liga acadêmica do curso de Engenharia de Software do UniCatólica, em Palmas, Tocantins.",
-  "proposito": "Promover educação tecnológica e aproximar os estudantes das práticas e ferramentas usadas no dia a dia das empresas de tecnologia.",
-  "fundacao": "[conteúdo a confirmar pela LAES]",
-  "orientacao": "[conteúdo a confirmar pela LAES]",
+  "descricaoCurta": "Organização acadêmica sem fins lucrativos vinculada ao curso de Engenharia de Software do UniCatólica, em Palmas, Tocantins.",
+  "proposito": "Promover o ensino, a pesquisa e a extensão, complementando a formação dos estudantes por meio da integração entre teoria, prática, mercado de trabalho e comunidade.",
+  "fundacao": "13 de novembro de 2024",
+  "orientacao": "Prof. Me. Silvano Malfatti (tutor da Liga)",
+  "coordenacaoCurso": "Ma. Stéphany Martins",
   "instituicao": {
     "nome": "Centro Universitário Católica do Tocantins",
     "sigla": "UniCatólica",
@@ -37,21 +37,9 @@
     },
     {
       "rede": "E-mail",
-      "usuario": "[conteúdo a confirmar pela LAES]",
-      "url": "",
+      "usuario": "liga.engsoft@gmail.com",
+      "url": "mailto:liga.engsoft@gmail.com",
       "icone": "mail"
-    },
-    {
-      "rede": "LinkedIn",
-      "usuario": "[conteúdo a confirmar pela LAES]",
-      "url": "",
-      "icone": "linkedin"
-    },
-    {
-      "rede": "GitHub",
-      "usuario": "[conteúdo a confirmar pela LAES]",
-      "url": "",
-      "icone": "github"
     }
   ],
   "formulario": {
@@ -59,6 +47,6 @@
     "endpoint": "",
     "campoAssunto": "_subject",
     "camposExtras": {},
-    "emailDestino": ""
+    "emailDestino": "liga.engsoft@gmail.com"
   }
 }

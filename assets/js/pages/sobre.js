@@ -15,10 +15,17 @@ import { observeReveal } from '../components/effects.js';
 
 let fontes = {};
 
-/** Link para uma fonte externa, mostrado ao lado da informação. */
+/**
+ * Link para a fonte, mostrado ao lado da informação. Fonte com endereço abre em nova aba;
+ * fonte sem endereço (como o questionário respondido pela LAES) leva à lista de fontes.
+ */
 function linkFonte(id) {
   const fonte = fontes[id];
   if (!fonte) return '';
+  if (!fonte.url) {
+    return `<a class="source-link" href="#fonte-${escapeHTML(id)}" title="${escapeHTML(fonte.rotulo)}"
+      aria-label="Fonte ${escapeHTML(id)}: ${escapeHTML(fonte.rotulo)}">${escapeHTML(id)}</a>`;
+  }
   return `<a class="source-link" href="${escapeHTML(fonte.url)}" target="_blank" rel="noopener noreferrer"
     title="${escapeHTML(fonte.rotulo)}" aria-label="Fonte ${escapeHTML(id)}: ${escapeHTML(fonte.rotulo)} (abre em nova aba)">${escapeHTML(id)}${icon('external')}</a>`;
 }
@@ -65,6 +72,7 @@ function renderOQueE(site, sobre) {
     ['cidade', unidade ? escapeHTML(unidade.cidade.split(',')[0]) : pendingBadge()],
     ['fundação', valorOuPendente(site.fundacao)],
     ['orientação', valorOuPendente(site.orientacao)],
+    ['coordenação do curso', valorOuPendente(site.coordenacaoCurso)],
     ['instagram', instagram?.url ? `<a href="${escapeHTML(instagram.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(instagram.usuario)}</a>` : pendingBadge()],
   ];
   $('[data-ficha]').innerHTML = ficha.map(([chave, valor]) => `<div><dt>${chave}</dt><dd>${valor}</dd></div>`).join('');
@@ -92,14 +100,15 @@ const VISAO_VALORES = storage.get('sobre:valores') === 'json' ? 'json' : 'cartoe
 function painelValores({ itens, proposta }) {
   const oficial = Array.isArray(itens) && itens.length > 0;
   const lista = oficial ? itens : proposta;
-  const json = lista.map(({ nome, descricao }) => ({ nome, descricao }));
+  // A descrição de cada valor é opcional: sem ela, o cartão mostra só o nome.
+  const json = lista.map(({ nome, titulo, descricao }) => ({ nome, titulo, ...(descricao ? { descricao } : {}) }));
   const cartoes = lista
     .map(
       (valor) => `
       <li class="value-card">
         <span class="value-card__name">${escapeHTML(valor.nome)}</span>
         <h3 class="value-card__title">${escapeHTML(valor.titulo ?? valor.nome)}</h3>
-        <p class="value-card__text">${text(valor.descricao)}</p>
+        ${valor.descricao ? `<p class="value-card__text">${text(valor.descricao)}</p>` : ''}
       </li>`,
     )
     .join('');
@@ -259,9 +268,13 @@ function renderFontes() {
       ([id, fonte]) => `
       <li id="fonte-${escapeHTML(id)}">
         <span class="sources__id">[${escapeHTML(id)}]</span>
-        <a href="${escapeHTML(fonte.url)}" target="_blank" rel="noopener noreferrer">
+        ${
+          fonte.url
+            ? `<a href="${escapeHTML(fonte.url)}" target="_blank" rel="noopener noreferrer">
           ${escapeHTML(fonte.rotulo)} ${icon('external', { className: 'icon--external' })}
-        </a>
+        </a>`
+            : `<span>${escapeHTML(fonte.rotulo)}</span>`
+        }
       </li>`,
     )
     .join('');
