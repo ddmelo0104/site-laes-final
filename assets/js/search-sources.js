@@ -73,6 +73,24 @@ registerPaletteItems([
   },
 ]);
 
+registerSearchSource({
+  grupo: 'Parceiros',
+  carregar: async () => {
+    const { parceiros = [], tipos = {} } = await fetchJSON('data/parceiros.json');
+    return parceiros
+      .filter((p) => p && p.id && p.nome && !isPending(p.nome))
+      .map((p) => ({
+        id: `parceiro-${p.id}`,
+        titulo: p.nome,
+        subtitulo: tipos[p.tipo]?.rotulo ?? 'parceiro',
+        grupo: 'Parceiros',
+        icone: tipos[p.tipo]?.icone ?? 'link',
+        href: `parceiros.html#parceiro-${p.id}`,
+        palavras: [p.nomeCompleto, p.sigla, p.relacao, 'parceiro parceria apoio'].filter(Boolean).join(' '),
+      }));
+  },
+});
+
 // Atalhos para as seções do processo seletivo.
 registerPaletteItems(
   [

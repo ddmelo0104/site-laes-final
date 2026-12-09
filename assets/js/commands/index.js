@@ -19,3 +19,4 @@ import './git.js';
 import './projetos.js';
 import './diretoria.js';
 import './processo-seletivo.js';
+import './parceiros.js';
