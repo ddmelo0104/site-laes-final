@@ -59,8 +59,10 @@ export function createCircuitBackground(canvas, { celula = 32, densidade = 1, pu
   let ultimoTempo = 0;
   let ultimoDisparo = 0;
 
+  // As cores vêm de variáveis CSS lidas no próprio canvas: uma seção pode
+  // redefinir --circuit-* (ex.: faixa escura da página inicial).
   function lerCores() {
-    const estilo = getComputedStyle(document.documentElement);
+    const estilo = getComputedStyle(canvas);
     return {
       linha: estilo.getPropertyValue('--circuit-line').trim() || 'rgba(33,23,83,.13)',
       no: estilo.getPropertyValue('--circuit-node').trim() || 'rgba(33,23,83,.28)',

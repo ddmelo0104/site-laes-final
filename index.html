@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAES · Liga Acadêmica de Engenharia de Software</title>
+  <meta name="description" content="Site oficial da LAES, a Liga Acadêmica de Engenharia de Software do UniCatólica, em Palmas-TO. Eventos, projetos, processo seletivo e contato.">
+  <meta name="theme-color" content="#fbfaff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="LAES">
+  <meta property="og:title" content="LAES · Liga Acadêmica de Engenharia de Software">
+  <meta property="og:description" content="Workshops, eventos e hackathons para aproximar quem estuda Engenharia de Software das práticas do mercado. UniCatólica, Palmas-TO.">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add('js');
+      try {
+        var tema = localStorage.getItem('laes-tema');
+        if (tema !== 'light' && tema !== 'dark') {
+          tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        raiz.dataset.theme = tema;
+      } catch (erro) {
+        raiz.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/pages/home.js"></script>
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      Este site usa JavaScript para o menu e para carregar eventos e notícias. Navegue pelas páginas:
+      <a href="sobre.html">Sobre</a> <a href="eventos.html">Eventos</a> <a href="projetos.html">Projetos</a>
+      <a href="diretoria.html">Diretoria</a> <a href="processo-seletivo.html">Processo seletivo</a>
+      <a href="parceiros.html">Parceiros</a> <a href="noticias.html">Notícias</a> <a href="faq.html">FAQ</a>
+      <a href="contato.html">Contato</a>
+    </p>
+  </noscript>
+
+  <div data-component="header"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- Hero ---------------------------------------------------------------- -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow" data-reveal>liga acadêmica · UniCatólica · Palmas-TO</p>
+          <h1 class="hero__title" id="hero-titulo" data-reveal>
+            <span class="hero__line">A liga de quem</span>
+            <span class="hero__line hero__rotator" aria-hidden="true"><span data-rotator>constrói</span><span class="cursor-block"></span></span>
+            <span class="visually-hidden">constrói</span>
+            <span class="hero__line">software.</span>
+          </h1>
+          <p class="lead" data-reveal>
+            A LAES é a Liga Acadêmica de Engenharia de Software do UniCatólica.
+            Workshops, eventos e hackathons para aproximar quem estuda das práticas
+            e ferramentas usadas no mercado de tecnologia.
+          </p>
+          <div class="cluster hero__ctas" data-reveal>
+            <a class="btn btn--primary btn--lg" href="sobre.html">
+              Conheça a liga
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="eventos.html">Ver eventos</a>
+          </div>
+          <p class="hero__hint" data-reveal>
+            Dica: aperte <span class="kbd" data-atalho-paleta>Ctrl K</span> para navegar como em um editor de código
+            <span class="hero__hint-terminal">ou use o terminal</span>.
+          </p>
+        </div>
+
+        <div class="hero__terminal" data-reveal>
+          <div class="code-window terminal" data-terminal>
+            <div class="code-window__bar">
+              <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code-window__title">visitante@laes: ~</span>
+              <span class="code-window__actions">
+                <button type="button" class="code-window__btn" data-term-clear>clear</button>
+              </span>
+            </div>
+            <div class="terminal__body" role="log" aria-live="polite" aria-label="Saída do terminal">
+              <div class="terminal__out">Bem-vindo(a) ao terminal da LAES. Digite <span class="tok-f">help</span> para ver os comandos.</div>
+            </div>
+            <form class="terminal__form" autocomplete="off">
+              <label class="visually-hidden" for="terminal-campo">Digite um comando do terminal, por exemplo help</label>
+              <span class="terminal__prompt" aria-hidden="true">visitante@laes:~$</span>
+              <input class="terminal__input" id="terminal-campo" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+            </form>
+            <div class="terminal__chips" role="group" aria-label="Comandos sugeridos">
+              <button type="button" class="terminal__chip" data-term-cmd="help">help</button>
+              <button type="button" class="terminal__chip" data-term-cmd="sobre">sobre</button>
+              <button type="button" class="terminal__chip" data-term-cmd="eventos">eventos</button>
+              <button type="button" class="terminal__chip" data-term-cmd="git log">git log</button>
+              <button type="button" class="terminal__chip" data-term-cmd="contato">contato</button>
+              <button type="button" class="terminal__chip" data-term-cmd="cd processo-seletivo">cd processo-seletivo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de temas ------------------------------------------------------ -->
+    <div class="topics" aria-label="Temas já abordados pela Liga">
+      <div class="marquee">
+        <div class="marquee__track">
+          <ul class="marquee__group" role="list">
+            <li class="marquee__item">workshops</li>
+            <li class="marquee__item">hackathons</li>
+            <li class="marquee__item">git &amp; github</li>
+            <li class="marquee__item">flutter</li>
+            <li class="marquee__item">inteligência artificial</li>
+            <li class="marquee__item">devops</li>
+            <li class="marquee__item">docker</li>
+            <li class="marquee__item">terraform</li>
+            <li class="marquee__item">figma</li>
+            <li class="marquee__item">requisitos</li>
+            <li class="marquee__item">prototipação</li>
+            <li class="marquee__item">pitch</li>
+          </ul>
+          <ul class="marquee__group" role="list" aria-hidden="true">
+            <li class="marquee__item">workshops</li>
+            <li class="marquee__item">hackathons</li>
+            <li class="marquee__item">git &amp; github</li>
+            <li class="marquee__item">flutter</li>
+            <li class="marquee__item">inteligência artificial</li>
+            <li class="marquee__item">devops</li>
+            <li class="marquee__item">docker</li>
+            <li class="marquee__item">terraform</li>
+            <li class="marquee__item">figma</li>
+            <li class="marquee__item">requisitos</li>
+            <li class="marquee__item">prototipação</li>
+            <li class="marquee__item">pitch</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- O que é a LAES (laes.config.js) -------------------------------------- -->
+    <section class="section" aria-labelledby="oque-titulo">
+      <div class="container split split--wide-right">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">o que é a laes</p>
+          <h2 id="oque-titulo">Engenharia de software além da sala de aula.</h2>
+          <div class="stack muted" data-oque-texto>
+            <p>A LAES é a liga acadêmica do curso de Engenharia de Software do UniCatólica, em Palmas, Tocantins.</p>
+          </div>
+          <p class="config-hint">
+            Ao lado, a Liga descrita em JavaScript. Clique em <strong>Executar</strong>
+            para rodar o código e ver a saída no console.
+          </p>
+          <div class="cluster">
+            <a class="btn btn--secondary" href="sobre.html">
+              Mais sobre a liga
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <figure class="code-window config-window" data-reveal>
+          <div class="code-window__bar">
+            <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-window__title">laes.config.js</span>
+            <span class="code-window__actions">
+              <button type="button" class="code-window__btn" data-config-run>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5Z"/></svg>
+                Executar
+              </button>
+            </span>
+          </div>
+          <pre class="code code--numbered" aria-label="A LAES descrita como um objeto JavaScript"><code data-config-code><span class="line"><span class="tok-c">// carregando...</span></span></code></pre>
+          <div class="code-console" data-config-console aria-live="polite"></div>
+          <figcaption class="visually-hidden">Um objeto JavaScript com o nome, a instituição, as atividades e o Instagram da LAES. O botão Executar mostra um resumo no console.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- O que fazemos ------------------------------------------------------- -->
+    <section class="section section--alt section--grid" aria-labelledby="fazemos-titulo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">o que a liga faz</p>
+          <h2 id="fazemos-titulo">Quatro funções, um objetivo: aprender fazendo.</h2>
+          <p class="lead">Cada frente da LAES aproxima os estudantes das ferramentas e da rotina de quem trabalha com software.</p>
+        </div>
+        <div class="grid grid--4" data-atividades data-reveal-group>
+          <div class="skeleton" style="height: 220px"></div>
+          <div class="skeleton" style="height: 220px"></div>
+          <div class="skeleton" style="height: 220px"></div>
+          <div class="skeleton" style="height: 220px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda --------------------------------------------------------------- -->
+    <section class="section" aria-labelledby="agenda-titulo">
+      <div class="container">
+        <div class="section-head section-head--split" data-reveal>
+          <div class="stack">
+            <p class="eyebrow">git log --eventos</p>
+            <h2 id="agenda-titulo">O que rolou e o que vem por aí.</h2>
+          </div>
+          <div class="stack">
+            <p class="lead">Workshops, encontros com comunidades e o primeiro HackaRun. A agenda completa tem filtros, calendário e inscrição.</p>
+            <div class="cluster">
+              <a class="btn btn--secondary" href="eventos.html">
+                Ver agenda completa
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <ol class="event-strip" role="list" data-agenda data-reveal-group>
+          <li class="skeleton" style="height: 260px"></li>
+          <li class="skeleton" style="height: 260px"></li>
+          <li class="skeleton" style="height: 260px"></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- UniCatólica -------------------------------------------------------- -->
+    <section class="section section--alt" aria-labelledby="uni-titulo">
+      <div class="container split">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">onde a liga acontece</p>
+          <h2 id="uni-titulo">No UniCatólica, em Palmas.</h2>
+          <p class="muted" data-uni-resumo>
+            O Centro Universitário Católica do Tocantins é onde a LAES nasceu e onde acontece a maior parte das atividades da Liga.
+          </p>
+          <ul class="uni-chips" role="list" data-uni-chips></ul>
+          <div class="cluster">
+            <a class="btn btn--secondary" href="sobre.html#unicatolica">
+              Sobre o UniCatólica e o curso
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <figure class="code-window location-window" data-reveal>
+          <div class="code-window__bar">
+            <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-window__title">localizacao.json</span>
+          </div>
+          <pre class="code"><code data-localizacao><span class="tok-c">// carregando...</span></code></pre>
+          <div class="location-window__foot">
+            <a class="btn btn--secondary btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=UniCat%C3%B3lica+Quadra+1402+Sul+Palmas+TO" target="_blank" rel="noopener noreferrer" data-mapa>
+              Abrir no mapa
+              <svg class="icon icon--external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <figcaption class="visually-hidden">Endereço da Unidade I do UniCatólica em formato JSON.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Chamada final ------------------------------------------------------------- -->
+    <section class="section" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="cta-band" data-reveal>
+          <canvas class="cta-band__canvas" aria-hidden="true"></canvas>
+          <div class="cta-band__content">
+            <p class="cta-band__cmd"><span aria-hidden="true">$ </span>git checkout -b voce-na-laes</p>
+            <h2 id="cta-titulo">Quer fazer parte da liga?</h2>
+            <p>Veja como funciona o processo seletivo e acompanhe as novidades da LAES no Instagram.</p>
+            <div class="cluster">
+              <a class="btn btn--lg cta-band__primary" href="processo-seletivo.html">
+                Processo seletivo
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--lg cta-band__secondary" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">
+                Seguir @laes.eng
+                <svg class="icon icon--external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+</body>
+</html>

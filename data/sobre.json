@@ -93,10 +93,10 @@
     "sigla": "UniCatólica",
     "resumo": "Instituição de ensino superior com sede em Palmas, Tocantins, mantida pela Rede UBEC (União Brasileira de Educação Católica). É onde a LAES nasceu e onde acontece a maior parte das atividades da Liga.",
     "fatos": [
-      { "rotulo": "Mantenedora", "valor": "Rede UBEC, União Brasileira de Educação Católica", "fonte": "F4" },
-      { "rotulo": "Em Palmas desde", "valor": "1999 (20 anos de instalação celebrados em novembro de 2019)", "fonte": "F4" },
-      { "rotulo": "Centro universitário", "valor": "Credenciado como centro universitário em 2019", "fonte": "F4" },
-      { "rotulo": "Unidades", "valor": "Unidade I, na Quadra 1402 Sul (Av. Teotônio Segurado), e Unidade II, na Rodovia TO-050 (Loteamento Coqueirinho)", "fonte": "F5" },
+      { "rotulo": "Mantenedora", "valor": "Rede UBEC, União Brasileira de Educação Católica", "curto": "Rede UBEC", "fonte": "F4" },
+      { "rotulo": "Em Palmas desde", "valor": "1999 (20 anos de instalação celebrados em novembro de 2019)", "curto": "em Palmas desde 1999", "fonte": "F4" },
+      { "rotulo": "Centro universitário", "valor": "Credenciado como centro universitário em 2019", "curto": "centro universitário desde 2019", "fonte": "F4" },
+      { "rotulo": "Unidades", "valor": "Unidade I, na Quadra 1402 Sul (Av. Teotônio Segurado), e Unidade II, na Rodovia TO-050 (Loteamento Coqueirinho)", "curto": "2 unidades em Palmas", "fonte": "F5" },
       { "rotulo": "Missão", "valor": "\"Promover o conhecimento, a inovação e a formação cidadã\" (portal do UniCatólica, 2025)", "fonte": "F5" },
       { "rotulo": "Visão", "valor": "\"Ser referência em serviço educacional no norte do país, caracterizado pela pastoralidade, empreendedorismo e sustentabilidade\" (2019)", "fonte": "F4" }
     ],
