@@ -65,14 +65,14 @@ repositório.
 | Revisão de acessibilidade e testes das páginas acima | Concluída |
 | README: tabela dos novos arquivos JSON e como editá-los | Concluída |
 | Levantamento: situação dos requisitos e roteiro da Etapa 4 | Concluída |
-| Levantamento: registro da validação com a LAES (Etapa 4) | Aguardando a validação |
+| Levantamento: registro da validação com a LAES (Etapa 4) | Concluída (validação não realizada até 09/12/2026) |
 
 ## Em conjunto
 
 | Tarefa | Situação |
 |---|---|
 | Reunião com a LAES e aplicação do questionário (Etapa 1) | Aguardando a LAES |
-| Mostrar o site publicado à diretoria e registrar o retorno (Etapa 4) | A fazer |
+| Mostrar o site publicado à diretoria e registrar o retorno (Etapa 4) | Não realizada até 09/12/2026 (sem resposta da LAES) |
 | Ajustes pedidos pela LAES | A fazer |
 | Relatório individual (cada integrante escreve o seu) | A fazer |
 
