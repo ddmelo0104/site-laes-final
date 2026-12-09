@@ -16,3 +16,4 @@ import './git.js';
 
 // Comandos das páginas Diretoria, Projetos, Processo seletivo, Parceiros,
 // Notícias e FAQ: importe os arquivos novos aqui embaixo.
+import './projetos.js';

@@ -25,6 +25,22 @@ registerSearchSource({
   },
 });
 
+registerSearchSource({
+  grupo: 'Projetos',
+  carregar: async () => {
+    const { projetos, situacoes, tecnologias } = await fetchJSON('data/projetos.json');
+    return projetos.map((projeto) => ({
+      id: `projeto-${projeto.id}`,
+      titulo: projeto.nome,
+      subtitulo: `laes/${projeto.repo || projeto.id} · ${situacoes?.[projeto.situacao]?.rotulo ?? projeto.situacao}`,
+      grupo: 'Projetos',
+      icone: 'folder',
+      href: `projetos.html#${projeto.id}`,
+      palavras: ['projeto repositorio', projeto.repo, ...(projeto.tecnologias ?? []).map((t) => tecnologias?.[t]?.rotulo ?? t)].join(' '),
+    }));
+  },
+});
+
 // Atalhos para as seções da página Sobre.
 registerPaletteItems(
   [
