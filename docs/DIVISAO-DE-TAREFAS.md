@@ -7,6 +7,19 @@ site inteira sob sua responsabilidade e uma quantidade parecida de commits com a
 
 > Nomes e matrículas ficam fora do repositório público: eles entram só no PDF entregue no AVA.
 
+## Como o grupo se organizou
+
+No começo, os dois integrantes começaram o trabalho cada um por conta própria, sem uma divisão
+combinada, e o resultado ficou desorganizado. Para resolver, juntamos o que cada um já tinha e o
+material do trabalho (enunciado, questionário e logotipo da LAES), criamos este repositório novo
+(`site-laes-final`) e usamos o Claude Code, assistente de programação com inteligência
+artificial, para organizá-lo e desenvolver o site a partir das nossas instruções, com a divisão
+de tarefas abaixo. Cada integrante faz os commits da sua parte com a própria conta do GitHub.
+
+Por isso o histórico de commits do repositório começa em 09/12/2026, dia em que o material foi
+reunido e enviado ao GitHub. As versões anteriores, feitas separadamente, ficaram fora do
+repositório.
+
 ## Integrantes
 
 | | GitHub | Nome |
