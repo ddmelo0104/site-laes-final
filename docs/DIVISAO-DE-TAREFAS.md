@@ -51,6 +51,7 @@ repositório.
 | Documento "Levantamento e validação com a LAES" (estrutura, respostas preliminares, requisitos) | Concluída |
 | Respostas do questionário nas páginas Início, Sobre, Eventos e Contato (textos oficiais, eventos realizados, e-mail da Liga) | Concluída |
 | Respostas do questionário no levantamento (seções 1 a 5, versão 4 do PDF) | Concluída |
+| Revisão final: testes de todas as páginas no Netlify, endereço do Netlify no `sitemap.xml` e no `robots.txt` | Concluída |
 
 ## Integrante 2 · páginas de conteúdo, 404, SEO e validação
 
@@ -63,7 +64,7 @@ repositório.
 | Página **Notícias**: `data/noticias.json`, lista com busca e leitura | Concluída |
 | Página **Perguntas frequentes**: `data/faq.json`, perguntas com busca | Concluída |
 | Comandos do terminal e itens da busca `Ctrl + K` para as páginas acima | Concluída |
-| Página **404** personalizada (funcionando no GitHub Pages e no domínio) | Concluída |
+| Página **404** personalizada (funcionando no Netlify e no GitHub Pages) | Concluída |
 | `sitemap.xml` e `robots.txt` | Concluída |
 | Revisão de acessibilidade e testes das páginas acima | Concluída |
 | README: tabela dos novos arquivos JSON e como editá-los | Concluída |
@@ -77,8 +78,8 @@ repositório.
 |---|---|
 | Aplicação do questionário com a LAES (Etapa 1) | Concluída: respondido pela presidência da Liga em 09/12/2026 |
 | Mostrar o site publicado à diretoria e registrar o retorno (Etapa 4) | Não realizada até 09/12/2026 |
-| Ajustes pedidos pela LAES | A fazer |
-| Relatório individual (cada integrante escreve o seu) | A fazer |
+| Ajustes pedidos pela LAES | Nenhum pedido até 09/12/2026 |
+| Relatório individual (cada integrante escreve o seu) | Cada integrante entrega o seu no AVA, fora do repositório |
 
 ## Commits previstos
 
@@ -87,5 +88,5 @@ própria conta. A contagem exata está nos links:
 
 | Integrante | Commits | Onde ver |
 |---|---|---|
-| Integrante 1 | cerca de 35 | [commits de @ddmelo0104](https://github.com/ddmelo0104/site-laes-final/commits/main?author=ddmelo0104) |
-| Integrante 2 | cerca de 35 | [commits de @gabrielviniciusmoraes-ctrl](https://github.com/ddmelo0104/site-laes-final/commits/main?author=gabrielviniciusmoraes-ctrl) |
+| Integrante 1 | cerca de 40 | [commits de @ddmelo0104](https://github.com/ddmelo0104/site-laes-final/commits/main?author=ddmelo0104) |
+| Integrante 2 | cerca de 40 | [commits de @gabrielviniciusmoraes-ctrl](https://github.com/ddmelo0104/site-laes-final/commits/main?author=gabrielviniciusmoraes-ctrl) |
