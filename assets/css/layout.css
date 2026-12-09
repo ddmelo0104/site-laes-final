@@ -94,6 +94,10 @@
 .page-hero__inner {
   display: grid;
   gap: var(--space-5);
+  justify-items: start;
+}
+
+.page-hero__inner > * {
   max-width: 52rem;
 }
 
