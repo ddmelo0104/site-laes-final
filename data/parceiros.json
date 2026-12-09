@@ -1,0 +1,62 @@
+{
+  "_leiaMe": "Parceiros e apoiadores da LAES (página parceiros.html). A lista foi montada com fontes públicas (notícias do portal do UniCatólica e site do HackaRun 2026); a LAES confirma quem aparece e como (questão 16 do levantamento). Logotipos NÃO são usados sem autorização: o site mostra só o nome e uma sigla. Para incluir um parceiro, copie _exemploDeParceiro para dentro de parceiros. tipo: instituicao, comunidade ou empresa. eventos: ids de data/eventos.json. site e fontes: só endereços https. Chaves que começam com _ são ignoradas pelo site.",
+  "atualizadoEm": "2026-12-09",
+  "tipos": {
+    "instituicao": { "rotulo": "instituição de ensino", "icone": "graduation" },
+    "comunidade": { "rotulo": "comunidade", "icone": "users" },
+    "empresa": { "rotulo": "empresa", "icone": "building" }
+  },
+  "parceiros": [
+    {
+      "id": "unicatolica",
+      "nome": "UniCatólica",
+      "nomeCompleto": "Centro Universitário Católica do Tocantins",
+      "sigla": "UC",
+      "tipo": "instituicao",
+      "relacao": "Instituição de ensino da Liga: a LAES é a liga acadêmica do curso de Engenharia de Software. Realizou o HackaRun 2026, organizado pela LAES, e recebeu o Figma Wave Tour em Palmas.",
+      "eventos": ["hackarun-2026", "figma-wave-tour-2025"],
+      "site": "https://to.catolica.edu.br/portal/",
+      "fontes": [
+        { "rotulo": "Portal UniCatólica, 01/08/2025", "url": "https://to.catolica.edu.br/portal/unicatolica-recebe-o-figma-wave-tour-em-palmas/" },
+        { "rotulo": "Site oficial do HackaRun 2026", "url": "https://hackarun.com.br" }
+      ]
+    },
+    {
+      "id": "friends-of-figma-palmas",
+      "nome": "Friends of Figma Palmas",
+      "nomeCompleto": "",
+      "sigla": "FoF",
+      "tipo": "comunidade",
+      "relacao": "Comunidade de Figma em Palmas. Organizou o Figma Wave Tour (06/08/2025) em parceria com a LAES, o 2º evento da comunidade em parceria com a Liga.",
+      "eventos": ["figma-wave-tour-2025"],
+      "site": "",
+      "fontes": [
+        { "rotulo": "Portal UniCatólica, 01/08/2025", "url": "https://to.catolica.edu.br/portal/unicatolica-recebe-o-figma-wave-tour-em-palmas/" }
+      ]
+    },
+    {
+      "id": "capim-dourado-shopping",
+      "nome": "Capim Dourado Shopping",
+      "nomeCompleto": "",
+      "sigla": "CD",
+      "tipo": "empresa",
+      "relacao": "Parceiro da premiação do HackaRun 2026. Recebeu a HackaRun Experience, com o pitch das equipes finalistas e a premiação, em 14/11/2026.",
+      "eventos": ["hackarun-2026"],
+      "site": "",
+      "fontes": [
+        { "rotulo": "Site oficial do HackaRun 2026", "url": "https://hackarun.com.br" }
+      ]
+    }
+  ],
+  "_exemploDeParceiro": {
+    "id": "nome-do-parceiro",
+    "nome": "Nome do parceiro",
+    "nomeCompleto": "",
+    "sigla": "NP",
+    "tipo": "empresa",
+    "relacao": "O que o parceiro fez junto com a LAES.",
+    "eventos": [],
+    "site": "",
+    "fontes": []
+  }
+}
