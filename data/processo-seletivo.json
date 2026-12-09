@@ -1,0 +1,17 @@
+{
+  "_leiaMe": "Processo seletivo da LAES. situacao: a-confirmar, em-breve, aberto ou encerrado (quando periodo.inicio e periodo.fim estão preenchidos, o site calcula a situação sozinho comparando com a data de hoje). Datas no formato AAAA-MM-DD. requisitos: lista de frases. etapas: lista na ordem em que acontecem, cada uma com titulo, descricao, data e dataFim (opcional; deixe vazio para etapa de um dia). O site marca cada etapa como concluída, atual ou próxima pela data. inscricao.url: link do formulário de inscrição (Google Forms, por exemplo); vazio enquanto não houver. Para criar uma etapa, copie o modelo de _exemploDeEtapa para dentro da lista etapas. Use exatamente [conteúdo a confirmar pela LAES] para o que ainda não foi definido.",
+  "atualizadoEm": "2026-12-09",
+  "situacao": "a-confirmar",
+  "periodo": { "inicio": "", "fim": "" },
+  "publico": "[conteúdo a confirmar pela LAES]",
+  "vagas": "[conteúdo a confirmar pela LAES]",
+  "requisitos": ["[conteúdo a confirmar pela LAES]"],
+  "etapas": [],
+  "inscricao": { "url": "", "rotulo": "Inscrever-se" },
+  "_exemploDeEtapa": {
+    "titulo": "Nome da etapa",
+    "descricao": "O que acontece nesta etapa",
+    "data": "AAAA-MM-DD",
+    "dataFim": ""
+  }
+}
