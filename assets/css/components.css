@@ -1658,7 +1658,9 @@ mark,
   }
 }
 
-@media (min-width: 1120px) {
+/* Menu completo a partir de 1180 px; o subtítulo da marca e o rótulo "Buscar"
+   voltam a partir de 1360 px, quando há espaço para tudo na mesma linha. */
+@media (min-width: 1180px) {
   .site-nav {
     display: block;
   }
@@ -1671,15 +1673,35 @@ mark,
     display: none;
   }
 
-  .palette-trigger__label {
+  .palette-trigger__label,
+  .site-header .brand__sub {
     display: none;
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1360px) {
   .palette-trigger__label {
     display: inline-flex;
   }
+
+  .site-header .brand__sub {
+    display: block;
+  }
+}
+
+.site-nav__more > button[data-active] {
+  color: var(--text);
+}
+
+.site-nav__more > button[data-active]::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 8px);
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 /* 18. Navegação móvel --------------------------------------------------------------- */
@@ -1795,6 +1817,12 @@ html.nav-open {
 
 .site-footer a:hover {
   color: var(--accent);
+}
+
+.site-footer__key {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-subtle);
 }
 
 .site-footer address {
