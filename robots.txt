@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ddmelo0104.github.io/site-laes-final/sitemap.xml
+Sitemap: https://laes-unicatolica-to.netlify.app/sitemap.xml
