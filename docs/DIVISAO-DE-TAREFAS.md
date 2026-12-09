@@ -1,0 +1,73 @@
+# Divisão de tarefas
+
+Registro de quem ficou responsável por quê no site oficial da LAES, como pede o enunciado do
+Exame Final. A divisão é por **páginas e funcionalidades completas** (dados, HTML, CSS,
+JavaScript, testes e documentação de cada parte), para que cada integrante tenha uma parte do
+site inteira sob sua responsabilidade e uma quantidade parecida de commits com a própria conta.
+
+> Nomes e matrículas ficam fora do repositório público: eles entram só no PDF entregue no AVA.
+
+## Integrantes
+
+| | GitHub | Nome |
+|---|---|---|
+| Integrante 1 | [@ddmelo0104](https://github.com/ddmelo0104) | *[preencher no PDF de entrega]* |
+| Integrante 2 | *[@usuario-do-github]* | *[preencher no PDF de entrega]* |
+
+## Integrante 1 · fundação, núcleo e páginas Início, Sobre, Eventos e Contato
+
+| Tarefa | Situação |
+|---|---|
+| Estrutura do projeto, `.editorconfig`, `.nojekyll`, publicação no GitHub Pages | Concluída |
+| Pesquisa em fontes públicas sobre a LAES e o UniCatólica ([pesquisa-fontes.md](pesquisa-fontes.md)) | Concluída |
+| Design system: paleta a partir do logotipo, tipografia, temas claro e escuro, componentes visuais | Concluída |
+| Núcleo JavaScript: carregamento de JSON, datas, ícones, armazenamento, realce de código | Concluída |
+| Cabeçalho, menu do celular, rodapé, modo claro e escuro | Concluída |
+| Paleta de comandos `Ctrl + K`, modal, avisos, abas, efeitos de rolagem | Concluída |
+| Terminal interativo e comandos gerais (`help`, `ls`, `cd`, `neofetch`, `git`, `eventos`...) | Concluída |
+| Fundo animado de circuitos | Concluída |
+| Formulários: validação, envio por serviço gratuito e alternativa honesta sem serviço | Concluída |
+| Página **Início** | Concluída |
+| Página **Sobre** (missão, visão, valores, história, UniCatólica, fontes) | Concluída |
+| Página **Eventos** (filtros, calendário, detalhes, inscrição, `.ics`) | Concluída |
+| Página **Contato** | Concluída |
+| Páginas provisórias para as seções do Integrante 2 (links do menu funcionando) | Concluída |
+| Testes gerais (Console, 320 a 1440 px, temas, teclado) | Concluída |
+| README (rodar, atualizar o conteúdo, formulários, publicação e domínio) e CONTRIBUTING | Concluída |
+| Documento "Levantamento e validação com a LAES" (estrutura, respostas preliminares, requisitos) | Concluída |
+
+## Integrante 2 · páginas de conteúdo, 404, SEO e validação
+
+| Tarefa | Situação |
+|---|---|
+| Página **Projetos**: `data/projetos.json`, cartões, busca e filtro por situação | A fazer |
+| Página **Diretoria e membros**: `data/diretoria.json`, cargos, aviso de autorização | A fazer |
+| Página **Processo seletivo**: `data/processo-seletivo.json`, etapas e formulário de interesse | A fazer |
+| Página **Parceiros e apoiadores**: `data/parceiros.json` com os parceiros verificados | A fazer |
+| Página **Notícias**: `data/noticias.json`, lista com busca e leitura | A fazer |
+| Página **Perguntas frequentes**: `data/faq.json`, perguntas com busca | A fazer |
+| Comandos do terminal e itens da busca `Ctrl + K` para as páginas acima | A fazer |
+| Página **404** personalizada (funcionando no GitHub Pages e no domínio) | A fazer |
+| `sitemap.xml` e `robots.txt` | A fazer |
+| Revisão de acessibilidade e testes das páginas acima | A fazer |
+| README: tabela dos novos arquivos JSON e como editá-los | A fazer |
+| Levantamento: seção da Etapa 4 (validação com a LAES) | A fazer |
+
+## Em conjunto
+
+| Tarefa | Situação |
+|---|---|
+| Reunião com a LAES e aplicação do questionário (Etapa 1) | Aguardando a LAES |
+| Mostrar o site publicado à diretoria e registrar o retorno (Etapa 4) | A fazer |
+| Ajustes pedidos pela LAES | A fazer |
+| Relatório individual (cada integrante escreve o seu) | A fazer |
+
+## Commits previstos
+
+O plano é que os dois integrantes terminem com quantidades parecidas de commits, feitos ao
+longo dos dias em que o trabalho acontece:
+
+| Integrante | Commits | Onde ver |
+|---|---|---|
+| Integrante 1 | cerca de 28 | [commits de @ddmelo0104](https://github.com/ddmelo0104/site-laes-final/commits/main?author=ddmelo0104) |
+| Integrante 2 | cerca de 28 | Commits na branch `main` com a conta do Integrante 2 |
