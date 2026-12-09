@@ -72,17 +72,6 @@ export function text(valor) {
 }
 
 /**
- * Cria um elemento a partir de uma string HTML (apenas HTML gerado pelo site).
- * @param {string} html
- * @returns {Element}
- */
-export function htmlToElement(html) {
-  const tpl = document.createElement('template');
-  tpl.innerHTML = html.trim();
-  return tpl.content.firstElementChild;
-}
-
-/**
  * Atrasa a execução de uma função até o usuário parar de digitar.
  * @param {Function} fn
  * @param {number} espera em milissegundos

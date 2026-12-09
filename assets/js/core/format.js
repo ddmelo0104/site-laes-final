@@ -12,8 +12,6 @@ const fmtLonga = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long'
 const fmtCurta = new Intl.DateTimeFormat(LOCALE, { day: '2-digit', month: 'short', year: 'numeric' });
 const fmtMes = new Intl.DateTimeFormat(LOCALE, { month: 'short' });
 const fmtMesAno = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric' });
-const fmtDiaSemana = new Intl.DateTimeFormat(LOCALE, { weekday: 'long' });
-const fmtRelativo = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
 
 /**
  * Converte "AAAA-MM-DD" em Date no fuso local.
@@ -61,12 +59,6 @@ export function formatMonthYear(data) {
   return fmtMesAno.format(data);
 }
 
-/** "quarta-feira" */
-export function formatWeekday(iso) {
-  const data = parseDate(iso);
-  return data ? fmtDiaSemana.format(data) : '';
-}
-
 /** Partes para montar o "bloco de data" dos cartões: { dia: "26", mes: "abr", ano: "2025" } */
 export function dateParts(iso) {
   const data = parseDate(iso);
@@ -97,22 +89,6 @@ export function formatRange(inicio, fim) {
     return `${semAno.format(a)} a ${fmtLonga.format(b)}`;
   }
   return `${fmtLonga.format(a)} a ${fmtLonga.format(b)}`;
-}
-
-/**
- * Distância relativa até hoje: "há 7 meses", "em 3 dias", "hoje".
- * @param {string} iso
- */
-export function formatRelative(iso) {
-  const data = parseDate(iso);
-  if (!data) return '';
-  const dias = Math.round((data - today()) / 86_400_000);
-  const abs = Math.abs(dias);
-  if (abs < 1) return 'hoje';
-  if (abs < 7) return fmtRelativo.format(dias, 'day');
-  if (abs < 31) return fmtRelativo.format(Math.round(dias / 7), 'week');
-  if (abs < 365) return fmtRelativo.format(Math.round(dias / 30), 'month');
-  return fmtRelativo.format(Math.round(dias / 365), 'year');
 }
 
 /**

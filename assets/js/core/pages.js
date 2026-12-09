@@ -23,6 +23,3 @@ export const PAGES = [
 export function currentPageId() {
   return document.body.dataset.page || 'inicio';
 }
-
-/** Busca uma página pelo id. */
-export const pageById = (id) => PAGES.find((pagina) => pagina.id === id);
