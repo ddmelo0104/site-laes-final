@@ -24,8 +24,8 @@ repositório.
 
 | | GitHub | Nome |
 |---|---|---|
-| Integrante 1 | [@ddmelo0104](https://github.com/ddmelo0104) | *[preencher no PDF de entrega]* |
-| Integrante 2 | [@gabrielviniciusmoraes-ctrl](https://github.com/gabrielviniciusmoraes-ctrl) | *[preencher no PDF de entrega]* |
+| Integrante 1 | [@ddmelo0104](https://github.com/ddmelo0104) | Nos documentos entregues no AVA |
+| Integrante 2 | [@gabrielviniciusmoraes-ctrl](https://github.com/gabrielviniciusmoraes-ctrl) | Nos documentos entregues no AVA |
 
 ## Integrante 1 · fundação, núcleo e páginas Início, Sobre, Eventos e Contato
 
