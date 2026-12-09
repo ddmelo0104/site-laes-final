@@ -9,6 +9,7 @@ import { registerSearchSource, registerPaletteItems } from './components/command
 import { fetchJSON } from './core/data.js';
 import { isPending } from './core/dom.js';
 import { formatRange, formatShortDate, slugify } from './core/format.js';
+import { noDateLabel } from './core/events.js';
 
 registerSearchSource({
   grupo: 'Eventos',
@@ -17,7 +18,7 @@ registerSearchSource({
     return eventos.map((evento) => ({
       id: `evento-${evento.id}`,
       titulo: evento.titulo,
-      subtitulo: `${formatRange(evento.dataInicio, evento.dataFim) || 'data a definir'} · ${tipos[evento.tipo]?.rotulo ?? evento.tipo}`,
+      subtitulo: `${formatRange(evento.dataInicio, evento.dataFim) || noDateLabel(evento)} · ${tipos[evento.tipo]?.rotulo ?? evento.tipo}`,
       grupo: 'Eventos',
       icone: tipos[evento.tipo]?.icone ?? 'calendar',
       href: `eventos.html#${evento.id}`,

@@ -197,11 +197,11 @@ const CLASSE_STATUS = {
   realizado: '',
 };
 
-/** Bloco de data do cartão: "11–14 / nov 2026" ou "-- / data a definir". */
+/** Bloco de data do cartão: "11–14 / nov 2026", "-- / a definir" ou "-- / a confirmar" (já realizado). */
 function blocoDeData(evento) {
   const inicio = dateParts(evento.dataInicio);
   if (!inicio) {
-    return '<span class="event-card__day">--</span><span class="event-card__month">a definir</span>';
+    return `<span class="event-card__day">--</span><span class="event-card__month">${evento.realizado ? 'a confirmar' : 'a definir'}</span>`;
   }
   const fim = dateParts(evento.dataFim);
   const mesmoMes = fim && fim.mes === inicio.mes && fim.ano === inicio.ano;

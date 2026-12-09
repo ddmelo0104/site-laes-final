@@ -9,12 +9,12 @@
  *
  * Os eventos ficam em data/eventos.json (ver README para cadastrar novos).
  */
-import { $, $$, escapeHTML, text, pendingBadge, copyToClipboard, debounce } from '../core/dom.js';
+import { $, $$, escapeHTML, text, isPending, pendingBadge, copyToClipboard, debounce } from '../core/dom.js';
 import { fetchJSON, renderState, renderLoadError } from '../core/data.js';
 import {
   parseDate, toISODate, today, formatRange, formatDate, formatMonthYear, dateParts, normalize, plural,
 } from '../core/format.js';
-import { getEventStatus, sortEvents, EVENT_STATUS_LABEL } from '../core/events.js';
+import { getEventStatus, sortEvents, noDateLabel, EVENT_STATUS_LABEL } from '../core/events.js';
 import { canExportEvent, downloadICS } from '../core/ics.js';
 import { icon } from '../core/icons.js';
 import { storage } from '../core/storage.js';
@@ -141,7 +141,7 @@ function destacar(texto) {
 function blocoDeData(evento) {
   const inicio = dateParts(evento.dataInicio);
   if (!inicio) {
-    return '<span class="event__day">??</span><span class="event__month">a definir</span>';
+    return `<span class="event__day">??</span><span class="event__month">${evento.realizado ? 'a confirmar' : 'a definir'}</span>`;
   }
   const fim = dateParts(evento.dataFim);
   const mesmoMes = fim && fim.mes === inicio.mes && fim.ano === inicio.ano;
@@ -330,7 +330,7 @@ function renderCalendario(filtrados) {
   const itemDaAgenda = (evento) => `
     <li>
       <button type="button" class="cal-agenda__item" data-acao="detalhes" data-evento="${escapeHTML(evento.id)}">
-        <span class="cal-agenda__date">${escapeHTML(formatRange(evento.dataInicio, evento.dataFim) || 'data a definir')}</span>
+        <span class="cal-agenda__date">${escapeHTML(formatRange(evento.dataInicio, evento.dataFim) || noDateLabel(evento))}</span>
         <span class="cal-agenda__title">${escapeHTML(evento.titulo)}</span>
         <span class="cal-agenda__type">${icon(tipoDe(evento).icone)}${escapeHTML(tipoDe(evento).rotulo)}</span>
       </button>
@@ -469,14 +469,19 @@ function abrirDetalhes(evento) {
     evento.fonte?.url
       ? `<a class="source-link" href="${escapeHTML(evento.fonte.url)}" target="_blank" rel="noopener noreferrer">fonte: ${escapeHTML(evento.fonte.rotulo)}${icon('external')}</a>`
       : '',
+    // Fonte sem endereço (como o questionário respondido pela LAES): só o nome.
+    !evento.fonte?.url && evento.fonte?.rotulo ? `<span class="source-link">fonte: ${escapeHTML(evento.fonte.rotulo)}</span>` : '',
   ].filter(Boolean);
 
+  // Sem data e sem horário confirmados, "quando" mostra um único selo de pendência.
+  const quando = formatRange(evento.dataInicio, evento.dataFim);
+  const mostrarHorario = evento.horario && (quando || !isPending(evento.horario));
   const conteudo = `
     <div class="event-detail">
       <div class="event__badges">${selos(evento)}</div>
       <p class="event-detail__desc">${text(evento.descricao)}</p>
       <dl class="facts">
-        <div><dt>quando</dt><dd>${escapeHTML(formatRange(evento.dataInicio, evento.dataFim)) || pendingBadge()}${evento.horario ? `<br><span class="muted">${text(evento.horario)}</span>` : ''}</dd></div>
+        <div><dt>quando</dt><dd>${escapeHTML(quando) || pendingBadge()}${mostrarHorario ? `<br><span class="muted">${text(evento.horario)}</span>` : ''}</dd></div>
         <div><dt>onde</dt><dd>${text(evento.local)}</dd></div>
         ${evento.papel ? `<div><dt>papel da LAES</dt><dd>${escapeHTML(evento.papel)}</dd></div>` : ''}
         ${evento.parceiros?.length ? `<div><dt>parceria</dt><dd>${evento.parceiros.map(escapeHTML).join(', ')}</dd></div>` : ''}
@@ -587,7 +592,7 @@ function abrirInscricao(evento) {
 
   const { corpo, fechar } = openModal({
     titulo: `${rotulo}: ${evento.titulo}`,
-    subtitulo: formatRange(evento.dataInicio, evento.dataFim) || 'data a definir',
+    subtitulo: formatRange(evento.dataInicio, evento.dataFim) || noDateLabel(evento),
     conteudo,
     larga: true,
     focoInicial: `#${id}-nome`,

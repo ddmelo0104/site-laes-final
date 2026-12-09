@@ -172,7 +172,7 @@ campos. Exemplo de evento futuro com inscrição pelo próprio site:
 | Campo | Como preencher |
 |---|---|
 | `id` | Identificador único, sem espaços nem acentos (vira o link `eventos.html#workshop-git-2027`). |
-| `tipo` | Uma das chaves de `tipos`: `workshop`, `palestra`, `hackathon`, `minicurso`, `encontro`, `visita-tecnica` ou `a-definir`. Para criar um tipo novo, acrescente em `tipos`. |
+| `tipo` | Uma das chaves de `tipos`: `workshop`, `palestra`, `hackathon`, `minicurso`, `encontro`, `visita-tecnica`, `evento` (genérico) ou `a-definir`. Para criar um tipo novo, acrescente em `tipos`. |
 | `dataInicio` / `dataFim` | `AAAA-MM-DD`. Evento de um dia: deixe `dataFim` vazio. Sem data ainda: deixe os dois vazios. |
 | `horaInicio` / `horaFim` | Opcionais (`HH:MM`). Quando existem, o arquivo `.ics` sai com o horário certo. |
 | `horario` | Texto livre mostrado no cartão (ex.: `Noites de 11 a 13/11, 19h às 22h`). |
@@ -180,11 +180,13 @@ campos. Exemplo de evento futuro com inscrição pelo próprio site:
 | `inscricao.url` | Vazio: a inscrição é feita pelo formulário do site. Com link (Google Forms, Sympla...): o botão abre esse link. |
 | `destaque` | `true` destaca o cartão. |
 | `provisorio` | `true` marca o evento como "a confirmar pela LAES". |
+| `realizado` | `true` para um evento que já aconteceu mas ainda está sem data: ele vai para **Realizados** com "data a confirmar". |
 | `programacao`, `links`, `fonte`, `parceiros` | Opcionais. Veja o HackaRun 2026 no próprio arquivo como modelo. |
 
 O site separa sozinho **Em breve** e **Realizados** comparando as datas com o dia de hoje, então
-não é preciso mover eventos de lugar depois que eles acontecem. Atualize também `atualizadoEm`
-com a data da edição.
+não é preciso mover eventos de lugar depois que eles acontecem. Evento sem data fica em
+**Em breve** como "data a definir", a não ser que tenha `"realizado": true`. Atualize também
+`atualizadoEm` com a data da edição.
 
 ### Publicar um contato oficial
 

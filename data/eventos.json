@@ -1,5 +1,5 @@
 {
-  "_leiaMe": "Eventos da LAES. Datas no formato AAAA-MM-DD e horas no formato HH:MM. 'tipo' precisa ser uma das chaves de 'tipos'. inscricao.status: aberta, em-breve, encerrada ou nao-se-aplica. Para inscrição em formulário externo (Google Forms, Sympla...), coloque o link em inscricao.url. Use 'provisorio': true e o marcador [conteúdo a confirmar pela LAES] para eventos ainda não confirmados.",
+  "_leiaMe": "Eventos da LAES. Datas no formato AAAA-MM-DD e horas no formato HH:MM. 'tipo' precisa ser uma das chaves de 'tipos'. inscricao.status: aberta, em-breve, encerrada ou nao-se-aplica. Para inscrição em formulário externo (Google Forms, Sympla...), coloque o link em inscricao.url. Use 'provisorio': true e o marcador [conteúdo a confirmar pela LAES] para eventos ainda não confirmados. Evento que já aconteceu mas ainda está sem data: deixe dataInicio vazio e use 'realizado': true.",
   "atualizadoEm": "2026-12-09",
   "tipos": {
     "workshop": { "rotulo": "Workshop", "icone": "tool" },
@@ -8,22 +8,24 @@
     "minicurso": { "rotulo": "Minicurso", "icone": "graduation" },
     "encontro": { "rotulo": "Encontro", "icone": "users" },
     "visita-tecnica": { "rotulo": "Visita técnica", "icone": "building" },
+    "evento": { "rotulo": "Evento", "icone": "calendar" },
     "a-definir": { "rotulo": "A definir", "icone": "calendar" }
   },
   "eventos": [
     {
-      "id": "proximo-evento",
-      "titulo": "Próximo evento da LAES",
-      "tipo": "a-definir",
+      "id": "workshops-oficinas-palestras",
+      "titulo": "Workshops, oficinas e palestras",
+      "tipo": "workshop",
       "dataInicio": "",
       "dataFim": "",
-      "horario": "[conteúdo a confirmar pela LAES]",
+      "horario": "Ao longo do semestre",
       "local": "[conteúdo a confirmar pela LAES]",
-      "resumo": "A próxima atividade da Liga ainda será anunciada. Registre seu interesse para receber o aviso e acompanhe o Instagram @laes.eng.",
-      "descricao": "[conteúdo a confirmar pela LAES]",
-      "tags": ["em breve"],
+      "resumo": "Ações periódicas de capacitação prática e teórica em Engenharia de Software. Registre seu interesse para receber o aviso das próximas datas.",
+      "descricao": "Atividade contínua da LAES ao longo do semestre. Temas, datas e locais de cada encontro: [conteúdo a confirmar pela LAES]",
+      "papel": "Organização",
+      "tags": ["contínuo", "capacitação"],
       "inscricao": { "status": "aberta", "url": "", "rotulo": "Registrar interesse" },
-      "provisorio": true
+      "fonte": { "rotulo": "Questionário respondido pela diretoria da LAES (09/12/2026)", "url": "" }
     },
     {
       "id": "hackarun-2026",
@@ -62,7 +64,7 @@
       "descricao": "Evento organizado pelo Friends of Figma Palmas em parceria com a LAES, com a participação de uma liderança do Friends of Figma Atlanta (EUA). Foi o 2º evento da comunidade em parceria com a Liga.",
       "papel": "Parceria",
       "parceiros": ["Friends of Figma Palmas"],
-      "tags": ["design", "figma", "UX", "comunidade"],
+      "tags": ["The Wave Tour", "design", "figma", "UX", "comunidade"],
       "inscricao": { "status": "encerrada", "url": "" },
       "fonte": { "rotulo": "Portal UniCatólica, 01/08/2025", "url": "https://to.catolica.edu.br/portal/unicatolica-recebe-o-figma-wave-tour-em-palmas/" }
     },
@@ -87,6 +89,48 @@
       "tags": ["flutter", "IA", "git", "github", "devops", "docker"],
       "inscricao": { "status": "encerrada", "url": "" },
       "fonte": { "rotulo": "Portal UniCatólica, 29/04/2025", "url": "https://to.catolica.edu.br/portal/laes-realiza-ciclo-de-workshops-para-o-mercado-de-tecnologia/" }
+    },
+    {
+      "id": "demoday",
+      "titulo": "DEMODAY",
+      "tipo": "evento",
+      "dataInicio": "",
+      "dataFim": "",
+      "realizado": true,
+      "horario": "[conteúdo a confirmar pela LAES]",
+      "local": "[conteúdo a confirmar pela LAES]",
+      "resumo": "Evento já realizado, listado pela diretoria da LAES entre os projetos concluídos da Liga.",
+      "descricao": "[conteúdo a confirmar pela LAES]",
+      "inscricao": { "status": "encerrada", "url": "" },
+      "fonte": { "rotulo": "Questionário respondido pela diretoria da LAES (09/12/2026)", "url": "" }
+    },
+    {
+      "id": "fof",
+      "titulo": "FOF",
+      "tipo": "evento",
+      "dataInicio": "",
+      "dataFim": "",
+      "realizado": true,
+      "horario": "[conteúdo a confirmar pela LAES]",
+      "local": "[conteúdo a confirmar pela LAES]",
+      "resumo": "Evento já realizado, listado pela diretoria da LAES entre os projetos concluídos da Liga.",
+      "descricao": "[conteúdo a confirmar pela LAES]",
+      "inscricao": { "status": "encerrada", "url": "" },
+      "fonte": { "rotulo": "Questionário respondido pela diretoria da LAES (09/12/2026)", "url": "" }
+    },
+    {
+      "id": "figma-party",
+      "titulo": "Figma Party",
+      "tipo": "evento",
+      "dataInicio": "",
+      "dataFim": "",
+      "realizado": true,
+      "horario": "[conteúdo a confirmar pela LAES]",
+      "local": "[conteúdo a confirmar pela LAES]",
+      "resumo": "Evento já realizado, listado pela diretoria da LAES entre os projetos concluídos da Liga.",
+      "descricao": "[conteúdo a confirmar pela LAES]",
+      "inscricao": { "status": "encerrada", "url": "" },
+      "fonte": { "rotulo": "Questionário respondido pela diretoria da LAES (09/12/2026)", "url": "" }
     }
   ]
 }

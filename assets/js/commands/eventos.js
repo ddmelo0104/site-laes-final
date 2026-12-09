@@ -25,10 +25,10 @@ registerCommand('eventos', {
 
     const linhas = lista.map((evento) => {
       const data = parseDate(evento.dataInicio);
-      const quando = data ? fmtData.format(data) : 'a definir';
+      const quando = data ? fmtData.format(data) : evento.realizado ? 'a confirmar' : 'a definir';
       const tipo = tipos[evento.tipo]?.rotulo ?? evento.tipo;
       return [
-        `<span class="tok-n">${escapeHTML(quando.padEnd(10))}</span>`,
+        `<span class="tok-n">${escapeHTML(quando.padEnd(11))}</span>`,
         `<a href="eventos.html#${encodeURIComponent(evento.id)}">${escapeHTML(evento.titulo)}</a>`,
         `<span class="tok-c">${escapeHTML(tipo.toLowerCase())}</span>`,
       ].join('  ');

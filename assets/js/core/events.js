@@ -15,18 +15,22 @@ export const EVENT_STATUS_LABEL = {
 };
 
 /**
- * Situação do evento em relação a hoje.
- * @param {{dataInicio?: string, dataFim?: string}} evento
+ * Situação do evento em relação a hoje. Um evento sem data é "a definir",
+ * a não ser que o JSON diga "realizado": true (já aconteceu, data a confirmar).
+ * @param {{dataInicio?: string, dataFim?: string, realizado?: boolean}} evento
  * @param {string} [hoje] "AAAA-MM-DD" (padrão: hoje)
  * @returns {'acontecendo'|'proximo'|'a-definir'|'realizado'}
  */
 export function getEventStatus(evento, hoje = toISODate(today())) {
-  if (!evento.dataInicio) return 'a-definir';
+  if (!evento.dataInicio) return evento.realizado ? 'realizado' : 'a-definir';
   const fim = evento.dataFim || evento.dataInicio;
   if (fim < hoje) return 'realizado';
   if (evento.dataInicio <= hoje) return 'acontecendo';
   return 'proximo';
 }
+
+/** Texto no lugar da data de um evento sem data: "data a confirmar" (já realizado) ou "data a definir". */
+export const noDateLabel = (evento) => (evento.realizado ? 'data a confirmar' : 'data a definir');
 
 /** true se o evento ainda vai acontecer (ou está acontecendo, ou não tem data). */
 export const isUpcoming = (evento, hoje) => getEventStatus(evento, hoje) !== 'realizado';
