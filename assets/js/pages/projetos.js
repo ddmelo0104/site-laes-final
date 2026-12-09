@@ -9,7 +9,7 @@
  *
  * Os projetos ficam em data/projetos.json (ver README para cadastrar novos).
  */
-import { $, $$, escapeHTML, text, pendingBadge, copyToClipboard, debounce } from '../core/dom.js';
+import { $, $$, escapeHTML, text, isPending, pendingBadge, copyToClipboard, debounce } from '../core/dom.js';
 import { fetchJSON, renderState, renderLoadError } from '../core/data.js';
 import { formatShortDate, normalize, plural } from '../core/format.js';
 import { highlightTerms, searchTerms, matchesAll } from '../core/highlight.js';
@@ -44,6 +44,10 @@ const CLASSE_SITUACAO = {
  * @returns {string}
  */
 const rotuloSituacao = (chave) => dados.situacoes?.[chave]?.rotulo ?? chave;
+
+/** Rótulo para uma contagem: "1 concluído", "5 concluídos" (usa rotuloPlural quando existe). */
+const rotuloContado = (chave, total) =>
+  `${total} ${total > 1 ? (dados.situacoes?.[chave]?.rotuloPlural ?? rotuloSituacao(chave)) : rotuloSituacao(chave)}`;
 
 /**
  * Dados de uma tecnologia (rótulo e cor). Tecnologia fora da lista vira só o nome.
@@ -167,6 +171,15 @@ function linksDoProjeto(projeto, classe) {
     .join('');
 }
 
+/** id do evento ligado ao projeto (data/eventos.json), só se for um id válido. */
+const eventoDoProjeto = (projeto) => (/^[a-z0-9-]+$/.test(projeto.evento ?? '') ? projeto.evento : '');
+
+/** "Ver na agenda": abre eventos.html#id na mesma aba (é uma página do próprio site). */
+function linkDaAgenda(projeto, classe) {
+  const evento = eventoDoProjeto(projeto);
+  return evento ? `<a class="${classe}" href="eventos.html#${evento}">${icon('calendar')}Ver na agenda</a>` : '';
+}
+
 function cartao(projeto) {
   const classes = ['repo', projeto.provisorio ? 'repo--provisional' : ''].filter(Boolean).join(' ');
   return `
@@ -183,6 +196,7 @@ function cartao(projeto) {
       ${tecnologiasDoCartao(projeto)}
       <div class="repo__actions">
         <button type="button" class="btn btn--secondary btn--sm" data-acao="readme">${icon('news')}README</button>
+        ${linkDaAgenda(projeto, 'btn btn--ghost btn--sm')}
         ${linksDoProjeto(projeto, 'btn btn--ghost btn--sm')}
         <button type="button" class="btn btn--ghost btn--sm btn--icon" data-acao="link" aria-label="Copiar link de ${escapeHTML(projeto.nome)}" title="Copiar link">${icon('link')}</button>
       </div>
@@ -259,7 +273,7 @@ function renderResumo() {
   const contagem = (situacao) => dados.projetos.filter((p) => p.situacao === situacao).length;
   const partes = ORDEM_SITUACAO.map((s) => [s, contagem(s)])
     .filter(([, total]) => total)
-    .map(([s, total]) => `${total} ${rotuloSituacao(s)}`);
+    .map(([s, total]) => rotuloContado(s, total));
   $('[data-resumo]').innerHTML = `
     <span class="repo-summary__cmd" aria-hidden="true">$ gh repo list laes</span>
     <span class="repo-summary__out">${plural(dados.projetos.length, 'repositório', 'repositórios')}${partes.length ? ` · ${escapeHTML(partes.join(' · '))}` : ''}</span>`;
@@ -279,12 +293,16 @@ function abrirReadme(projeto) {
         .join('')}</ul>`
     : `<p>${pendingBadge()}</p>`;
 
-  const links = (projeto.links ?? [])
-    .filter((link) => link.url)
-    .map(
-      (link) =>
-        `<li><a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.rotulo)}${icon('external', { className: 'icon--external' })}</a> <span class="subtle mono">${escapeHTML(link.url.replace(/^https?:\/\//, ''))}</span></li>`,
-    );
+  const evento = eventoDoProjeto(projeto);
+  const links = [
+    ...(evento ? [`<li><a href="eventos.html#${evento}">Ver na agenda</a> <span class="subtle mono">eventos.html#${evento}</span></li>`] : []),
+    ...(projeto.links ?? [])
+      .filter((link) => link.url)
+      .map(
+        (link) =>
+          `<li><a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.rotulo)}${icon('external', { className: 'icon--external' })}</a> <span class="subtle mono">${escapeHTML(link.url.replace(/^https?:\/\//, ''))}</span></li>`,
+      ),
+  ];
   const conteudo = `
     <div class="readme">
       <p class="readme__file">${icon('news')}laes/${escapeHTML(projeto.repo || projeto.id)} / README.md</p>
@@ -298,6 +316,7 @@ function abrirReadme(projeto) {
         ${projeto.inicio ? `<h3>Início</h3><p>${escapeHTML(formatShortDate(projeto.inicio))}</p>` : ''}
         <h3>Links</h3>
         ${links.length ? `<ul class="readme__links" role="list">${links.join('')}</ul>` : `<p>${pendingBadge()}</p>`}
+        ${isPending(projeto.fonte) ? '' : `<h3>Fonte</h3><p>${escapeHTML(projeto.fonte)}</p>`}
       </div>
     </div>`;
 
