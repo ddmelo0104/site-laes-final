@@ -5,7 +5,8 @@ Universitário Católica do Tocantins), em Palmas-TO. É o endereço onde calour
 professores, empresas e a comunidade conhecem a Liga, acompanham os eventos e descobrem como
 participar.
 
-- **Site publicado:** <https://ddmelo0104.github.io/site-laes-final/>
+- **Site publicado:** <https://ddmelo0104.github.io/site-laes-final/> (GitHub Pages). A
+  publicação oficial no Netlify está descrita em [Publicação no Netlify](#publicação-no-netlify).
 - **Repositório:** <https://github.com/ddmelo0104/site-laes-final>
 - **Instagram da Liga:** [@laes.eng](https://www.instagram.com/laes.eng/)
 
@@ -19,7 +20,7 @@ que vai para o ar.
 2. [Como rodar no computador](#como-rodar-no-computador)
 3. [Como a LAES atualiza o conteúdo](#como-a-laes-atualiza-o-conteúdo)
 4. [Formulários que enviam de verdade](#formulários-que-enviam-de-verdade)
-5. [Publicação no GitHub Pages](#publicação-no-github-pages)
+5. [Publicação no Netlify](#publicação-no-netlify)
 6. [Como ligar o domínio da LAES](#como-ligar-o-domínio-da-laes)
 7. [Estrutura do projeto](#estrutura-do-projeto)
 8. [Qualidade, acessibilidade e privacidade](#qualidade-acessibilidade-e-privacidade)
@@ -128,7 +129,8 @@ modelo (`_exemploDeNoticia`, `_exemploDeMembro`...) para copiar.
 4. Faça a alteração seguindo os exemplos abaixo.
 5. Clique em **Commit changes...**, escreva uma mensagem curta (por exemplo,
    `conteúdo: adiciona workshop de março`) e confirme.
-6. Em 1 a 2 minutos o GitHub Pages publica a nova versão. Recarregue o site com `Ctrl + F5`.
+6. Em cerca de 1 minuto o Netlify publica a nova versão (o GitHub Pages também atualiza a cópia).
+   Recarregue o site com `Ctrl + F5`.
 
 Se preferir editar no computador, use o VS Code (ele avisa quando o JSON tem erro), rode o site
 localmente para conferir e depois faça o commit e o push.
@@ -363,67 +365,86 @@ Escolha **um** dos serviços abaixo:
 Depois de configurar, envie uma mensagem de teste pela página de Contato e confira a caixa de
 entrada (e o spam). O site já tem proteção simples contra robôs (campo escondido `_gotcha`).
 
-## Publicação no GitHub Pages
+## Publicação no Netlify
 
-O site é publicado pelo GitHub Pages direto da branch `main`:
+O site oficial é publicado pelo [Netlify](https://www.netlify.com), ligado a este repositório do
+GitHub: **cada push na branch `main` vira uma nova versão no ar em cerca de 1 minuto**, sem
+nenhum passo manual. O arquivo [`netlify.toml`](netlify.toml) diz ao Netlify que não há build e
+que a pasta publicada é a raiz do repositório.
 
-1. No repositório, abra **Settings > Pages**.
-2. Em **Build and deployment > Source**, escolha **Deploy from a branch**.
-3. Em **Branch**, selecione `main` e a pasta `/ (root)`. Clique em **Save**.
-4. Em alguns minutos o endereço aparece no topo da página:
-   `https://ddmelo0104.github.io/site-laes-final/`.
+**Primeira publicação (feita uma única vez)**
 
-O arquivo vazio `.nojekyll` avisa o GitHub para publicar os arquivos como estão. Como todos os
-caminhos do site são relativos (nada de `localhost` ou `/` no início), o mesmo código funciona no
-endereço do GitHub, no computador e no domínio da LAES.
+1. Entre em <https://app.netlify.com> com a conta do GitHub dona do repositório.
+2. Clique em **Add new project > Import an existing project** e escolha **GitHub**. Autorize o
+   Netlify e selecione o repositório `site-laes-final` (se ele não aparecer, use o link para
+   configurar o acesso do Netlify no GitHub e libere esse repositório).
+3. Em **Project name**, use `laes-unicatolica-to`: o endereço fica
+   `https://laes-unicatolica-to.netlify.app`.
+4. Confira: **Branch to deploy** `main`, **Build command** vazio e **Publish directory** `.`
+   (o `netlify.toml` já preenche esses valores).
+5. Clique em **Deploy**. Em cerca de 1 minuto o site está no ar.
 
-O GitHub Pages mostra o `404.html` sempre que alguém abre um endereço que não existe, mesmo
-dentro de pastas (`/eventos/2027`). Por isso essa página descobre sozinha onde fica a raiz do site
-antes de carregar estilos e scripts. No computador, com `python3 -m http.server`, abra
-`http://localhost:8000/404.html` para vê-la.
+**No dia a dia**
+
+- Editou um JSON pelo GitHub ou fez push? O Netlify publica sozinho. O andamento aparece em
+  **Deploys**.
+- Algo deu errado depois de uma alteração? Em **Deploys**, abra uma publicação anterior e clique
+  em **Publish deploy** para voltar a ela enquanto o erro é corrigido.
+- Para passar a administração para a LAES, convide o e-mail da Liga como membro da equipe
+  (*team*) no Netlify.
+
+O Netlify mostra a página [`404.html`](404.html) sempre que alguém abre um endereço que não
+existe, mesmo dentro de pastas (`/eventos/2027`). Por isso essa página descobre sozinha onde fica
+a raiz do site antes de carregar estilos e scripts. No computador, com
+`python3 -m http.server`, abra `http://localhost:8000/404.html` para vê-la.
+
+### Cópia no GitHub Pages
+
+O mesmo código também está publicado pelo GitHub Pages, em
+<https://ddmelo0104.github.io/site-laes-final/>, como cópia de segurança: em **Settings > Pages**
+do repositório, a fonte é **Deploy from a branch**, branch `main`, pasta `/ (root)`. O arquivo
+vazio `.nojekyll` avisa o GitHub para publicar os arquivos como estão. Como todos os caminhos do
+site são relativos (nada de `localhost` ou `/` no início), o mesmo código funciona no Netlify, no
+GitHub Pages, no computador e no domínio da LAES.
 
 ## Como ligar o domínio da LAES
 
 Quando a Liga registrar o domínio (o exemplo abaixo usa `laes.com.br`, registrado no
-[Registro.br](https://registro.br)), siga os passos na ordem.
+[Registro.br](https://registro.br)), siga os passos na ordem. Troque `laes-unicatolica-to` pelo
+nome do projeto no Netlify, se for outro.
 
-**1. Verifique o domínio no GitHub (recomendado, evita que outra conta use o seu domínio)**
+**1. Adicione o domínio no Netlify**
 
-1. Na conta do GitHub dona do repositório, abra **Settings > Pages** da *conta* (não do
-   repositório) e clique em **Add a domain**.
-2. Digite `laes.com.br`. O GitHub mostra um registro **TXT** (nome parecido com
-   `_github-pages-challenge-ddmelo0104`) e um valor.
-3. Crie esse registro TXT no Registro.br (passo 3 abaixo) e volte para clicar em **Verify**.
+1. No projeto, abra **Domain management** (menu da esquerda) e clique em **Add a domain >
+   Add a domain you already own**.
+2. Digite `laes.com.br` e confirme. Quando o Netlify oferecer, inclua também `www.laes.com.br`.
+   O Netlify recomenda usar o `www` como domínio principal.
+3. O domínio aparece como aguardando o DNS externo. Deixe essa página aberta e vá para o passo 2.
 
-**2. Informe o domínio no repositório**
-
-1. Em **Settings > Pages** do repositório, no campo **Custom domain**, digite `laes.com.br` e
-   clique em **Save**.
-2. O GitHub cria um arquivo `CNAME` na raiz do repositório com o domínio. **Não apague esse
-   arquivo.**
-
-**3. Configure o DNS no Registro.br**
+**2. Configure o DNS no Registro.br**
 
 No painel do Registro.br, abra o domínio, vá em **DNS > Editar zona** (é preciso usar os
 servidores DNS do próprio Registro.br) e crie as entradas:
 
 | Tipo | Nome | Valor |
 |---|---|---|
-| A | *(vazio, o próprio `laes.com.br`)* | `185.199.108.153` |
-| A | *(vazio)* | `185.199.109.153` |
-| A | *(vazio)* | `185.199.110.153` |
-| A | *(vazio)* | `185.199.111.153` |
-| AAAA | *(vazio)* | `2606:50c0:8000::153` |
-| AAAA | *(vazio)* | `2606:50c0:8001::153` |
-| AAAA | *(vazio)* | `2606:50c0:8002::153` |
-| AAAA | *(vazio)* | `2606:50c0:8003::153` |
-| CNAME | `www` | `ddmelo0104.github.io` |
+| A | *(vazio, o próprio `laes.com.br`)* | `75.2.60.5` |
+| CNAME | `www` | `laes-unicatolica-to.netlify.app` |
 
-O CNAME do `www` aponta para `<usuário>.github.io`, **sem** o nome do repositório. Se o
-repositório for transferido para uma conta ou organização da LAES, troque `ddmelo0104` pelo novo
-nome.
+Apague registros **A** ou **AAAA** antigos do `laes.com.br` (de outra hospedagem), para não
+haver conflito. Registros de e-mail (MX) não mudam.
 
-**4. Espere a propagação e ative o HTTPS**
+Se o domínio for registrado em outro lugar (Hostinger, GoDaddy, Cloudflare...), as entradas são
+as mesmas. Se o painel aceitar registros **ALIAS**, **ANAME** ou "CNAME flattening" no domínio
+principal, o Netlify prefere esse tipo apontando para `apex-loadbalancer.netlify.com`, no lugar
+do registro A.
+
+**Alternativa: deixar o DNS com o próprio Netlify.** No painel do Netlify, em **Domains**, escolha
+o domínio e anote os quatro servidores do quadro **Name servers**. No Registro.br, em
+**Alterar servidores DNS**, troque pelos quatro do Netlify. Antes disso, copie para o Netlify os
+registros que já existem (como os de e-mail). A troca pode levar até um dia.
+
+**3. Espere a propagação e confira o HTTPS**
 
 1. A mudança de DNS pode levar de alguns minutos até 24 horas. Para conferir, no terminal:
 
@@ -431,33 +452,36 @@ nome.
    dig laes.com.br +noall +answer
    ```
 
-   A resposta deve listar os quatro endereços `185.199.x.153`.
-2. Quando o GitHub mostrar "DNS check successful" em **Settings > Pages**, marque
-   **Enforce HTTPS** (o certificado é gratuito e pode levar alguns minutos para ser emitido).
-3. Abra `https://laes.com.br` e `https://www.laes.com.br`. O endereço antigo
-   (`ddmelo0104.github.io/site-laes-final`) passa a redirecionar para o domínio.
+   A resposta deve mostrar `75.2.60.5`. Para o `www`:
 
-**5. Atualize o sitemap e o robots.txt**
+   ```bash
+   dig www.laes.com.br +noall +answer
+   ```
+
+   A resposta deve mostrar o CNAME para `laes-unicatolica-to.netlify.app`.
+2. O Netlify emite sozinho o certificado gratuito (Let's Encrypt) quando o DNS estiver certo e
+   renova automaticamente. A situação aparece em **Domain management > HTTPS**.
+3. Abra `https://laes.com.br` e `https://www.laes.com.br` para conferir.
+
+**4. Atualize o sitemap e o robots.txt**
 
 As páginas não precisam mudar, porque os caminhos são relativos. Só dois arquivos guardam o
 endereço completo, porque os buscadores exigem:
 
-- [`sitemap.xml`](sitemap.xml): troque `https://ddmelo0104.github.io/site-laes-final/` por
-  `https://laes.com.br/` em todas as linhas `<loc>`. Ao mexer no site, atualize também o
+- [`sitemap.xml`](sitemap.xml): troque o endereço atual pelo domínio (por exemplo,
+  `https://www.laes.com.br/`) em todas as linhas `<loc>`. Ao mexer no site, atualize também o
   `<lastmod>` da página alterada (`AAAA-MM-DD`).
 - [`robots.txt`](robots.txt): troque o endereço da linha `Sitemap:`.
 
-O `robots.txt` só é lido pelos buscadores quando está na raiz do domínio (`laes.com.br/robots.txt`).
-No endereço atual do GitHub (`/site-laes-final/robots.txt`) ele é ignorado; ele passa a valer
-quando o domínio da LAES for ligado. Até lá, o sitemap pode ser enviado à mão no
-[Google Search Console](https://search.google.com/search-console).
+Depois, se quiser, envie o sitemap no [Google Search Console](https://search.google.com/search-console).
 
 ## Estrutura do projeto
 
 ```text
 .
 ├── index.html, sobre.html, eventos.html, contato.html, ...   uma página HTML por seção
-├── 404.html                    página de endereço não encontrado (GitHub Pages)
+├── 404.html                    página de endereço não encontrado (Netlify e GitHub Pages)
+├── netlify.toml                configuração da publicação no Netlify
 ├── sitemap.xml, robots.txt     informações para os buscadores
 ├── data/                       conteúdo editável pela Liga (JSON)
 ├── assets/
