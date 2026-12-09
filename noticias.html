@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notícias · LAES</title>
+  <meta name="description" content="Notícias e registros da LAES, a Liga Acadêmica de Engenharia de Software do UniCatólica.">
+  <meta name="theme-color" content="#fbfaff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="LAES">
+  <meta property="og:title" content="Notícias · LAES">
+  <meta property="og:description" content="Novidades, registros de eventos e conquistas da Liga.">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <!-- Estilos só desta página (crie o arquivo e tire o comentário):
+  <link rel="stylesheet" href="assets/css/pages/noticias.css"> -->
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add('js');
+      try {
+        var tema = localStorage.getItem('laes-tema');
+        if (tema !== 'light' && tema !== 'dark') {
+          tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        raiz.dataset.theme = tema;
+      } catch (erro) {
+        raiz.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script type="module" src="assets/js/main.js"></script>
+  <!-- Script só desta página (crie o arquivo e tire o comentário):
+  <script type="module" src="assets/js/pages/noticias.js"></script> -->
+</head>
+<body data-page="noticias">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div data-component="header"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <section class="page-hero" aria-labelledby="titulo-pagina">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Você está aqui">
+          <a href="index.html">~/laes</a> / <span aria-current="page">noticias</span>
+        </nav>
+        <h1 id="titulo-pagina">Notícias</h1>
+        <p class="lead">Novidades, registros de eventos e conquistas da Liga.</p>
+      </div>
+    </section>
+
+    <!-- Página provisória: o conteúdo completo entra no lugar desta seção. -->
+    <section class="section" aria-label="Página em construção">
+      <div class="container container--narrow">
+        <div class="state" data-reveal>
+          <span class="state__code">// TODO: noticias.html em construção</span>
+          <p>Esta página ainda está sendo construída. Enquanto isso, acompanhe a LAES no Instagram.</p>
+          <div class="cluster">
+            <a class="btn btn--primary btn--sm" href="index.html">Página inicial</a>
+            <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">@laes.eng</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+</body>
+</html>
