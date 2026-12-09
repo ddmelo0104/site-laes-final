@@ -70,6 +70,29 @@
       <div class="container">
         <h2 class="visually-hidden" id="lista-titulo">Lista de projetos</h2>
 
+        <div class="repo-toolbar" data-reveal>
+          <div class="search-input" role="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="visually-hidden" for="busca-projetos">Buscar projetos</label>
+            <input class="input" id="busca-projetos" type="search" placeholder="Buscar por nome, tecnologia ou descrição" autocomplete="off" data-search-shortcut>
+            <span class="kbd" aria-hidden="true">/</span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Situação dos projetos">
+            <button type="button" data-situacao="todos" aria-pressed="true">todos</button>
+            <button type="button" data-situacao="em-andamento" aria-pressed="false">em andamento</button>
+            <button type="button" data-situacao="concluido" aria-pressed="false">concluídos</button>
+            <button type="button" data-situacao="planejado" aria-pressed="false">planejados</button>
+          </div>
+        </div>
+
+        <div class="repo-techs" role="group" aria-label="Filtrar por tecnologia" data-tecnologias></div>
+
+        <div class="repo-status-line">
+          <p class="repo-count" aria-live="polite" data-contagem></p>
+          <button type="button" class="btn btn--ghost btn--sm" data-limpar hidden>Limpar filtros</button>
+        </div>
+
         <div class="repo-list" data-projetos>
           <div class="skeleton" style="height: 220px"></div>
           <div class="skeleton" style="height: 220px"></div>

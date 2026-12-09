@@ -28,6 +28,60 @@
   color: var(--text-subtle);
 }
 
+/* ---- Busca e filtros --------------------------------------------------------------- */
+
+.repo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.repo-toolbar .search-input {
+  flex: 1 1 280px;
+  max-width: none;
+}
+
+/* Quatro opções não cabem lado a lado em 320 px: o grupo quebra linha. */
+.repo-toolbar .segmented {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.repo-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.repo-techs .chip .repo__dot {
+  width: 0.7em;
+  height: 0.7em;
+}
+
+.repo-techs .chip[aria-pressed="true"] .repo__dot {
+  border-color: var(--on-primary);
+}
+
+.repo-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin: var(--space-5) 0 var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.repo-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
 /* ---- Lista de repositórios -------------------------------------------------------- */
 
 .repo-list {
