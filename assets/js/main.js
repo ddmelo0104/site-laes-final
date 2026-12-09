@@ -7,7 +7,15 @@
 import { mountHeader } from './components/header.js';
 import { mountFooter } from './components/footer.js';
 import { initTheme } from './components/theme.js';
+import { initCommandPalette } from './components/command-palette.js';
+import { initReveal, initSpotlight, initScrollProgress } from './components/effects.js';
+import { initTabs } from './components/tabs.js';
 
 mountHeader();
 mountFooter();
 initTheme();
+initCommandPalette();
+initScrollProgress();
+initSpotlight();
+initTabs();
+initReveal();
