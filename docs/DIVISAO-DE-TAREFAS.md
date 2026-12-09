@@ -53,18 +53,19 @@ repositório.
 
 | Tarefa | Situação |
 |---|---|
-| Página **Projetos**: `data/projetos.json`, cartões, busca e filtro por situação | Em andamento |
-| Página **Diretoria e membros**: `data/diretoria.json`, cargos, aviso de autorização | A fazer |
-| Página **Processo seletivo**: `data/processo-seletivo.json`, etapas e formulário de interesse | A fazer |
-| Página **Parceiros e apoiadores**: `data/parceiros.json` com os parceiros verificados | A fazer |
-| Página **Notícias**: `data/noticias.json`, lista com busca e leitura | A fazer |
-| Página **Perguntas frequentes**: `data/faq.json`, perguntas com busca | A fazer |
-| Comandos do terminal e itens da busca `Ctrl + K` para as páginas acima | A fazer |
-| Página **404** personalizada (funcionando no GitHub Pages e no domínio) | A fazer |
-| `sitemap.xml` e `robots.txt` | A fazer |
-| Revisão de acessibilidade e testes das páginas acima | A fazer |
-| README: tabela dos novos arquivos JSON e como editá-los | A fazer |
-| Levantamento: seção da Etapa 4 (validação com a LAES) | A fazer |
+| Página **Projetos**: `data/projetos.json`, cartões, busca e filtro por situação | Concluída |
+| Página **Diretoria e membros**: `data/diretoria.json`, cargos, aviso de autorização | Concluída (nomes aguardam autorização) |
+| Página **Processo seletivo**: `data/processo-seletivo.json`, etapas e formulário de interesse | Concluída |
+| Página **Parceiros e apoiadores**: `data/parceiros.json` com os parceiros verificados | Concluída |
+| Página **Notícias**: `data/noticias.json`, lista com busca e leitura | Concluída |
+| Página **Perguntas frequentes**: `data/faq.json`, perguntas com busca | Concluída |
+| Comandos do terminal e itens da busca `Ctrl + K` para as páginas acima | Concluída |
+| Página **404** personalizada (funcionando no GitHub Pages e no domínio) | Concluída |
+| `sitemap.xml` e `robots.txt` | Concluída |
+| Revisão de acessibilidade e testes das páginas acima | Concluída |
+| README: tabela dos novos arquivos JSON e como editá-los | Concluída |
+| Levantamento: situação dos requisitos e roteiro da Etapa 4 | Concluída |
+| Levantamento: registro da validação com a LAES (Etapa 4) | Aguardando a validação |
 
 ## Em conjunto
 
