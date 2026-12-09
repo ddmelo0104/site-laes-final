@@ -1,0 +1,15 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Dependências e arquivos temporários (o site não precisa de build)
+node_modules/
+*.log
+.cache/
+tmp/
