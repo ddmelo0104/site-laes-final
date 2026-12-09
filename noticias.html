@@ -19,8 +19,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <!-- Estilos só desta página (crie o arquivo e tire o comentário):
-  <link rel="stylesheet" href="assets/css/pages/noticias.css"> -->
+  <link rel="stylesheet" href="assets/css/pages/noticias.css">
   <script>
     /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
     (function () {
@@ -38,11 +37,16 @@
     })();
   </script>
   <script type="module" src="assets/js/main.js"></script>
-  <!-- Script só desta página (crie o arquivo e tire o comentário):
-  <script type="module" src="assets/js/pages/noticias.js"></script> -->
+  <script type="module" src="assets/js/pages/noticias.js"></script>
 </head>
 <body data-page="noticias">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      As notícias precisam de JavaScript. Acompanhe as novidades no Instagram da LAES:
+      <a href="https://www.instagram.com/laes.eng/">@laes.eng</a>.
+    </p>
+  </noscript>
 
   <div data-component="header"></div>
 
@@ -54,21 +58,21 @@
           <a href="index.html">~/laes</a> / <span aria-current="page">noticias</span>
         </nav>
         <h1 id="titulo-pagina">Notícias</h1>
-        <p class="lead">Novidades, registros de eventos e conquistas da Liga.</p>
+        <p class="lead">
+          Novidades, registros de eventos e conquistas da Liga, da mais recente para a mais antiga. Cada
+          notícia traz a fonte da informação.
+        </p>
+        <p class="news-summary" data-resumo aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- Página provisória: o conteúdo completo entra no lugar desta seção. -->
-    <section class="section" aria-label="Página em construção">
+    <section class="section section--tight" aria-label="Lista de notícias">
       <div class="container container--narrow">
-        <div class="state" data-reveal>
-          <span class="state__code">// TODO: noticias.html em construção</span>
-          <p>Esta página ainda está sendo construída. Enquanto isso, acompanhe a LAES no Instagram.</p>
-          <div class="cluster">
-            <a class="btn btn--primary btn--sm" href="index.html">Página inicial</a>
-            <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">@laes.eng</a>
-          </div>
+        <div class="changelog" data-noticias>
+          <p class="loading" role="status">carregando notícias</p>
         </div>
+
+        <p class="news-updated" data-atualizado></p>
       </div>
     </section>
   </main>

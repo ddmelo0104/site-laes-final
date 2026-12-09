@@ -1,0 +1,231 @@
+/* ==========================================================================
+   noticias.css · Notícias (noticias.html)
+   As notícias aparecem como um CHANGELOG: anos como "## 2026" e cada
+   notícia com a data AAAA-MM-DD ao lado, ligadas por uma linha vertical.
+   ========================================================================== */
+
+/* ---- Cabeçalho ---------------------------------------------------------------------- */
+
+.news-summary {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.news-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.news-updated {
+  margin-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+/* ---- CHANGELOG ------------------------------------------------------------------------ */
+
+.changelog {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.changelog__year {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.changelog__heading {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xl);
+  letter-spacing: 0;
+}
+
+.changelog__heading span {
+  color: var(--accent);
+}
+
+.changelog__list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ---- Uma notícia ------------------------------------------------------------------------ */
+
+.entry {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 6rem;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.entry.is-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow);
+}
+
+.entry p {
+  margin: 0;
+}
+
+.entry__date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--accent);
+}
+
+.entry__body {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.entry__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.entry__tags:empty {
+  display: none;
+}
+
+.entry__title {
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+}
+
+.entry__summary {
+  color: var(--text-muted);
+}
+
+.entry__more {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border);
+  color: var(--text-muted);
+}
+
+.entry__more[hidden] {
+  display: none;
+}
+
+.entry__quote {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  font-style: italic;
+}
+
+.entry__source {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.entry__copy {
+  margin-left: auto;
+}
+
+.entry [aria-expanded] .icon {
+  transition: transform var(--dur-fast);
+}
+
+.entry [aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+/* No computador a data vira uma coluna, como a margem de um changelog. */
+@media (min-width: 720px) {
+  .changelog__list {
+    gap: 0;
+  }
+
+  .changelog__list > li {
+    position: relative;
+    padding-bottom: var(--space-5);
+  }
+
+  /* Linha vertical entre as notícias do mesmo ano. */
+  .changelog__list > li::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0;
+    left: calc(7.75rem - 1px);
+    width: 1px;
+    background: var(--border);
+  }
+
+  .changelog__list > li:last-child {
+    padding-bottom: 0;
+  }
+
+  .changelog__list > li:last-child::before {
+    display: none;
+  }
+
+  .entry {
+    grid-template-columns: 7.75rem minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .entry__date {
+    position: relative;
+    padding-top: 0.15rem;
+  }
+
+  /* Ponto da linha do tempo. */
+  .entry__date::after {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    right: -0.25rem;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .entry__body {
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+  }
+
+  .entry.is-target {
+    box-shadow: none;
+  }
+
+  .entry.is-target .entry__body {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow);
+  }
+}

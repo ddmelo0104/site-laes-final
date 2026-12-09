@@ -64,7 +64,8 @@
       "resumo": "Em 26 de abril, a Liga organizou oficinas simultâneas no campus do UniCatólica, voltadas para o mercado de tecnologia.",
       "corpo": [
         "A manhã de sábado, 26 de abril de 2025, foi de oficinas práticas: das 8h30 às 12h, o ciclo de workshops ocupou diferentes espaços do campus do UniCatólica ao mesmo tempo.",
-        "Entre os destaques estavam um workshop de Flutter para construir um chatbot integrado com IA, um de VS Code, Git e GitHub sobre edição de código e controle de versão, e um de DevOps com introdução ao Docker e ao Terraform."
+        "Entre os destaques estavam um workshop de Flutter para construir um chatbot integrado com IA, um de VS Code, Git e GitHub sobre edição de código e controle de versão, e um de DevOps com introdução ao Docker e ao Terraform.",
+        "Segundo a notícia publicada pelo UniCatólica, o objetivo do ciclo era:"
       ],
       "citacao": "aprimorar competências técnicas essenciais para o mercado de trabalho na área de tecnologia",
       "categorias": ["evento", "workshop"],
