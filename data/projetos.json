@@ -1,0 +1,50 @@
+{
+  "_leiaMe": "Projetos da LAES. Cada projeto tem: id (sem espaços nem acentos, vira o link projetos.html#id), repo (nome curto exibido como laes/<repo>), nome, situacao (em-andamento, concluido ou planejado), resumo (uma frase), descricao (lista de parágrafos), tecnologias (chaves da lista 'tecnologias'), links (rótulo e endereço completo), equipe e inicio (AAAA-MM-DD, opcional). Use 'provisorio': true e o marcador [conteúdo a confirmar pela LAES] para o que ainda não foi confirmado. Para uma tecnologia nova, acrescente em 'tecnologias' com um rótulo e uma cor no formato #RRGGBB. Nomes de pessoas só com autorização.",
+  "atualizadoEm": "2026-12-09",
+  "situacoes": {
+    "em-andamento": { "rotulo": "em andamento" },
+    "concluido": { "rotulo": "concluído" },
+    "planejado": { "rotulo": "planejado" }
+  },
+  "tecnologias": {
+    "html": { "rotulo": "HTML", "cor": "#e34c26" },
+    "css": { "rotulo": "CSS", "cor": "#663399" },
+    "javascript": { "rotulo": "JavaScript", "cor": "#f1e05a" }
+  },
+  "projetos": [
+    {
+      "id": "site-oficial",
+      "repo": "site-oficial",
+      "nome": "Site oficial da LAES",
+      "situacao": "em-andamento",
+      "resumo": "O endereço oficial da Liga na internet: eventos, notícias, processo seletivo e tudo o que a LAES faz, em HTML, CSS e JavaScript puros.",
+      "descricao": [
+        "Site oficial da LAES, feito por estudantes do UniCatólica como projeto do Exame Final da disciplina Soluções para Internet. É o lugar onde calouros, alunos, professores, empresas e a comunidade conhecem a Liga, acompanham a agenda e descobrem como participar.",
+        "Não usa framework nem etapa de build: o conteúdo que muda (eventos, projetos, notícias, perguntas frequentes) fica em arquivos JSON que a própria Liga pode editar pelo GitHub.",
+        "Publicado pelo GitHub Pages e pronto para receber o domínio da LAES."
+      ],
+      "tecnologias": ["html", "css", "javascript"],
+      "links": [
+        { "rotulo": "Repositório", "url": "https://github.com/ddmelo0104/site-laes-final" },
+        { "rotulo": "Site publicado", "url": "https://ddmelo0104.github.io/site-laes-final/" }
+      ],
+      "equipe": "[conteúdo a confirmar pela LAES]",
+      "inicio": "2026-12-09"
+    },
+    {
+      "id": "proximos-projetos",
+      "repo": "proximos-projetos",
+      "nome": "Próximos projetos da Liga",
+      "situacao": "planejado",
+      "resumo": "Os projetos desenvolvidos pelos membros da LAES entram aqui assim que a Liga enviar as informações. [conteúdo a confirmar pela LAES]",
+      "descricao": [
+        "Este espaço é reservado para os projetos feitos pelos membros da Liga: sistemas, aplicativos, pesquisas e produtos criados em equipe.",
+        "Nenhum projeto da Liga foi encontrado em fontes públicas até agora. Nome, descrição, tecnologias, equipe e links de cada projeto: [conteúdo a confirmar pela LAES]"
+      ],
+      "tecnologias": [],
+      "links": [],
+      "equipe": "[conteúdo a confirmar pela LAES]",
+      "provisorio": true
+    }
+  ]
+}
