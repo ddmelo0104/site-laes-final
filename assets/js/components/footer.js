@@ -5,7 +5,7 @@
  */
 import { PAGES } from '../core/pages.js';
 import { icon } from '../core/icons.js';
-import { $, escapeHTML, text, isPending } from '../core/dom.js';
+import { $, escapeHTML, text, isPending, isAppLink, linkAttrs } from '../core/dom.js';
 import { getSite } from '../core/data.js';
 
 const ANO = new Date().getFullYear();
@@ -86,14 +86,14 @@ async function preencherComDados(rodape) {
   $('[data-footer-social]', rodape).innerHTML = redesPublicadas
     .map(
       (r) =>
-        `<a class="icon-btn" href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(r.rede)} da LAES (abre em nova aba)">${icon(r.icone || 'link')}</a>`,
+        `<a class="icon-btn" ${linkAttrs(r.url)} aria-label="${escapeHTML(r.rede)} da LAES${isAppLink(r.url) ? '' : ' (abre em nova aba)'}">${icon(r.icone || 'link')}</a>`,
     )
     .join('');
 
   const itensContato = (site.redes || [])
     .map((r) => {
       const valor = r.url && !isPending(r.url)
-        ? `<a href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(r.usuario || r.rede)}</a>`
+        ? `<a ${linkAttrs(r.url)}>${escapeHTML(r.usuario || r.rede)}</a>`
         : text(r.usuario);
       return `<li><span class="site-footer__key">${escapeHTML(r.rede.toLowerCase())}:</span> ${valor}</li>`;
     })

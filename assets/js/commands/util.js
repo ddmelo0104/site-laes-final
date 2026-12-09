@@ -4,7 +4,7 @@
  * O terminal mostra HTML gerado pelo site. Todo texto vindo de JSON passa
  * por termText() (ou escapeHTML) antes de ser impresso.
  */
-import { escapeHTML, PENDENTE } from '../core/dom.js';
+import { escapeHTML, PENDENTE, linkAttrs } from '../core/dom.js';
 import { termRow } from '../components/terminal.js';
 
 const AVISO_PENDENTE = '<span class="tok-warn">a confirmar pela LAES</span>';
@@ -22,9 +22,8 @@ export function termText(valor) {
 /** Link interno (abre na mesma aba). */
 export const termLink = (href, rotulo = href) => `<a href="${escapeHTML(href)}">${escapeHTML(rotulo)}</a>`;
 
-/** Link para outro site (abre em nova aba). */
-export const termExternalLink = (href, rotulo = href) =>
-  `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(rotulo)}</a>`;
+/** Link para outro site (abre em nova aba) ou mailto: (abre o aplicativo de e-mail). */
+export const termExternalLink = (href, rotulo = href) => `<a ${linkAttrs(href)}>${escapeHTML(rotulo)}</a>`;
 
 /**
  * Linha "chave   valor" com a chave alinhada (o valor quebra na própria coluna).

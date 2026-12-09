@@ -44,6 +44,20 @@ export function isPending(valor) {
 export const pendingBadge = (rotulo = 'a confirmar pela LAES') =>
   `<span class="pending" title="${escapeHTML(PENDENTE)}">${escapeHTML(rotulo)}</span>`;
 
+/** true para links mailto: e tel:, que abrem o aplicativo de e-mail ou de telefone. */
+export const isAppLink = (url) => /^(mailto|tel):/i.test(String(url ?? ''));
+
+/**
+ * Atributos de um link vindo do JSON: endereços da web abrem em nova aba;
+ * mailto: e tel: abrem o aplicativo da pessoa, sem aba nova.
+ * @param {string} url
+ * @returns {string} trecho de HTML com href (e target/rel quando for o caso)
+ */
+export function linkAttrs(url) {
+  const href = `href="${escapeHTML(url)}"`;
+  return isAppLink(url) ? href : `${href} target="_blank" rel="noopener noreferrer"`;
+}
+
 /**
  * Texto seguro para HTML em que o marcador [conteúdo a confirmar pela LAES]
  * vira um selo visual. Se o valor estiver vazio, mostra só o selo.

@@ -7,7 +7,7 @@
  * - contato.html?assunto=evento já abre com o assunto escolhido
  *   (chaves: duvida, participar, evento, parceria, imprensa, outro)
  */
-import { $, escapeHTML, isPending, pendingBadge } from '../core/dom.js';
+import { $, escapeHTML, isPending, pendingBadge, isAppLink, linkAttrs } from '../core/dom.js';
 import { getSite, renderLoadError } from '../core/data.js';
 import { codeLines, linesToHTML } from '../core/syntax.js';
 import { icon } from '../core/icons.js';
@@ -130,7 +130,7 @@ function renderCanais(site) {
         </span>`;
       return pendente
         ? `<li><div class="channel channel--pending">${miolo}</div></li>`
-        : `<li><a class="channel" href="${escapeHTML(rede.url)}" target="_blank" rel="noopener noreferrer">${miolo}${icon('external', { className: 'icon--external' })}</a></li>`;
+        : `<li><a class="channel" ${linkAttrs(rede.url)}>${miolo}${isAppLink(rede.url) ? '' : icon('external', { className: 'icon--external' })}</a></li>`;
     })
     .join('');
 
