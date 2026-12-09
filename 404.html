@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /*
+     * O GitHub Pages mostra esta página para qualquer endereço que não existe, em qualquer pasta
+     * (ex.: /site-laes-final/pasta/qualquer). O <base> faz os caminhos relativos (CSS, JS, dados
+     * e links) partirem sempre da raiz do site.
+     *
+     * Os estilos e scripts são escritos aqui, logo depois do <base>, e não direto no HTML: o
+     * navegador lê o HTML adiantado e começaria a baixar esses arquivos pela pasta errada antes
+     * de este script rodar.
+     */
+    (function () {
+      var pasta = location.pathname.split('/')[1];
+      var raiz = location.hostname.endsWith('github.io') && /^[\w.-]+$/.test(pasta) ? '/' + pasta + '/' : '/';
+      var estilos = ['tokens', 'base', 'layout', 'components', 'pages/404'];
+      var html = '<base href="' + raiz + '">' +
+        '<link rel="preload" href="assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>';
+      for (var i = 0; i < estilos.length; i += 1) {
+        html += '<link rel="stylesheet" href="assets/css/' + estilos[i] + '.css">';
+      }
+      html += '<script type="module" src="assets/js/main.js"><\/script>' +
+        '<script type="module" src="assets/js/pages/404.js"><\/script>';
+      document.write(html);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada · LAES</title>
+  <meta name="description" content="Esta página não existe no site da LAES. Volte para o início ou procure o que precisa.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fbfaff">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add('js');
+      try {
+        var tema = localStorage.getItem('laes-tema');
+        if (tema !== 'light' && tema !== 'dark') {
+          tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        raiz.dataset.theme = tema;
+      } catch (erro) {
+        raiz.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#conteudo" data-skip-link>Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      Página não encontrada. Acompanhe a LAES no Instagram:
+      <a href="https://www.instagram.com/laes.eng/">@laes.eng</a>.
+    </p>
+  </noscript>
+
+  <div data-component="header"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <section class="page-hero nf-hero" aria-labelledby="titulo-pagina">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Você está aqui">
+          <a href="index.html">~/laes</a> / <span aria-current="page">404</span>
+        </nav>
+        <p class="nf-hero__error"><code data-erro>bash: cd: esta página: No such file or directory</code></p>
+        <h1 id="titulo-pagina">Página não encontrada</h1>
+        <p class="lead">
+          O endereço pode ter mudado ou ter sido digitado com algum erro. As páginas do site estão logo
+          abaixo, ou use a busca.
+        </p>
+        <p class="nf-hero__suggestion" data-sugestao hidden></p>
+        <div class="cluster">
+          <a class="btn btn--primary" href="index.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
+            Página inicial
+          </a>
+          <button type="button" class="btn btn--secondary" data-palette-open>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            Buscar no site
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="paginas-titulo">
+      <div class="container nf-layout">
+        <div class="nf-pages">
+          <p class="eyebrow">ls ~/laes</p>
+          <h2 id="paginas-titulo">Páginas do site</h2>
+          <ul class="nf-list" role="list" data-paginas>
+            <li><a href="index.html">index.html</a></li>
+            <li><a href="sobre.html">sobre.html</a></li>
+            <li><a href="eventos.html">eventos.html</a></li>
+            <li><a href="contato.html">contato.html</a></li>
+          </ul>
+        </div>
+
+        <div class="nf-terminal">
+          <div class="code-window terminal" data-terminal>
+            <div class="code-window__bar">
+              <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code-window__title">visitante@laes: ~</span>
+              <span class="code-window__actions">
+                <button type="button" class="code-window__btn" data-term-clear>clear</button>
+              </span>
+            </div>
+            <div class="terminal__body" role="log" aria-live="polite" aria-label="Saída do terminal" data-terminal-saida>
+              <div class="terminal__out">Digite <span class="tok-f">ls</span> para ver as páginas ou <span class="tok-f">help</span> para ver os comandos.</div>
+            </div>
+            <form class="terminal__form" autocomplete="off">
+              <label class="visually-hidden" for="terminal-campo">Digite um comando do terminal, por exemplo ls</label>
+              <span class="terminal__prompt" aria-hidden="true">visitante@laes:~$</span>
+              <input class="terminal__input" id="terminal-campo" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+            </form>
+            <div class="terminal__chips" role="group" aria-label="Comandos sugeridos">
+              <button type="button" class="terminal__chip" data-term-cmd="ls">ls</button>
+              <button type="button" class="terminal__chip" data-term-cmd="help">help</button>
+              <button type="button" class="terminal__chip" data-term-cmd="cd eventos">cd eventos</button>
+              <button type="button" class="terminal__chip" data-term-cmd="man laes">man laes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+</body>
+</html>

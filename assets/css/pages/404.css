@@ -1,0 +1,98 @@
+/* ==========================================================================
+   404.css · Página não encontrada (404.html)
+   ========================================================================== */
+
+.nf-hero__error {
+  margin-bottom: var(--space-3);
+}
+
+.nf-hero__error code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--danger);
+}
+
+.nf-hero__suggestion {
+  margin: var(--space-4) 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--accent-soft-border);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.nf-hero__suggestion a {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.nf-hero__desc {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* ---- Páginas e terminal ------------------------------------------------------------ */
+
+.nf-layout {
+  display: grid;
+  gap: clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .nf-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+.nf-pages {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.nf-list {
+  display: grid;
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.nf-list li {
+  border-bottom: 1px solid var(--border);
+}
+
+.nf-list a {
+  display: grid;
+  gap: 0.1rem;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.nf-list a:hover {
+  background: var(--surface-2);
+}
+
+.nf-list__file {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.nf-list__desc {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.nf-terminal {
+  min-width: 0;
+}
+
+.nf-terminal .terminal__body {
+  min-height: 220px;
+}
