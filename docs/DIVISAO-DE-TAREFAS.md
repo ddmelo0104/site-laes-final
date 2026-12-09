@@ -32,6 +32,7 @@ repositório.
 | Tarefa | Situação |
 |---|---|
 | Estrutura do projeto, `.editorconfig`, `.nojekyll`, publicação no GitHub Pages | Concluída |
+| Publicação no Netlify: `netlify.toml` e passo a passo no README (publicação e domínio) | Configuração concluída; falta importar o projeto no painel do Netlify |
 | Pesquisa em fontes públicas sobre a LAES e o UniCatólica ([pesquisa-fontes.md](pesquisa-fontes.md)) | Concluída |
 | Design system: paleta a partir do logotipo, tipografia, temas claro e escuro, componentes visuais | Concluída |
 | Núcleo JavaScript: carregamento de JSON, datas, ícones, armazenamento, realce de código | Concluída |
@@ -48,13 +49,15 @@ repositório.
 | Testes gerais (Console, 320 a 1440 px, temas, teclado) | Concluída |
 | README (rodar, atualizar o conteúdo, formulários, publicação e domínio) e CONTRIBUTING | Concluída |
 | Documento "Levantamento e validação com a LAES" (estrutura, respostas preliminares, requisitos) | Concluída |
+| Respostas do questionário nas páginas Início, Sobre, Eventos e Contato (textos oficiais, eventos realizados, e-mail da Liga) | Concluída |
+| Respostas do questionário no levantamento (seções 1 a 5, versão 4 do PDF) | Concluída |
 
 ## Integrante 2 · páginas de conteúdo, 404, SEO e validação
 
 | Tarefa | Situação |
 |---|---|
 | Página **Projetos**: `data/projetos.json`, cartões, busca e filtro por situação | Concluída |
-| Página **Diretoria e membros**: `data/diretoria.json`, cargos, aviso de autorização | Concluída (nomes aguardam autorização) |
+| Página **Diretoria e membros**: `data/diretoria.json`, cargos, aviso de autorização | Concluída (nomes e cargos recebidos no questionário, a publicar) |
 | Página **Processo seletivo**: `data/processo-seletivo.json`, etapas e formulário de interesse | Concluída |
 | Página **Parceiros e apoiadores**: `data/parceiros.json` com os parceiros verificados | Concluída |
 | Página **Notícias**: `data/noticias.json`, lista com busca e leitura | Concluída |
@@ -66,22 +69,23 @@ repositório.
 | README: tabela dos novos arquivos JSON e como editá-los | Concluída |
 | Levantamento: situação dos requisitos e roteiro da Etapa 4 | Concluída |
 | Levantamento: registro da validação com a LAES (Etapa 4) | Concluída (validação não realizada até 09/12/2026) |
+| Respostas do questionário nas páginas Diretoria, Projetos, Processo seletivo, Parceiros, Notícias e Perguntas frequentes | A fazer |
 
 ## Em conjunto
 
 | Tarefa | Situação |
 |---|---|
-| Reunião com a LAES e aplicação do questionário (Etapa 1) | Aguardando a LAES |
-| Mostrar o site publicado à diretoria e registrar o retorno (Etapa 4) | Não realizada até 09/12/2026 (sem resposta da LAES) |
+| Aplicação do questionário com a LAES (Etapa 1) | Concluída: respondido pela presidência da Liga em 09/12/2026 |
+| Mostrar o site publicado à diretoria e registrar o retorno (Etapa 4) | Não realizada até 09/12/2026 |
 | Ajustes pedidos pela LAES | A fazer |
 | Relatório individual (cada integrante escreve o seu) | A fazer |
 
 ## Commits previstos
 
-O plano é que os dois integrantes terminem com quantidades parecidas de commits, feitos ao
-longo dos dias em que o trabalho acontece:
+O plano é que os dois integrantes terminem com quantidades parecidas de commits, cada um com a
+própria conta. A contagem exata está nos links:
 
 | Integrante | Commits | Onde ver |
 |---|---|---|
-| Integrante 1 | cerca de 28 | [commits de @ddmelo0104](https://github.com/ddmelo0104/site-laes-final/commits/main?author=ddmelo0104) |
-| Integrante 2 | cerca de 28 | [commits de @gabrielviniciusmoraes-ctrl](https://github.com/ddmelo0104/site-laes-final/commits/main?author=gabrielviniciusmoraes-ctrl) |
+| Integrante 1 | cerca de 35 | [commits de @ddmelo0104](https://github.com/ddmelo0104/site-laes-final/commits/main?author=ddmelo0104) |
+| Integrante 2 | cerca de 35 | [commits de @gabrielviniciusmoraes-ctrl](https://github.com/ddmelo0104/site-laes-final/commits/main?author=gabrielviniciusmoraes-ctrl) |
