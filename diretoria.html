@@ -19,8 +19,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <!-- Estilos só desta página (crie o arquivo e tire o comentário):
-  <link rel="stylesheet" href="assets/css/pages/diretoria.css"> -->
+  <link rel="stylesheet" href="assets/css/pages/diretoria.css">
   <script>
     /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
     (function () {
@@ -38,11 +37,16 @@
     })();
   </script>
   <script type="module" src="assets/js/main.js"></script>
-  <!-- Script só desta página (crie o arquivo e tire o comentário):
-  <script type="module" src="assets/js/pages/diretoria.js"></script> -->
+  <script type="module" src="assets/js/pages/diretoria.js"></script>
 </head>
 <body data-page="diretoria">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      A lista da diretoria precisa de JavaScript. Acompanhe a LAES no Instagram:
+      <a href="https://www.instagram.com/laes.eng/">@laes.eng</a>.
+    </p>
+  </noscript>
 
   <div data-component="header"></div>
 
@@ -54,19 +58,90 @@
           <a href="index.html">~/laes</a> / <span aria-current="page">diretoria</span>
         </nav>
         <h1 id="titulo-pagina">Diretoria e membros</h1>
-        <p class="lead">Quem faz a LAES acontecer: diretoria, coordenações e orientação.</p>
+        <p class="lead">
+          Quem faz a LAES acontecer: diretoria, coordenações, orientação e membros. Cada nome aparece
+          aqui só com a autorização da própria pessoa.
+        </p>
+        <p class="team-summary" data-resumo aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- Página provisória: o conteúdo completo entra no lugar desta seção. -->
-    <section class="section" aria-label="Página em construção">
+    <section class="section section--tight" aria-labelledby="equipe-titulo">
+      <div class="container">
+        <div class="split split--top team-intro">
+          <div class="stack" data-reveal>
+            <p class="eyebrow">quem cuida da liga</p>
+            <h2 id="equipe-titulo">Diretoria e membros</h2>
+            <p class="muted">
+              Como num repositório de código, cada parte da Liga tem alguém responsável. O arquivo
+              <code>CODEOWNERS</code> ao lado é montado a partir da lista de membros que autorizaram a
+              publicação.
+            </p>
+            <div class="team-privacy">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+              <p>
+                <strong>Privacidade primeiro.</strong> Nomes e fotos só são publicados com autorização de
+                cada pessoa. O site não mostra telefone, matrícula, e-mail pessoal nem outros dados pessoais.
+              </p>
+            </div>
+            <dl class="facts" data-ficha></dl>
+          </div>
+          <figure class="code-window codeowners" data-reveal>
+            <div class="code-window__bar">
+              <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="code-window__title">.github/CODEOWNERS</span>
+            </div>
+            <pre class="code"><code data-codeowners><span class="tok-c"># carregando...</span></code></pre>
+            <figcaption class="visually-hidden">Arquivo CODEOWNERS com as pessoas responsáveis por cada parte da Liga.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="team-heading" id="membros-titulo">
+          <span class="team-heading__cmd" aria-hidden="true">git shortlog --autorizados</span>
+          Pessoas
+        </h3>
+        <div class="team-grid" data-membros aria-labelledby="membros-titulo">
+          <div class="skeleton" style="height: 140px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="como-publicar" aria-labelledby="publicar-titulo">
+      <div class="container split split--top">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">para a LAES</p>
+          <h2 id="publicar-titulo">Como publicar a diretoria</h2>
+          <ol class="team-steps" role="list">
+            <li>Peça a cada pessoa a autorização para publicar o nome (e, se quiser, a foto), de preferência por escrito.</li>
+            <li>Abra <code>data/diretoria.json</code> no GitHub e copie o modelo <code>_exemploDeMembro</code> para dentro da lista <code>membros</code>.</li>
+            <li>Preencha nome, cargo e área. Só mude <code>autorizado</code> para <code>true</code> depois da autorização.</li>
+            <li>Foto só com <code>fotoAutorizada: true</code>; sem ela, o site mostra as iniciais.</li>
+          </ol>
+          <p class="muted">O passo a passo completo está no README do repositório.</p>
+        </div>
+        <figure class="code-window" data-reveal>
+          <div class="code-window__bar">
+            <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-window__title">data/diretoria.json · modelo</span>
+          </div>
+          <pre class="code"><code data-modelo><span class="tok-c">// carregando...</span></code></pre>
+          <figcaption class="visually-hidden">Modelo em JSON com os campos de cada membro: nome, cargo, área, autorização, foto e links.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="participar-titulo">
       <div class="container container--narrow">
-        <div class="state" data-reveal>
-          <span class="state__code">// TODO: diretoria.html em construção</span>
-          <p>Esta página ainda está sendo construída. Enquanto isso, acompanhe a LAES no Instagram.</p>
+        <div class="team-cta" data-reveal>
+          <p class="team-cta__cmd" aria-hidden="true">$ git checkout -b voce-na-laes</p>
+          <h2 id="participar-titulo">Quer fazer parte?</h2>
+          <p class="muted">Veja na página do processo seletivo como entrar na Liga e deixe seu e-mail para ser avisado quando as inscrições abrirem.</p>
           <div class="cluster">
-            <a class="btn btn--primary btn--sm" href="index.html">Página inicial</a>
-            <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">@laes.eng</a>
+            <a class="btn btn--primary" href="processo-seletivo.html">
+              Ver o processo seletivo
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--secondary" href="faq.html">Perguntas frequentes</a>
           </div>
         </div>
       </div>

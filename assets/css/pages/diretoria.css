@@ -1,0 +1,214 @@
+/* ==========================================================================
+   diretoria.css · Diretoria e membros (diretoria.html)
+   ========================================================================== */
+
+.team-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.team-summary__cmd {
+  color: var(--text-subtle);
+}
+
+.team-summary__out {
+  color: var(--accent);
+}
+
+/* Em telas estreitas, nomes de arquivo em <code> podem quebrar linha. */
+.team-intro :not(pre) > code,
+.team-steps code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Aviso de privacidade ---------------------------------------------------------- */
+
+.team-privacy {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--accent-soft-border);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.team-privacy .icon {
+  flex: none;
+  margin-top: 0.2em;
+  color: var(--accent);
+}
+
+.team-privacy strong {
+  color: var(--accent);
+}
+
+/* ---- Pessoas ------------------------------------------------------------------------- */
+
+.team-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.7rem;
+  margin: var(--space-8) 0 var(--space-5);
+  font-size: var(--fs-2xl);
+}
+
+.team-heading__cmd {
+  flex-basis: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.team-heading__cmd::before {
+  content: "$ ";
+  color: var(--text-subtle);
+}
+
+.team-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+
+.team-grid > .state,
+.team-grid > .loading {
+  grid-column: 1 / -1;
+}
+
+.member {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.member:focus {
+  outline: none;
+}
+
+.member.is-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow);
+}
+
+.member__avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border: 1px solid var(--accent-soft-border);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.member__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member__body {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.member__name {
+  font-size: var(--fs-lg);
+  letter-spacing: var(--tracking-snug);
+  overflow-wrap: anywhere;
+}
+
+.member__role {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.member__area {
+  justify-self: start;
+  margin-top: var(--space-1);
+  white-space: normal;
+}
+
+.member__links {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ---- Como publicar --------------------------------------------------------------------- */
+
+.team-steps {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+  color: var(--text-muted);
+}
+
+.team-steps li {
+  position: relative;
+  padding-left: 2.4rem;
+  counter-increment: passo;
+}
+
+.team-steps li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid var(--accent-soft-border);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+}
+
+/* ---- Chamada para participar --------------------------------------------------------- */
+
+.team-cta {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.team-cta__cmd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--accent);
+}
