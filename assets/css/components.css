@@ -275,6 +275,14 @@
   line-height: 1.5;
   vertical-align: 0.06em;
   white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Em telas estreitas o selo pode quebrar linha em vez de empurrar a página. */
+@media (max-width: 479px) {
+  .pending {
+    white-space: normal;
+  }
 }
 
 .pending::before {
