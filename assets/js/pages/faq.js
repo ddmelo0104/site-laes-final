@@ -11,7 +11,7 @@
  *
  * O conteúdo fica em data/faq.json (ver README).
  */
-import { $, $$, escapeHTML, text, isPending, copyToClipboard, debounce, PENDENTE } from '../core/dom.js';
+import { $, $$, escapeHTML, text, isPending, copyToClipboard, debounce, isAppLink, linkAttrs, PENDENTE } from '../core/dom.js';
 import { fetchJSON, renderState, renderLoadError } from '../core/data.js';
 import { formatShortDate, normalize, plural } from '../core/format.js';
 import { searchTerms, matchesAll, highlightTerms } from '../core/highlight.js';
@@ -35,10 +35,11 @@ const perguntasValidas = (json) =>
     (p) => p && /^[a-z0-9-]+$/.test(p.id ?? '') && p.pergunta && !isPending(p.pergunta) && json.secoes?.[p.secao],
   );
 
-/** Links das respostas: páginas do próprio site ou endereços https. */
+/** Links das respostas: páginas do próprio site, endereços https ou e-mail (mailto:). */
 function hrefSeguro(href) {
   const valor = String(href ?? '');
   if (/^https:\/\/[^\s"<>]+$/i.test(valor)) return valor;
+  if (/^mailto:[^\s"<>@]+@[^\s"<>@]+\.[a-z]{2,}$/i.test(valor)) return valor;
   if (/^[a-z0-9-]+\.html(?:[?#][\w=&%.-]*)?$/i.test(valor)) return valor;
   return '';
 }
@@ -103,8 +104,10 @@ function linksDaResposta(pergunta) {
     .filter((l) => l.href && l.rotulo);
   if (!links.length) return '';
   const itens = links.map((l) => {
+    // Páginas do site abrem na mesma aba; https em nova aba; mailto: no aplicativo de e-mail.
     const externo = l.href.startsWith('https://');
-    return `<li><a href="${escapeHTML(l.href)}"${externo ? ' target="_blank" rel="noopener noreferrer"' : ''}>${realcar(l.rotulo)}${externo ? icon('external', { className: 'icon--external' }) : ''}</a></li>`;
+    const atributos = externo || isAppLink(l.href) ? linkAttrs(l.href) : `href="${escapeHTML(l.href)}"`;
+    return `<li><a ${atributos}>${realcar(l.rotulo)}${externo ? icon('external', { className: 'icon--external' }) : ''}</a></li>`;
   });
   return `<ul class="faq-item__links" role="list">${itens.join('')}</ul>`;
 }
