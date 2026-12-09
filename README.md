@@ -266,7 +266,8 @@ ordem em que as perguntas aparecem dentro da seção.
 
 `secao` é uma das chaves de `secoes` (`sobre`, `eventos`, `participar`, `contato`, `site`). A
 resposta é uma lista de parágrafos, sem HTML. Em `links`, `href` aceita uma página do site
-(`eventos.html`, `contato.html?assunto=parceria`) ou um endereço completo começando com `https://`.
+(`eventos.html`, `contato.html?assunto=parceria`), um endereço completo começando com `https://`
+ou o e-mail oficial da Liga (`mailto:liga.engsoft@gmail.com`), que abre o aplicativo de e-mail.
 
 ### Abrir o processo seletivo
 
@@ -287,6 +288,15 @@ Enquanto não houver datas, deixe `situacao` como `a-confirmar`. Nesse meio-temp
 página pode deixar o e-mail no formulário "Quero ser avisado quando abrir", que envia pelo mesmo
 serviço do Contato.
 
+O campo `edital` aparece em destaque logo abaixo do título da página. `texto` explica como o
+processo é regido; quando o edital for publicado, coloque em `url` o endereço `https://` dele (o
+PDF ou a página do edital) para aparecer o botão com o `rotulo`. Enquanto faltarem período, vagas
+ou etapas, o site avisa que eles saem no próximo edital. `fonte` diz de onde veio a informação.
+
+```json
+"edital": { "texto": "O processo seletivo é regido por edital próprio...", "url": "", "rotulo": "Ler o edital" }
+```
+
 ### Publicar a diretoria
 
 Em `data/diretoria.json`, copie `_exemploDeMembro` para dentro de `membros`. **Só aparece quem
@@ -306,19 +316,24 @@ foto só aparece com `"fotoAutorizada": true`; sem ela, o site mostra as iniciai
 }
 ```
 
-Crie a pasta `assets/img/membros/` e coloque a foto lá, quadrada e com até 200 KB. A orientação docente fica em
-`data/site.json`, no campo `orientacao`.
+Crie a pasta `assets/img/membros/` e coloque a foto lá, quadrada e com até 200 KB. O tutor da Liga
+entra na lista como membro, com o cargo `Tutor`; a orientação docente também fica em
+`data/site.json`, no campo `orientacao`. `fonte`, no topo do arquivo, diz de onde vieram os nomes.
+Com um endereço em `github`, o arquivo `CODEOWNERS` mostra o `@usuario`; sem ele, mostra o nome.
 
 ### Incluir um parceiro ou um projeto
 
 - **Parceiro:** em `data/parceiros.json`, copie `_exemploDeParceiro` para dentro de `parceiros`.
   `tipo` é `instituicao`, `comunidade` ou `empresa`; `sigla` (até quatro letras; vazia, o site usa
   as iniciais do nome) aparece no lugar do logotipo, que não é usado sem autorização; `eventos` lista ids de `eventos.json`;
-  `site` e `fontes` aceitam só endereços `https://`.
+  `site` aceita só endereços `https://`. Em `fontes`, cada item tem `rotulo` e `url` (`https://`);
+  uma fonte sem link, como o questionário respondido pela LAES, deixa `url` vazio e aparece só como texto.
 - **Projeto:** em `data/projetos.json`, copie um dos objetos de `projetos`. `situacao` é
   `em-andamento`, `concluido` ou `planejado`; `tecnologias` usa as chaves da lista `tecnologias`
   (para uma nova, acrescente lá um rótulo e uma cor `#RRGGBB`); `descricao` é uma lista de
-  parágrafos.
+  parágrafos. `evento` (opcional) é o id de um evento de `eventos.json` e mostra o botão
+  **Ver na agenda**; `fonte` diz de onde veio a informação. Em `situacoes`, `rotuloPlural` é usado
+  no resumo do topo (por exemplo, "5 concluídos").
 
 ## Formulários que enviam de verdade
 
