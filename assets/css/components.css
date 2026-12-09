@@ -1485,6 +1485,13 @@ mark,
   color: var(--text-subtle);
 }
 
+/* Em celulares o subtítulo não cabe ao lado dos botões do cabeçalho */
+@media (max-width: 519px) {
+  .site-header .brand__sub {
+    display: none;
+  }
+}
+
 .site-nav {
   display: none;
   margin-left: auto;
