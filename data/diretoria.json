@@ -1,0 +1,15 @@
+{
+  "_leiaMe": "Diretoria e membros da LAES. PRIVACIDADE: o site só mostra quem tiver \"autorizado\": true (autorização da própria pessoa, de preferência por escrito) e só mostra a foto quando \"fotoAutorizada\" também for true; sem foto autorizada aparece um círculo com as iniciais. Campos de cada membro: nome, cargo, area (área de atuação na Liga), autorizado, foto (caminho de uma imagem quadrada em assets/img/membros/, até 200 KB), fotoAutorizada, linkedin e github (endereços completos começando com https://, opcionais). Não publique telefone, matrícula, e-mail pessoal ou outros dados pessoais. Para cadastrar alguém, copie o modelo de _exemploDeMembro para dentro da lista membros e preencha. A orientação docente fica em data/site.json (campo orientacao).",
+  "atualizadoEm": "2026-12-09",
+  "membros": [],
+  "_exemploDeMembro": {
+    "nome": "Nome da pessoa",
+    "cargo": "Cargo na Liga",
+    "area": "Área de atuação",
+    "autorizado": false,
+    "foto": "",
+    "fotoAutorizada": false,
+    "linkedin": "",
+    "github": ""
+  }
+}
