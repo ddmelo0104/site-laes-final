@@ -19,8 +19,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <!-- Estilos só desta página (crie o arquivo e tire o comentário):
-  <link rel="stylesheet" href="assets/css/pages/parceiros.css"> -->
+  <link rel="stylesheet" href="assets/css/pages/parceiros.css">
   <script>
     /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
     (function () {
@@ -38,11 +37,16 @@
     })();
   </script>
   <script type="module" src="assets/js/main.js"></script>
-  <!-- Script só desta página (crie o arquivo e tire o comentário):
-  <script type="module" src="assets/js/pages/parceiros.js"></script> -->
+  <script type="module" src="assets/js/pages/parceiros.js"></script>
 </head>
 <body data-page="parceiros">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      A lista de parceiros precisa de JavaScript. Para propor uma parceria, fale com a LAES pelo Instagram:
+      <a href="https://www.instagram.com/laes.eng/">@laes.eng</a>.
+    </p>
+  </noscript>
 
   <div data-component="header"></div>
 
@@ -54,20 +58,69 @@
           <a href="index.html">~/laes</a> / <span aria-current="page">parceiros</span>
         </nav>
         <h1 id="titulo-pagina">Parceiros e apoiadores</h1>
-        <p class="lead">Instituições, comunidades e empresas que caminham junto com a Liga.</p>
+        <p class="lead">
+          Instituições, comunidades e empresas que já fizeram eventos com a Liga. Cada parceiro mostra o que
+          fez junto com a LAES e a fonte da informação.
+        </p>
+        <p class="deps-summary" data-resumo aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- Página provisória: o conteúdo completo entra no lugar desta seção. -->
-    <section class="section" aria-label="Página em construção">
-      <div class="container container--narrow">
-        <div class="state" data-reveal>
-          <span class="state__code">// TODO: parceiros.html em construção</span>
-          <p>Esta página ainda está sendo construída. Enquanto isso, acompanhe a LAES no Instagram.</p>
-          <div class="cluster">
-            <a class="btn btn--primary btn--sm" href="index.html">Página inicial</a>
-            <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">@laes.eng</a>
+    <section class="section section--tight" id="lista" aria-labelledby="lista-titulo">
+      <div class="container">
+        <div class="deps-notice" role="note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>
+          <p>
+            Lista montada com fontes públicas (notícias do portal do UniCatólica e site do HackaRun 2026).
+            A LAES confirma quem aparece aqui. Logotipos só entram com autorização de cada parceiro, por
+            isso a página mostra o nome e uma sigla.
+          </p>
+        </div>
+
+        <div class="section-head deps-head" data-reveal>
+          <p class="eyebrow">cat package.json</p>
+          <h2 id="lista-titulo">Quem já caminhou com a LAES</h2>
+          <div class="segmented" role="group" aria-label="Forma de exibição dos parceiros">
+            <button type="button" data-vista="cartoes" aria-pressed="true">cartões</button>
+            <button type="button" data-vista="json" aria-pressed="false">package.json</button>
           </div>
+        </div>
+
+        <div class="deps-grid" data-vista-painel="cartoes" data-parceiros>
+          <div class="skeleton" style="height: 260px"></div>
+          <div class="skeleton" style="height: 260px"></div>
+          <div class="skeleton" style="height: 260px"></div>
+        </div>
+
+        <figure class="code-window deps-json" data-vista-painel="json" hidden>
+          <div class="code-window__bar">
+            <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-window__title">package.json</span>
+          </div>
+          <pre class="code"><code data-package></code></pre>
+          <figcaption class="visually-hidden">Os parceiros da LAES escritos como as dependências de um projeto.</figcaption>
+        </figure>
+
+        <p class="deps-updated" data-atualizado></p>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="apoiar-titulo">
+      <div class="container deps-cta" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">npm install --save laes</p>
+          <h2 id="apoiar-titulo">Quer apoiar a Liga?</h2>
+          <p class="muted">
+            Instituições, comunidades e empresas podem propor um evento, um workshop ou outro tipo de apoio.
+            Conte a ideia pelo formulário de contato.
+          </p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="contato.html?assunto=parceria">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            Propor parceria
+          </a>
+          <a class="btn btn--secondary" href="eventos.html">Ver eventos</a>
         </div>
       </div>
     </section>

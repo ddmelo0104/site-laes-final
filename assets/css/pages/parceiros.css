@@ -1,0 +1,215 @@
+/* ==========================================================================
+   parceiros.css · Parceiros e apoiadores (parceiros.html)
+   Os parceiros aparecem como as dependências de um projeto (package.json).
+   ========================================================================== */
+
+/* ---- Cabeçalho e aviso -------------------------------------------------------------- */
+
+.deps-summary {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.deps-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.deps-notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  margin-bottom: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed var(--warning-border);
+  border-radius: var(--radius);
+  background: var(--warning-bg);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.deps-notice .icon {
+  margin-top: 0.2em;
+  color: var(--warning);
+}
+
+.deps-head .segmented {
+  justify-self: start;
+}
+
+/* ---- Cartões ----------------------------------------------------------------------- */
+
+.deps-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 720px) {
+  .deps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .deps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 6rem;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.dep:hover {
+  border-color: var(--accent-soft-border);
+}
+
+.dep.is-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow);
+}
+
+.dep p {
+  margin: 0;
+}
+
+.dep__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+/* Sigla no lugar do logotipo (logotipos só com autorização). */
+.dep__mono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--accent-soft-border);
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.dep__title {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.dep__name {
+  font-size: var(--fs-lg);
+  line-height: 1.25;
+}
+
+.dep__pkg {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.dep__type {
+  align-self: flex-start;
+}
+
+.dep__full {
+  font-size: var(--fs-sm);
+  color: var(--text-subtle);
+}
+
+.dep__rel {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.dep__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.dep__events {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.dep__events li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  align-items: baseline;
+}
+
+.dep__date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.dep__foot {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.dep__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-xs);
+}
+
+.dep__sources a {
+  overflow-wrap: anywhere;
+}
+
+/* ---- package.json e rodapé -------------------------------------------------------------- */
+
+.deps-json {
+  margin: 0;
+}
+
+.deps-updated {
+  margin-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+/* ---- Chamada para apoiar -------------------------------------------------------------- */
+
+.deps-cta {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .deps-cta {
+    grid-template-columns: minmax(0, 1.4fr) auto;
+  }
+}
