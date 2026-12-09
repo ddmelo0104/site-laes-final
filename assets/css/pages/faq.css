@@ -1,0 +1,259 @@
+/* ==========================================================================
+   faq.css · Perguntas frequentes (faq.html)
+   As perguntas aparecem como uma página de manual: LAES(1), com seções em
+   maiúsculas e cada pergunta como um item que abre a resposta.
+   ========================================================================== */
+
+/* ---- Cabeçalho e ferramentas ----------------------------------------------------------- */
+
+.faq-summary {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.faq-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.faq-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.faq-toolbar .search-input {
+  flex: 1 1 280px;
+  max-width: none;
+}
+
+.faq-toolbar__actions {
+  gap: var(--space-2);
+}
+
+.faq-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.faq-status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin: var(--space-5) 0 var(--space-5);
+}
+
+.faq-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+/* ---- Página de manual -------------------------------------------------------------------- */
+
+.manpage {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.manpage__bar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+
+.manpage__bar--foot {
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+}
+
+.manpage__bar-mid {
+  text-align: center;
+}
+
+/* Em telas estreitas, o "LAES(1)" da direita sai para caber o título do meio. */
+@media (max-width: 479px) {
+  .manpage__bar > span:last-child {
+    display: none;
+  }
+
+  .manpage__bar-mid {
+    text-align: right;
+  }
+}
+
+.manpage__body {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-5);
+}
+
+@media (min-width: 720px) {
+  .manpage__body {
+    padding: var(--space-6) var(--space-8) var(--space-8);
+  }
+}
+
+.manpage__body > .state {
+  margin: 0;
+}
+
+.manpage__intro {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px dashed var(--border);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.manpage__intro p {
+  margin: 0;
+}
+
+.manpage__label {
+  display: inline-block;
+  min-width: 6.5em;
+  margin-right: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.manpage__intro code {
+  white-space: normal;
+}
+
+/* ---- Seções do manual ------------------------------------------------------------------ */
+
+.man-section {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.man-section__title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.man-section__items {
+  display: grid;
+  border-top: 1px solid var(--border);
+}
+
+/* ---- Pergunta (sanfona) ---------------------------------------------------------------- */
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 6rem;
+}
+
+.faq-item__q {
+  margin: 0;
+  font-size: var(--fs-base);
+}
+
+.faq-item__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+
+.faq-item__btn:hover {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.faq-item__chevron {
+  flex: none;
+  color: var(--text-subtle);
+  transition: transform var(--dur-fast);
+}
+
+.faq-item__btn[aria-expanded="true"] .faq-item__chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.faq-item.is-target .faq-item__btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Resposta recuada, como a descrição de uma opção em um manual. */
+.faq-item__a {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0 var(--space-2) var(--space-5) var(--space-6);
+  color: var(--text-muted);
+}
+
+.faq-item__a[hidden] {
+  display: none;
+}
+
+.faq-item__a p {
+  margin: 0;
+}
+
+.faq-item__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--fs-sm);
+}
+
+.faq-item__copy {
+  justify-self: start;
+}
+
+/* ---- Chamada final ------------------------------------------------------------------- */
+
+.faq-cta {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .faq-cta {
+    grid-template-columns: minmax(0, 1.4fr) auto;
+  }
+}

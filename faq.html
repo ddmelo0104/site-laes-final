@@ -19,8 +19,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <!-- Estilos só desta página (crie o arquivo e tire o comentário):
-  <link rel="stylesheet" href="assets/css/pages/faq.css"> -->
+  <link rel="stylesheet" href="assets/css/pages/faq.css">
   <script>
     /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
     (function () {
@@ -38,11 +37,16 @@
     })();
   </script>
   <script type="module" src="assets/js/main.js"></script>
-  <!-- Script só desta página (crie o arquivo e tire o comentário):
-  <script type="module" src="assets/js/pages/faq.js"></script> -->
+  <script type="module" src="assets/js/pages/faq.js"></script>
 </head>
 <body data-page="faq">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      As perguntas frequentes precisam de JavaScript. Para tirar uma dúvida, fale com a LAES pelo Instagram:
+      <a href="https://www.instagram.com/laes.eng/">@laes.eng</a>.
+    </p>
+  </noscript>
 
   <div data-component="header"></div>
 
@@ -54,20 +58,63 @@
           <a href="index.html">~/laes</a> / <span aria-current="page">faq</span>
         </nav>
         <h1 id="titulo-pagina">Perguntas frequentes</h1>
-        <p class="lead">Respostas rápidas sobre a Liga, a participação e os eventos.</p>
+        <p class="lead">
+          Respostas rápidas sobre a Liga, a participação e os eventos. Busque por uma palavra ou escolha
+          uma seção.
+        </p>
+        <p class="faq-summary" data-resumo aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- Página provisória: o conteúdo completo entra no lugar desta seção. -->
-    <section class="section" aria-label="Página em construção">
+    <section class="section section--tight" aria-label="Perguntas e respostas">
       <div class="container container--narrow">
-        <div class="state" data-reveal>
-          <span class="state__code">// TODO: faq.html em construção</span>
-          <p>Esta página ainda está sendo construída. Enquanto isso, acompanhe a LAES no Instagram.</p>
-          <div class="cluster">
-            <a class="btn btn--primary btn--sm" href="index.html">Página inicial</a>
-            <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">@laes.eng</a>
+        <div class="faq-toolbar" data-reveal>
+          <div class="search-input" role="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="visually-hidden" for="busca-faq">Buscar nas perguntas frequentes</label>
+            <input class="input" id="busca-faq" type="search" placeholder="Buscar, por exemplo: entrar, eventos, contato" autocomplete="off" data-search-shortcut>
+            <span class="kbd" aria-hidden="true">/</span>
           </div>
+          <div class="cluster faq-toolbar__actions">
+            <button type="button" class="btn btn--ghost btn--sm" data-abrir-todas>Abrir todas</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-fechar-todas>Fechar todas</button>
+          </div>
+        </div>
+
+        <div class="faq-sections" role="group" aria-label="Filtrar por seção" data-secoes></div>
+
+        <div class="faq-status-line">
+          <p class="faq-count" aria-live="polite" data-contagem></p>
+          <button type="button" class="btn btn--ghost btn--sm" data-limpar hidden>Limpar filtros</button>
+        </div>
+
+        <article class="manpage" aria-label="Manual LAES(1)">
+          <div class="manpage__bar" aria-hidden="true">
+            <span>LAES(1)</span><span class="manpage__bar-mid">Manual da Liga</span><span>LAES(1)</span>
+          </div>
+          <div class="manpage__body" data-perguntas>
+            <p class="loading" role="status">carregando perguntas</p>
+          </div>
+          <div class="manpage__bar manpage__bar--foot" aria-hidden="true">
+            <span>LAES</span><span class="manpage__bar-mid" data-rodape-data></span><span>LAES(1)</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="duvida-titulo">
+      <div class="container faq-cta" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">man: nenhuma entrada encontrada?</p>
+          <h2 id="duvida-titulo">Não achou sua resposta?</h2>
+          <p class="muted">Mande sua pergunta pelo formulário de contato ou pelo Instagram da Liga.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="contato.html?assunto=duvida">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            Enviar uma dúvida
+          </a>
+          <a class="btn btn--secondary" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">@laes.eng</a>
         </div>
       </div>
     </section>
