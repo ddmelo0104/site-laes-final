@@ -321,6 +321,40 @@
   font-size: var(--fs-2xl);
 }
 
+/* ---- Aviso do edital (regra informada pela LAES) ------------------------------------------ */
+
+.ps-edital {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  max-width: 68ch;
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--accent-soft-border);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.ps-edital[hidden] {
+  display: none;
+}
+
+.ps-edital .icon {
+  flex: none;
+  margin-top: 0.2em;
+  color: var(--accent);
+}
+
+.ps-edital p {
+  margin: 0;
+}
+
+.ps-edital strong {
+  color: var(--accent);
+}
+
 /* O bloco de código recebe foco pelo teclado para poder rolar na horizontal.
    A janela tem overflow: hidden, então o anel de foco vai para dentro. */
 .code-window .code[tabindex]:focus-visible {

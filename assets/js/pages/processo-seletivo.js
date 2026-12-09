@@ -12,7 +12,7 @@
  *
  * O conteúdo fica em data/processo-seletivo.json (ver README).
  */
-import { $, $$, escapeHTML, text, isPending, pendingBadge, prefersReducedMotion } from '../core/dom.js';
+import { $, $$, escapeHTML, text, isPending, pendingBadge, prefersReducedMotion, linkAttrs } from '../core/dom.js';
 import { fetchJSON, renderLoadError } from '../core/data.js';
 import { parseDate, formatRange, formatShortDate, slugify, toISODate, today } from '../core/format.js';
 import { icon } from '../core/icons.js';
@@ -47,9 +47,9 @@ const jobAguardando = () => `
   <li class="job job--a-definir">
     <span class="job__status">${icon('clock')}</span>
     <div class="job__body">
-      <p class="job__name">aguardando a LAES</p>
+      <p class="job__name">aguardando o próximo edital</p>
       <p class="job__meta">${pendingBadge()}</p>
-      <p class="job__desc">As etapas, as datas e a forma de avaliação ainda serão divulgadas pela Liga. Este pipeline se atualiza sozinho quando elas forem publicadas.</p>
+      <p class="job__desc">As etapas, as datas e a forma de avaliação saem no edital, elaborado e divulgado pela diretoria da LAES. Este pipeline se atualiza sozinho quando elas forem publicadas.</p>
     </div>
   </li>`;
 
@@ -90,7 +90,7 @@ function gerarYAML(dados) {
 
   if (!etapas.length) {
     linhas.push(
-      chave('aguardando-a-laes', 1),
+      chave('aguardando-o-edital', 1),
       `${chave('runs-on', 2)} <span class="tok-s">laes</span>`,
       chave('steps', 2),
       `      <span class="tok-o">-</span> ${chave('run')} <span class="tok-f">echo</span> ${valor('')}`,
@@ -133,7 +133,32 @@ function renderFicha(dados, situacao) {
     <div><dt>período</dt><dd>${periodo ? escapeHTML(periodo) : pendingBadge()}</dd></div>
     <div><dt>quem pode participar</dt><dd>${text(dados.publico)}</dd></div>
     <div><dt>vagas</dt><dd>${text(dados.vagas)}</dd></div>
-    <div><dt>inscrição</dt><dd>${textoInscricao(dados, situacao)}</dd></div>`;
+    <div><dt>inscrição</dt><dd>${textoInscricao(dados, situacao)}</dd></div>
+    ${isPending(dados.fonte) ? '' : `<div><dt>fonte</dt><dd>${escapeHTML(dados.fonte)}</dd></div>`}`;
+}
+
+/** Informações que só saem no edital ainda sem valor? */
+function faltaEdital(dados) {
+  const semPeriodo = !parseDate(dados.periodo?.inicio) || !parseDate(dados.periodo?.fim);
+  return semPeriodo || isPending(dados.vagas) || !validSteps(dados).length;
+}
+
+/**
+ * Aviso do edital: a regra informada pela LAES, o que ainda sai no próximo edital
+ * e, quando houver, o link para o edital publicado.
+ */
+function renderEdital(dados) {
+  const caixa = $('[data-edital]');
+  const { texto, url, rotulo } = dados.edital ?? {};
+  if (!caixa || isPending(texto)) return;
+  const link = /^https?:\/\//i.test(url ?? '')
+    ? ` <a ${linkAttrs(url)}>${escapeHTML(rotulo || 'Ler o edital')}${icon('external', { className: 'icon--external' })}</a>`
+    : '';
+  const falta = faltaEdital(dados)
+    ? ' Período, vagas e etapas saem no próximo edital; até lá, aparecem aqui como "a confirmar pela LAES".'
+    : '';
+  caixa.innerHTML = `${icon('info')}<p><strong>Edital.</strong> ${escapeHTML(texto)}${falta}${link}</p>`;
+  caixa.hidden = false;
 }
 
 function renderRequisitos(dados) {
@@ -267,6 +292,7 @@ async function iniciar() {
   }
   const situacao = getProcessStatus(dados);
   renderCabecalho(dados, situacao);
+  renderEdital(dados);
   renderEtapas(dados);
   $('[data-yml]').innerHTML = gerarYAML(dados);
   renderFicha(dados, situacao);
