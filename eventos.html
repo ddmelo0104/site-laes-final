@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos · LAES</title>
+  <meta name="description" content="Agenda da LAES: workshops, palestras, hackathons e encontros. Filtre por tipo, veja o calendário, adicione à sua agenda e faça sua inscrição.">
+  <meta name="theme-color" content="#fbfaff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="LAES">
+  <meta property="og:title" content="Eventos da LAES">
+  <meta property="og:description" content="Workshops, palestras, hackathons e encontros da Liga Acadêmica de Engenharia de Software do UniCatólica.">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/eventos.css">
+  <script>
+    /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add('js');
+      try {
+        var tema = localStorage.getItem('laes-tema');
+        if (tema !== 'light' && tema !== 'dark') {
+          tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        raiz.dataset.theme = tema;
+      } catch (erro) {
+        raiz.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/pages/eventos.js"></script>
+</head>
+<body data-page="eventos">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      A agenda de eventos precisa de JavaScript. Acompanhe as novidades da LAES no Instagram:
+      <a href="https://www.instagram.com/laes.eng/">@laes.eng</a>.
+    </p>
+  </noscript>
+
+  <div data-component="header"></div>
+
+  <main id="conteudo" tabindex="-1">
+
+    <section class="page-hero" aria-labelledby="titulo-pagina">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Você está aqui">
+          <a href="index.html">~/laes</a> / <span aria-current="page">eventos</span>
+        </nav>
+        <h1 id="titulo-pagina">Eventos</h1>
+        <p class="lead">
+          Workshops, palestras, hackathons e encontros da LAES. Filtre por tipo, veja o calendário,
+          adicione à sua agenda e faça sua inscrição.
+        </p>
+        <p class="events-summary" data-resumo aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Agenda de eventos">
+      <div class="container">
+
+        <div class="events-toolbar" data-reveal>
+          <div class="search-input" role="search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="visually-hidden" for="busca-eventos">Buscar eventos</label>
+            <input class="input" id="busca-eventos" type="search" placeholder="Buscar por nome, tema ou local" autocomplete="off" data-search-shortcut>
+            <span class="kbd" aria-hidden="true">/</span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Situação dos eventos" data-grupo="status">
+            <button type="button" data-status="todos" aria-pressed="true">todos</button>
+            <button type="button" data-status="proximos" aria-pressed="false">próximos</button>
+            <button type="button" data-status="realizados" aria-pressed="false">realizados</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Forma de exibição" data-grupo="vista">
+            <button type="button" data-vista="lista" aria-pressed="true">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+              lista
+            </button>
+            <button type="button" data-vista="calendario" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+              calendário
+            </button>
+          </div>
+        </div>
+
+        <div class="events-types" role="group" aria-label="Filtrar por tipo de evento" data-tipos></div>
+
+        <div class="events-status-line">
+          <p class="events-count" aria-live="polite" data-contagem></p>
+          <button type="button" class="btn btn--ghost btn--sm" data-limpar hidden>Limpar filtros</button>
+        </div>
+
+        <div data-lista>
+          <div class="skeleton" style="height: 180px"></div>
+          <div class="skeleton" style="height: 180px; margin-top: 1rem"></div>
+        </div>
+        <div data-calendario hidden></div>
+
+        <p class="events-updated" data-atualizado></p>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="propor-titulo">
+      <div class="container split">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">tem uma ideia?</p>
+          <h2 id="propor-titulo">Quer propor um workshop, palestra ou parceria?</h2>
+          <p class="muted">
+            A LAES aproxima estudantes, professores, comunidades e empresas. Mande sua proposta
+            pela página de contato e a Liga retorna.
+          </p>
+          <div class="cluster">
+            <a class="btn btn--primary" href="contato.html?assunto=evento">
+              Propor um evento
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--secondary" href="parceiros.html">Ver parceiros</a>
+          </div>
+        </div>
+        <figure class="code-window" data-reveal>
+          <div class="code-window__bar">
+            <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-window__title">proposta.js</span>
+          </div>
+<pre class="code"><code><span class="tok-k">const</span> <span class="tok-f">proposta</span> <span class="tok-o">=</span> <span class="tok-o">{</span>
+  <span class="tok-p">tema</span><span class="tok-o">:</span> <span class="tok-s">"o que você quer ensinar"</span><span class="tok-o">,</span>
+  <span class="tok-p">formato</span><span class="tok-o">:</span> <span class="tok-s">"workshop"</span><span class="tok-o">,</span> <span class="tok-c">// ou palestra, minicurso...</span>
+  <span class="tok-p">publico</span><span class="tok-o">:</span> <span class="tok-s">"estudantes de software"</span><span class="tok-o">,</span>
+<span class="tok-o">};</span>
+
+<span class="tok-f">laes</span><span class="tok-o">.</span><span class="tok-f">enviar</span><span class="tok-o">(</span>proposta<span class="tok-o">);</span> <span class="tok-c">// contato.html</span></code></pre>
+          <figcaption class="visually-hidden">Exemplo em código de uma proposta de evento: tema, formato e público.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+</body>
+</html>
