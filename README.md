@@ -5,8 +5,9 @@ Universitário Católica do Tocantins), em Palmas-TO. É o endereço onde calour
 professores, empresas e a comunidade conhecem a Liga, acompanham os eventos e descobrem como
 participar.
 
-- **Site publicado:** <https://ddmelo0104.github.io/site-laes-final/> (GitHub Pages). A
-  publicação oficial no Netlify está descrita em [Publicação no Netlify](#publicação-no-netlify).
+- **Site publicado:** <https://laes-unicatolica-to.netlify.app> (Netlify). Cópia no GitHub
+  Pages: <https://ddmelo0104.github.io/site-laes-final/>. Como a publicação funciona:
+  [Publicação no Netlify](#publicação-no-netlify).
 - **Repositório:** <https://github.com/ddmelo0104/site-laes-final>
 - **Instagram da Liga:** [@laes.eng](https://www.instagram.com/laes.eng/)
 
@@ -383,6 +384,10 @@ que a pasta publicada é a raiz do repositório.
 4. Confira: **Branch to deploy** `main`, **Build command** vazio e **Publish directory** `.`
    (o `netlify.toml` já preenche esses valores).
 5. Clique em **Deploy**. Em cerca de 1 minuto o site está no ar.
+6. Confira se o site está aberto ao público: em **Project configuration > General > Visitor
+   access**, a **Project visibility** precisa estar em **Public**. Contas novas do Netlify criam
+   projetos privados, e aí quem abre o endereço cai numa tela de login do Netlify. Teste o
+   endereço numa aba anônima.
 
 **No dia a dia**
 

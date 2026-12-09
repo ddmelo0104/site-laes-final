@@ -32,7 +32,7 @@ repositório.
 | Tarefa | Situação |
 |---|---|
 | Estrutura do projeto, `.editorconfig`, `.nojekyll`, publicação no GitHub Pages | Concluída |
-| Publicação no Netlify: `netlify.toml` e passo a passo no README (publicação e domínio) | Configuração concluída; falta importar o projeto no painel do Netlify |
+| Publicação no Netlify: `netlify.toml` e passo a passo no README (publicação e domínio) | Concluída: no ar em <https://laes-unicatolica-to.netlify.app> |
 | Pesquisa em fontes públicas sobre a LAES e o UniCatólica ([pesquisa-fontes.md](pesquisa-fontes.md)) | Concluída |
 | Design system: paleta a partir do logotipo, tipografia, temas claro e escuro, componentes visuais | Concluída |
 | Núcleo JavaScript: carregamento de JSON, datas, ícones, armazenamento, realce de código | Concluída |
