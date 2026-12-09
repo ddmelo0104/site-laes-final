@@ -114,6 +114,103 @@
         <p class="ps-updated" data-atualizado></p>
       </div>
     </section>
+
+    <section class="section section--alt" id="avise-me" aria-labelledby="avise-titulo">
+      <div class="container ps-notify">
+        <div class="ps-notify__intro stack" data-reveal>
+          <p class="eyebrow">watch: processo-seletivo</p>
+          <h2 id="avise-titulo">Quero ser avisado quando abrir</h2>
+          <p class="muted">
+            Deixe seu nome e e-mail para a LAES saber do seu interesse e poder avisar quando as inscrições
+            abrirem. Curso e período são opcionais.
+          </p>
+          <ul class="ps-notify__list" role="list">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Os dados servem apenas para o aviso sobre o processo seletivo.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>O site não publica nada do que você enviar. Neste navegador fica guardada só a data do registro.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Dúvidas antes de se inscrever? Veja as <a href="faq.html">perguntas frequentes</a> ou fale pelo <a href="contato.html?assunto=participar">contato</a>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ps-notify__main" data-reveal>
+          <p class="form-note" data-interesse hidden></p>
+
+          <form class="form ps-form" id="form-interesse" data-form-interesse aria-labelledby="form-interesse-titulo">
+            <h3 class="ps-form__title" id="form-interesse-titulo">Registrar interesse</h3>
+
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label class="label" for="interesse-nome">Nome<span class="label__req" aria-hidden="true">*</span></label>
+                <input class="input" id="interesse-nome" name="nome" autocomplete="name" required minlength="3" maxlength="120">
+                <p class="field__error"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="interesse-email">E-mail<span class="label__req" aria-hidden="true">*</span></label>
+                <input class="input" id="interesse-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="nome@exemplo.com">
+                <p class="field__error"></p>
+              </div>
+            </div>
+
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label class="label" for="interesse-curso">Curso<span class="label__opt">opcional</span></label>
+                <input class="input" id="interesse-curso" name="curso" maxlength="80">
+                <p class="field__error"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="interesse-periodo">Período<span class="label__opt">opcional</span></label>
+                <select class="select" id="interesse-periodo" name="periodo">
+                  <option value="">Selecione</option>
+                  <option>1º período</option>
+                  <option>2º período</option>
+                  <option>3º período</option>
+                  <option>4º período</option>
+                  <option>5º período</option>
+                  <option>6º período</option>
+                  <option>7º período</option>
+                  <option>8º período</option>
+                  <option>9º período</option>
+                  <option>10º período</option>
+                  <option>Outro</option>
+                </select>
+                <p class="field__error"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="check">
+                <input type="checkbox" name="consentimento" value="sim" required>
+                <span>Autorizo a LAES a usar meus dados apenas para avisar sobre o processo seletivo.<span class="label__req" aria-hidden="true">*</span></span>
+              </label>
+              <p class="field__error"></p>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label>Não preencha este campo <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <div data-fallback></div>
+
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg>
+                Quero ser avisado
+              </button>
+              <button type="reset" class="btn btn--ghost">Limpar</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div data-component="footer"></div>

@@ -6,14 +6,19 @@
  * - Etapas como um workflow de CI: cada etapa é um job concluído, atual ou
  *   próximo, comparando as datas com o dia de hoje
  * - Visão alternativa em ".yml" e lista de requisitos
+ * - Formulário "quero ser avisado": envia pelo serviço de formulários do site
+ *   (components/form.js) e, sem serviço configurado, mostra como mandar a
+ *   mensagem por outro canal. O navegador guarda só a data do registro.
  *
  * O conteúdo fica em data/processo-seletivo.json (ver README).
  */
-import { $, $$, escapeHTML, text, isPending, pendingBadge } from '../core/dom.js';
+import { $, $$, escapeHTML, text, isPending, pendingBadge, prefersReducedMotion } from '../core/dom.js';
 import { fetchJSON, renderLoadError } from '../core/data.js';
-import { parseDate, formatRange, formatShortDate, slugify } from '../core/format.js';
+import { parseDate, formatRange, formatShortDate, slugify, toISODate, today } from '../core/format.js';
 import { icon } from '../core/icons.js';
 import { storage } from '../core/storage.js';
+import { setupForm, sendForm, formToText, renderNoEndpoint } from '../components/form.js';
+import { toast } from '../components/toast.js';
 import {
   SITUACOES_PROCESSO as SITUACOES, STATUS_ETAPA, getProcessStatus, getStepStatus, validSteps,
 } from '../core/processo.js';
@@ -147,7 +152,8 @@ function renderCabecalho(dados, situacao) {
     <span class="ps-hero__cmd" aria-hidden="true">$ gh workflow view processo-seletivo</span>
     <span class="badge ${classe}">${escapeHTML(rotulo)}</span>
     <span class="ps-hero__info">período: ${periodo ? escapeHTML(periodo) : 'a confirmar'}</span>
-    ${situacao === 'aberto' && /^https?:\/\//i.test(url ?? '') ? `<a class="btn btn--primary btn--sm" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(dados.inscricao.rotulo || 'Inscrever-se')}${icon('external', { className: 'icon--external' })}</a>` : ''}`;
+    ${situacao === 'aberto' && /^https?:\/\//i.test(url ?? '') ? `<a class="btn btn--primary btn--sm" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(dados.inscricao.rotulo || 'Inscrever-se')}${icon('external', { className: 'icon--external' })}</a>` : ''}
+    ${situacao !== 'aberto' ? `<a class="btn btn--secondary btn--sm" href="#avise-me">${icon('mail')}Quero ser avisado</a>` : ''}`;
   const atualizado = formatShortDate(dados.atualizadoEm);
   $('[data-atualizado]').textContent = atualizado ? `// informações atualizadas em ${atualizado}` : '';
 }
@@ -165,6 +171,87 @@ function ligarVista() {
   };
   $$('[data-vista]').forEach((botao) => botao.addEventListener('click', () => mostrar(botao.dataset.vista)));
   if (storage.get('processo-seletivo:vista') === 'yml') mostrar('yml');
+}
+
+/* ---- Formulário "quero ser avisado" ---------------------------------------------------------- */
+
+const CHAVE_INTERESSE = 'processo-seletivo:interesse';
+const ASSUNTO_INTERESSE = '[Site LAES] Interesse no processo seletivo';
+const ROTULOS = {
+  nome: 'Nome',
+  email: 'E-mail',
+  curso: 'Curso',
+  periodo: 'Período',
+  consentimento: 'Autoriza o uso dos dados para o aviso',
+};
+
+/** Se a pessoa já registrou interesse neste navegador, avisa acima do formulário. */
+function mostrarInteresseRegistrado() {
+  const aviso = $('[data-interesse]');
+  const quando = formatShortDate(storage.get(CHAVE_INTERESSE)?.em);
+  if (!aviso || !quando) return;
+  aviso.textContent = `[info] Você já registrou interesse neste navegador em ${quando}. Se mudou de e-mail, pode enviar de novo.`;
+  aviso.hidden = false;
+}
+
+/** Troca o formulário por uma confirmação, com a opção de registrar outro e-mail. */
+function mostrarSucesso(formulario, dados) {
+  const painel = document.createElement('div');
+  painel.className = 'ps-form-success form-success';
+  painel.setAttribute('role', 'status');
+  painel.innerHTML = `
+    <p class="form-success__cmd">[ok] interesse enviado para a LAES</p>
+    <h3 class="ps-form-success__title">Obrigado, ${escapeHTML(dados.nome.split(' ')[0])}!</h3>
+    <p class="muted">Seu interesse foi enviado com o e-mail <strong>${escapeHTML(dados.email)}</strong>.
+    Para saber das novidades, acompanhe esta página e o Instagram da Liga.</p>
+    <div class="cluster">
+      <button type="button" class="btn btn--secondary" data-novo-interesse>${icon('refresh')}Registrar outro e-mail</button>
+      <a class="btn btn--ghost" href="eventos.html">Ver eventos</a>
+    </div>`;
+  formulario.hidden = true;
+  formulario.before(painel);
+  painel.querySelector('[data-novo-interesse]').addEventListener('click', () => {
+    painel.remove();
+    formulario.reset();
+    formulario.hidden = false;
+    $('#interesse-nome').focus();
+  });
+  painel.querySelector('[data-novo-interesse]').focus();
+}
+
+function ligarFormulario() {
+  const formulario = $('[data-form-interesse]');
+  if (!formulario) return;
+  const alternativa = $('[data-fallback]', formulario);
+
+  setupForm(formulario, {
+    aoEnviar: async (dados, { status }) => {
+      const resultado = await sendForm(dados, { assunto: ASSUNTO_INTERESSE });
+
+      // Sem serviço configurado nada foi enviado: mostra como mandar por outro canal.
+      if (!resultado.enviado) {
+        renderNoEndpoint(alternativa, {
+          assunto: ASSUNTO_INTERESSE,
+          texto: formToText(dados, ROTULOS),
+          email: resultado.email,
+          instagram: resultado.instagram,
+        });
+        alternativa.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        status('info', 'Envio automático indisponível. Use uma das opções acima.');
+        return;
+      }
+
+      storage.set(CHAVE_INTERESSE, { em: toISODate(today()) });
+      toast('Interesse enviado para a LAES.');
+      alternativa.innerHTML = '';
+      $('[data-interesse]').hidden = true;
+      mostrarSucesso(formulario, dados);
+    },
+  });
+
+  formulario.addEventListener('reset', () => {
+    alternativa.innerHTML = '';
+  });
 }
 
 /* ---- Inicialização --------------------------------------------------------------------------------- */
@@ -187,4 +274,6 @@ async function iniciar() {
   ligarVista();
 }
 
+ligarFormulario();
+mostrarInteresseRegistrado();
 iniciar();
