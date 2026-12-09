@@ -33,7 +33,7 @@ registerCommand('parceiros', {
         `laes@2026 ~/laes <span class="tok-c">// ${plural(lista.length, 'parceiro', 'parceiros')}</span>`,
         ...linhas,
         '',
-        '<span class="tok-warn">fontes públicas:</span> a LAES confirma quem aparece na lista.',
+        '<span class="tok-c">// lista definida pela LAES no questionário de 09/12/2026</span>',
         `Detalhes em ${termCmd('cd parceiros')}`,
       ].join('\n'),
     );

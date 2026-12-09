@@ -61,7 +61,9 @@ function eventosDoParceiro(parceiro, eventosPorId) {
 
 function rodapeDoParceiro(parceiro) {
   const site = urlSegura(parceiro.site);
-  const fontes = (parceiro.fontes ?? []).filter((f) => urlSegura(f?.url));
+  // Fonte com endereço https vira link; fonte sem endereço (documento interno, como o
+  // questionário respondido pela LAES) aparece só como texto.
+  const fontes = (parceiro.fontes ?? []).filter((f) => urlSegura(f?.url) || (f?.rotulo && !isPending(f.rotulo)));
   if (!site && !fontes.length) return '';
   const linkSite = site
     ? `<a class="btn btn--secondary btn--sm" href="${escapeHTML(site)}" target="_blank" rel="noopener noreferrer">${icon('external')}Site oficial<span class="visually-hidden"> de ${escapeHTML(parceiro.nome)} (abre em nova aba)</span></a>`
@@ -70,7 +72,11 @@ function rodapeDoParceiro(parceiro) {
     ? `<div>
         <span class="dep__label">fontes</span>
         <p class="dep__sources">${fontes
-          .map((f) => `<a href="${escapeHTML(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(f.rotulo || f.url)}</a>`)
+          .map((f) =>
+            urlSegura(f.url)
+              ? `<a href="${escapeHTML(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(f.rotulo || f.url)}</a>`
+              : `<span>${escapeHTML(f.rotulo)}</span>`,
+          )
           .join('')}</p>
       </div>`
     : '';
