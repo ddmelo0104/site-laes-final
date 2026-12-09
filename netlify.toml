@@ -1,0 +1,17 @@
+# Configuração do Netlify para o site da LAES.
+#
+# O site não tem etapa de build: HTML, CSS, JavaScript e os JSON de data/ vão para o ar
+# exatamente como estão no repositório. A cada push na branch main, o Netlify publica de novo.
+# A página 404.html da raiz é usada automaticamente para endereços que não existem.
+
+[build]
+  publish = "."
+
+# Cabeçalhos de segurança simples, que não mudam nada no funcionamento do site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
