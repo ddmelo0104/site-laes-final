@@ -107,9 +107,17 @@
   min-width: 0;
 }
 
+/* Altura fixa: a saída rola dentro da janela em vez de esticar o hero. */
 .hero__terminal .terminal__body {
-  height: clamp(280px, 38vh, 360px);
+  flex: none;
+  height: clamp(280px, 46vh, 380px);
   max-height: none;
+}
+
+@media (min-width: 1024px) {
+  .hero__terminal .terminal__body {
+    height: clamp(300px, 54vh, 440px);
+  }
 }
 
 /* Janela levemente inclinada que se endireita ao passar o mouse */

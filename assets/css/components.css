@@ -592,6 +592,18 @@
   margin-bottom: var(--space-2);
 }
 
+/* Linha "chave  valor" (help, neofetch, contato...): o valor quebra na própria coluna. */
+.term-row {
+  display: inline-grid;
+  grid-template-columns: var(--term-col, 12ch) minmax(0, 1fr);
+  width: 100%;
+  vertical-align: top;
+}
+
+.term-row__key {
+  white-space: pre;
+}
+
 .terminal__out a {
   color: var(--syn-fn);
 }
@@ -629,8 +641,14 @@
   font-size: 16px; /* 16px evita zoom automático no iPhone */
 }
 
+/* O campo do terminal não tem borda própria: o foco aparece na janela inteira. */
 .terminal__form:focus-within {
-  box-shadow: inset 0 0 0 0 transparent;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.terminal:has(.terminal__input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .terminal__chips {

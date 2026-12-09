@@ -44,6 +44,17 @@ function resolverPagina(alvo = '') {
   );
 }
 
+/**
+ * Linha "chave  valor" em duas colunas. Se o valor não couber na largura do
+ * terminal, ele quebra e continua alinhado à coluna do valor (e não à margem).
+ * @param {string} chaveHTML HTML já seguro da chave
+ * @param {string} valorHTML HTML já seguro do valor
+ * @param {number} largura colunas (em caracteres) reservadas para a chave
+ */
+export function termRow(chaveHTML, valorHTML, largura) {
+  return `<span class="term-row" style="--term-col: ${largura}ch"><span class="term-row__key">${chaveHTML}</span><span class="term-row__val">${valorHTML}</span></span>`;
+}
+
 /* ---- Comandos que todo terminal da LAES conhece ----------------------------------- */
 
 registerCommand('help', {
@@ -51,9 +62,9 @@ registerCommand('help', {
   apelidos: ['ajuda', '?'],
   run: (_args, term) => {
     const visiveis = [...comandos.values()].filter((c) => !c.oculto);
-    const largura = Math.max(...visiveis.map((c) => c.nome.length)) + 3;
-    const linhas = visiveis.map(
-      (c) => `  <span class="tok-f">${escapeHTML(c.nome.padEnd(largura))}</span><span class="tok-c">${escapeHTML(c.descricao)}</span>`,
+    const largura = Math.max(...visiveis.map((c) => c.nome.length)) + 5; // 2 de recuo + 3 de espaço
+    const linhas = visiveis.map((c) =>
+      termRow(`  <span class="tok-f">${escapeHTML(c.nome)}</span>`, `<span class="tok-c">${escapeHTML(c.descricao)}</span>`, largura),
     );
     term.printHTML(`Comandos disponíveis:\n${linhas.join('\n')}\n\nDica: use Tab para completar e as setas para o histórico.`);
   },
@@ -177,7 +188,10 @@ export function createTerminal(raiz, { prompt = 'visitante@laes:~$', apresentaca
   const campo = raiz.querySelector('.terminal__input');
   const historico = [];
   let posicaoHistorico = 0;
-  let digitando = false;
+  /** Animação de digitação em andamento: { cancelada, fim } ou null. */
+  let animacao = null;
+  /** Vira true quando o visitante usa o terminal (aí a apresentação não começa mais). */
+  let visitanteUsou = false;
 
   const promptHTML = `<span class="terminal__prompt">${escapeHTML(prompt)}</span>`;
 
@@ -247,33 +261,55 @@ export function createTerminal(raiz, { prompt = 'visitante@laes:~$', apresentaca
       }
     },
 
-    /** Digita um comando letra por letra e executa (usado nos atalhos e na apresentação). */
+    /**
+     * Digita um comando letra por letra e executa (usado nos atalhos e na apresentação).
+     * Se o visitante começar a digitar no meio, a animação para e o comando não roda.
+     * @returns {Promise<boolean>} true se o comando foi executado
+     */
     async typeAndRun(linhaDeComando) {
-      if (digitando) return;
-      digitando = true;
+      if (animacao) {
+        animacao.cancelada = true;
+        await animacao.fim;
+      }
+      let terminar;
+      const atual = { cancelada: false, fim: new Promise((resolve) => (terminar = resolve)) };
+      animacao = atual;
       campo.value = '';
       if (!prefersReducedMotion()) {
         for (const letra of linhaDeComando) {
+          if (atual.cancelada) break;
           campo.value += letra;
           await new Promise((r) => setTimeout(r, 38 + Math.random() * 40));
         }
-        await new Promise((r) => setTimeout(r, 160));
+        if (!atual.cancelada) await new Promise((r) => setTimeout(r, 160));
       }
+      animacao = null;
+      terminar();
+      if (atual.cancelada) return false;
       campo.value = '';
-      digitando = false;
       await term.run(linhaDeComando);
+      return true;
     },
   };
 
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
-    if (digitando) return;
+    visitanteUsou = true;
+    if (animacao && !animacao.cancelada) return;
     const valor = campo.value;
     campo.value = '';
     term.run(valor);
   });
 
   campo.addEventListener('keydown', (evento) => {
+    // O visitante começou a digitar durante uma animação: ela para e o campo fica com ele.
+    if (!['Shift', 'Control', 'Alt', 'Meta', 'Tab', 'CapsLock'].includes(evento.key)) {
+      visitanteUsou = true;
+      if (animacao && !animacao.cancelada) {
+        animacao.cancelada = true;
+        campo.value = '';
+      }
+    }
     if (evento.key === 'ArrowUp' && historico.length) {
       evento.preventDefault();
       posicaoHistorico = Math.max(0, posicaoHistorico - 1);
@@ -323,7 +359,10 @@ export function createTerminal(raiz, { prompt = 'visitante@laes:~$', apresentaca
   });
 
   for (const atalho of raiz.querySelectorAll('[data-term-cmd]')) {
-    atalho.addEventListener('click', () => term.typeAndRun(atalho.dataset.termCmd));
+    atalho.addEventListener('click', () => {
+      visitanteUsou = true;
+      term.typeAndRun(atalho.dataset.termCmd);
+    });
   }
 
   raiz.querySelector('[data-term-clear]')?.addEventListener('click', () => term.clear());
@@ -331,9 +370,10 @@ export function createTerminal(raiz, { prompt = 'visitante@laes:~$', apresentaca
   // Apresentação automática quando o terminal aparece na tela pela primeira vez.
   if (apresentacao.length) {
     const iniciar = async () => {
+      if (visitanteUsou) return; // já está usando o terminal: sem apresentação
       term.clear();
       for (const cmd of apresentacao) {
-        await term.typeAndRun(cmd);
+        if (!(await term.typeAndRun(cmd))) break;
       }
     };
     if ('IntersectionObserver' in window) {

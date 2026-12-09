@@ -5,6 +5,7 @@
  * por termText() (ou escapeHTML) antes de ser impresso.
  */
 import { escapeHTML, PENDENTE } from '../core/dom.js';
+import { termRow } from '../components/terminal.js';
 
 const AVISO_PENDENTE = '<span class="tok-warn">a confirmar pela LAES</span>';
 
@@ -26,13 +27,13 @@ export const termExternalLink = (href, rotulo = href) =>
   `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(rotulo)}</a>`;
 
 /**
- * Linha "chave   valor" com a chave alinhada.
+ * Linha "chave   valor" com a chave alinhada (o valor quebra na própria coluna).
  * @param {string} chave
  * @param {string} valorHTML HTML já seguro
  * @param {number} [largura] colunas reservadas para a chave
  */
 export const termPair = (chave, valorHTML, largura = 12) =>
-  `<span class="tok-p">${escapeHTML(chave.padEnd(largura))}</span>${valorHTML}`;
+  termRow(`<span class="tok-p">${escapeHTML(chave)}</span>`, valorHTML, largura);
 
 /** Nome de comando destacado, para dicas como "digite cd eventos". */
 export const termCmd = (comando) => `<span class="tok-f">${escapeHTML(comando)}</span>`;
