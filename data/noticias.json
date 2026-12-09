@@ -1,0 +1,88 @@
+{
+  "_leiaMe": "Notícias da LAES (página noticias.html), no formato de um CHANGELOG. Para publicar uma notícia, copie _exemploDeNoticia para dentro de noticias. id: só letras minúsculas, números e hífen (vira o link noticias.html#id). data: AAAA-MM-DD. corpo: lista de parágrafos. citacao: opcional, no máximo uma frase curta da fonte, entre aspas no site. evento: id de data/eventos.json (mostra o botão Ver na agenda). fonte: de onde veio a informação (endereço https). Escreva com palavras próprias e não copie textos inteiros de outros sites. Chaves que começam com _ são ignoradas pelo site.",
+  "atualizadoEm": "2026-12-09",
+  "categorias": {
+    "evento": { "rotulo": "evento" },
+    "workshop": { "rotulo": "workshop" },
+    "hackathon": { "rotulo": "hackathon" },
+    "parceria": { "rotulo": "parceria" },
+    "site": { "rotulo": "site" }
+  },
+  "noticias": [
+    {
+      "id": "site-oficial-em-construcao",
+      "data": "2026-12-09",
+      "titulo": "Site oficial da LAES entra no ar em versão de construção",
+      "resumo": "A Liga passa a ter um endereço próprio para reunir agenda, projetos, processo seletivo, parceiros e canais de contato.",
+      "corpo": [
+        "O site foi feito com HTML, CSS e JavaScript puros e publicado no GitHub Pages. O código é aberto: qualquer pessoa pode ver como cada página foi construída no repositório do projeto.",
+        "Algumas informações ainda dependem da confirmação da LAES. Nesses pontos, o site mostra o aviso \"a confirmar pela LAES\" em vez de publicar algo que não foi verificado.",
+        "Para quem gosta de explorar, a página inicial tem um terminal: digite help para ver os comandos."
+      ],
+      "citacao": "",
+      "categorias": ["site"],
+      "evento": "",
+      "projeto": "site-oficial",
+      "fonte": { "rotulo": "Repositório do site no GitHub", "url": "https://github.com/ddmelo0104/site-laes-final" }
+    },
+    {
+      "id": "hackarun-2026-final",
+      "data": "2026-11-14",
+      "titulo": "HackaRun 2026 termina com pitch e premiação no Capim Dourado Shopping",
+      "resumo": "Organizado pela LAES e realizado pelo UniCatólica, o primeiro HackaRun teve oficinas, missões e desenvolvimento de 11 a 14 de novembro.",
+      "corpo": [
+        "O HackaRun é uma competição de tecnologia, inovação e empreendedorismo em formato de corrida por objetivos. A inscrição foi individual e as equipes foram sorteadas na abertura, presencialmente.",
+        "A programação começou na quarta-feira, 11 de novembro, com três oficinas abertas ao público: \"Ideação para Hackathons\", \"Do Commit ao Código: Git e GitHub na prática\" e \"Hackeando ideias com IA\". Depois vieram as três missões: problemas e requisitos; desenvolvimento e validação do protótipo; e produto final com pitch em vídeo.",
+        "No sábado, depois do desenvolvimento final no UniCatólica, a HackaRun Experience levou o pitch das equipes finalistas e a premiação ao Capim Dourado Shopping, parceiro da premiação.",
+        "Equipes vencedoras: [conteúdo a confirmar pela LAES]"
+      ],
+      "citacao": "",
+      "categorias": ["evento", "hackathon", "parceria"],
+      "evento": "hackarun-2026",
+      "projeto": "",
+      "fonte": { "rotulo": "Site oficial do HackaRun 2026", "url": "https://hackarun.com.br" }
+    },
+    {
+      "id": "figma-wave-tour-palmas",
+      "data": "2025-08-01",
+      "titulo": "Figma Wave Tour chega a Palmas em parceria com a LAES",
+      "resumo": "O Friends of Figma Palmas levou o Figma Wave Tour ao UniCatólica no dia 6 de agosto, no 2º evento da comunidade em parceria com a Liga.",
+      "corpo": [
+        "O encontro aconteceu na quarta-feira, 6 de agosto de 2025, das 19h às 22h, na Unidade I do UniCatólica, em Palmas.",
+        "Com o tema \"Figma no Brasil: Casos reais, impactos reais\", o evento foi organizado pelo Friends of Figma Palmas em parceria com a LAES e teve a participação de uma liderança do Friends of Figma Atlanta, nos Estados Unidos."
+      ],
+      "citacao": "",
+      "categorias": ["evento", "parceria"],
+      "evento": "figma-wave-tour-2025",
+      "projeto": "",
+      "fonte": { "rotulo": "Portal UniCatólica, 01/08/2025", "url": "https://to.catolica.edu.br/portal/unicatolica-recebe-o-figma-wave-tour-em-palmas/" }
+    },
+    {
+      "id": "ciclo-de-workshops-2025",
+      "data": "2025-04-29",
+      "titulo": "Ciclo de workshops da LAES reúne Flutter, Git e DevOps",
+      "resumo": "Em 26 de abril, a Liga organizou oficinas simultâneas no campus do UniCatólica, voltadas para o mercado de tecnologia.",
+      "corpo": [
+        "A manhã de sábado, 26 de abril de 2025, foi de oficinas práticas: das 8h30 às 12h, o ciclo de workshops ocupou diferentes espaços do campus do UniCatólica ao mesmo tempo.",
+        "Entre os destaques estavam um workshop de Flutter para construir um chatbot integrado com IA, um de VS Code, Git e GitHub sobre edição de código e controle de versão, e um de DevOps com introdução ao Docker e ao Terraform."
+      ],
+      "citacao": "aprimorar competências técnicas essenciais para o mercado de trabalho na área de tecnologia",
+      "categorias": ["evento", "workshop"],
+      "evento": "ciclo-workshops-2025",
+      "projeto": "",
+      "fonte": { "rotulo": "Portal UniCatólica, 29/04/2025", "url": "https://to.catolica.edu.br/portal/laes-realiza-ciclo-de-workshops-para-o-mercado-de-tecnologia/" }
+    }
+  ],
+  "_exemploDeNoticia": {
+    "id": "titulo-curto-da-noticia",
+    "data": "AAAA-MM-DD",
+    "titulo": "Título da notícia",
+    "resumo": "Uma ou duas frases que aparecem na lista.",
+    "corpo": ["Primeiro parágrafo.", "Segundo parágrafo."],
+    "citacao": "",
+    "categorias": ["evento"],
+    "evento": "",
+    "projeto": "",
+    "fonte": { "rotulo": "Onde a informação foi publicada", "url": "" }
+  }
+}
