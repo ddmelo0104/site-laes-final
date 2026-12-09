@@ -1,0 +1,265 @@
+/* ==========================================================================
+   projetos.css · Projetos da Liga (projetos.html)
+   Os cartões imitam a lista de repositórios de um perfil no GitHub.
+   ========================================================================== */
+
+/* ---- Cabeçalho ------------------------------------------------------------------ */
+
+.repo-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.repo-summary__cmd {
+  color: var(--text-subtle);
+}
+
+.repo-summary__out {
+  color: var(--accent);
+}
+
+.repo-updated {
+  margin-top: var(--space-7);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-subtle);
+}
+
+/* ---- Lista de repositórios -------------------------------------------------------- */
+
+.repo-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .repo-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.repo-list > .state,
+.repo-list > .loading {
+  grid-column: 1 / -1;
+}
+
+.repo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  transition: border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+.repo:hover {
+  border-color: var(--accent-soft-border);
+  box-shadow: var(--shadow);
+}
+
+.repo:focus {
+  outline: none;
+}
+
+/* O espaço entre os itens vem do gap; sem a margem padrão de "p + p". */
+.repo p,
+.readme__body p {
+  margin: 0;
+}
+
+.repo--provisional {
+  border-style: dashed;
+}
+
+.repo.is-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow);
+}
+
+.repo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.repo__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.repo__name .icon {
+  flex: none;
+  color: var(--text-subtle);
+}
+
+.repo__owner {
+  color: var(--text-subtle);
+  font-weight: 400;
+}
+
+.repo__repo {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.repo__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.repo__title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+  color: var(--text);
+}
+
+.repo__summary {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.repo__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.repo__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.repo__meta .icon {
+  width: 1em;
+  height: 1em;
+  color: var(--text-subtle);
+}
+
+/* Pontinho colorido da tecnologia, como as linguagens no GitHub.
+   A cor vem de data/projetos.json (tecnologias.<chave>.cor). */
+.repo__dot {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  border-radius: 50%;
+  background: var(--dot, var(--accent));
+}
+
+.repo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* Barra de tecnologias do projeto (proporção igual entre elas) */
+.repo__bar {
+  display: flex;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+}
+
+.repo__bar span {
+  flex: 1;
+  background: var(--dot, var(--accent));
+}
+
+.repo__bar span + span {
+  border-left: 2px solid var(--surface);
+}
+
+/* ---- README (janela de detalhes) ------------------------------------------------------- */
+
+.readme {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.readme__file {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  justify-self: start;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+.readme__body {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--text-muted);
+}
+
+.readme__body h3 {
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-base);
+  color: var(--text);
+}
+
+.readme__body h3::before {
+  content: "## ";
+  content: "## " / "";
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--text-subtle);
+}
+
+.readme__links {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.readme__links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.7em;
+  min-width: 0;
+}
+
+.readme__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.readme__links .mono {
+  font-size: var(--fs-2xs);
+  overflow-wrap: anywhere;
+}

@@ -19,8 +19,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <!-- Estilos só desta página (crie o arquivo e tire o comentário):
-  <link rel="stylesheet" href="assets/css/pages/projetos.css"> -->
+  <link rel="stylesheet" href="assets/css/pages/projetos.css">
   <script>
     /* Aplica o tema salvo antes de desenhar a página, para a tela não piscar. */
     (function () {
@@ -38,11 +37,16 @@
     })();
   </script>
   <script type="module" src="assets/js/main.js"></script>
-  <!-- Script só desta página (crie o arquivo e tire o comentário):
-  <script type="module" src="assets/js/pages/projetos.js"></script> -->
+  <script type="module" src="assets/js/pages/projetos.js"></script>
 </head>
 <body data-page="projetos">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <noscript>
+    <p class="noscript-msg">
+      A lista de projetos precisa de JavaScript. O código do site oficial da LAES está em
+      <a href="https://github.com/ddmelo0104/site-laes-final">github.com/ddmelo0104/site-laes-final</a>.
+    </p>
+  </noscript>
 
   <div data-component="header"></div>
 
@@ -54,21 +58,55 @@
           <a href="index.html">~/laes</a> / <span aria-current="page">projetos</span>
         </nav>
         <h1 id="titulo-pagina">Projetos</h1>
-        <p class="lead">O que a Liga está construindo: projetos, repositórios e produtos feitos pelos membros.</p>
+        <p class="lead">
+          O que a Liga está construindo: projetos, repositórios e produtos feitos pelos membros da LAES.
+          Abra o README de cada um para ver os detalhes.
+        </p>
+        <p class="repo-summary" data-resumo aria-live="polite"></p>
       </div>
     </section>
 
-    <!-- Página provisória: o conteúdo completo entra no lugar desta seção. -->
-    <section class="section" aria-label="Página em construção">
-      <div class="container container--narrow">
-        <div class="state" data-reveal>
-          <span class="state__code">// TODO: projetos.html em construção</span>
-          <p>Esta página ainda está sendo construída. Enquanto isso, acompanhe a LAES no Instagram.</p>
+    <section class="section section--tight" aria-labelledby="lista-titulo">
+      <div class="container">
+        <h2 class="visually-hidden" id="lista-titulo">Lista de projetos</h2>
+
+        <div class="repo-list" data-projetos>
+          <div class="skeleton" style="height: 220px"></div>
+          <div class="skeleton" style="height: 220px"></div>
+        </div>
+
+        <p class="repo-updated" data-atualizado></p>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="construir-titulo">
+      <div class="container split">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">bora construir?</p>
+          <h2 id="construir-titulo">Quer construir projetos com a Liga?</h2>
+          <p class="muted">
+            Os projetos da LAES são feitos pelos membros, em equipe. Veja como entrar na Liga ou mande
+            a sua ideia de projeto pela página de contato.
+          </p>
           <div class="cluster">
-            <a class="btn btn--primary btn--sm" href="index.html">Página inicial</a>
-            <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/laes.eng/" target="_blank" rel="noopener noreferrer">@laes.eng</a>
+            <a class="btn btn--primary" href="processo-seletivo.html">
+              Como entrar na Liga
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--secondary" href="contato.html?assunto=outro">Mandar uma ideia</a>
           </div>
         </div>
+        <figure class="code-window" data-reveal>
+          <div class="code-window__bar">
+            <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-window__title">bash</span>
+          </div>
+<pre class="code"><code><span class="tok-prompt">$</span> <span class="tok-f">git</span> clone https://github.com/ddmelo0104/site-laes-final
+<span class="tok-prompt">$</span> <span class="tok-f">cd</span> site-laes-final
+<span class="tok-prompt">$</span> <span class="tok-f">python3</span> -m http.server <span class="tok-n">8000</span>
+<span class="tok-c"># o site oficial é um projeto aberto: leia o README</span></code></pre>
+          <figcaption class="visually-hidden">Comandos para baixar e rodar o site oficial da LAES no computador.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
